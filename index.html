@@ -686,23 +686,25 @@ function paint(i,el){
 }
 
 /* ---------- word search ---------- */
-function plainOf(w){return w.replace(/[֑-ׇ]/g,'');}
+/* keep only the letters, plus the shin/sin dot so שׁ and שׂ stay different */
+function plainOf(w){return w.replace(/[\u0591-\u05C0\u05C3-\u05C7]/g,'');}
+function unitsWS(p){return p.match(/[\u05D0-\u05EA][\u05C1\u05C2]?/g)||[];}
 var WS_SIZE=6;
 function startSearch(){
   S.mode='search';S.q=0;S.stars=0;S.cur=makeSearch();S.screen='game';render();
   try{if(location.hash!=='#play')location.hash='play';}catch(e){}
 }
 function makeSearch(){
-  var base=wpool(false).filter(function(w){var n=plainOf(w.w).length;return n>=2&&n<=WS_SIZE;});
-  if(base.length<4)base=WORDS.filter(function(w){var n=plainOf(w.w).length;return n>=2&&n<=WS_SIZE;});
+  var base=wpool(false).filter(function(w){var n=unitsWS(plainOf(w.w)).length;return n>=2&&n<=WS_SIZE;});
+  if(base.length<4)base=WORDS.filter(function(w){var n=unitsWS(plainOf(w.w)).length;return n>=2&&n<=WS_SIZE;});
   for(var attempt=0;attempt<200;attempt++){
     var picked=[],seen={};
     shuffle(base).forEach(function(w){var p=plainOf(w.w);if(picked.length<4&&!seen[p]){seen[p]=1;picked.push(w);}});
-    picked.sort(function(a,b){return plainOf(b.w).length-plainOf(a.w).length;});
+    picked.sort(function(a,b){return unitsWS(plainOf(b.w)).length-unitsWS(plainOf(a.w)).length;});
     var g=[],r,c;for(r=0;r<WS_SIZE;r++){g.push([]);for(c=0;c<WS_SIZE;c++)g[r].push('');}
     var words=[],ok=true;
     for(var i=0;i<picked.length&&ok;i++){
-      var w=picked[i],p=plainOf(w.w),placed=false;
+      var w=picked[i],p=unitsWS(plainOf(w.w)),placed=false;
       for(var t=0;t<150&&!placed;t++){
         var v=Math.random()<.5,r0=Math.floor(Math.random()*(v?WS_SIZE-p.length+1:WS_SIZE)),c0=Math.floor(Math.random()*(v?WS_SIZE:WS_SIZE-p.length+1)),cells=[],fit=true;
         for(var k=0;k<p.length;k++){var rr=v?r0+k:r0,cc=v?c0:c0+k;if(g[rr][cc]&&g[rr][cc]!==p[k]){fit=false;break;}cells.push([rr,cc]);}
@@ -712,7 +714,7 @@ function makeSearch(){
     }
     if(!ok)continue;
     var fill=pool().map(function(x){return x.l;});
-    for(r=0;r<WS_SIZE;r++)for(c=0;c<WS_SIZE;c++)if(!g[r][c])g[r][c]=pick(fill);
+    for(r=0;r<WS_SIZE;r++)for(c=0;c<WS_SIZE;c++)if(!g[r][c]){var f=pick(fill);g[r][c]=f==='ש'?pick(['שׁ','שׂ']):f;}
     return {grid:g,words:words,sel:null};
   }
 }
