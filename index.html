@@ -198,6 +198,7 @@ background:#fff6d6;border-color:#e0b100;border-style:dashed}
 .sw{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:70px;padding:8px 10px;border-radius:20px;background:var(--card);border:3px solid var(--line);box-shadow:0 4px 0 var(--shadow)}
 .sw i{width:40px;height:40px;border-radius:20px;border:2px solid rgba(0,0,0,.25);display:block}
 .sw b{font-size:30px;font-weight:800;line-height:1.2}
+.sw small{font-size:11px;font-weight:700;color:var(--muted);max-width:70px;text-align:center;line-height:1.2}
 .sw[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 3px var(--ink);transform:translateY(-3px)}
 .sw.done{opacity:.35}
 /* shop */
@@ -315,7 +316,7 @@ body{overflow-x:clip}
 @media (max-width:560px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 .gcard{position:relative;background:linear-gradient(#fff,#fdf1f7);border:3px solid #fff;border-radius:24px;box-shadow:0 6px 16px rgba(120,100,190,.2);padding:10px 10px 12px;display:flex;flex-direction:column;align-items:center;gap:6px}
 .gcard:active{transform:translateY(3px)}
-.gthumb{width:100%;height:auto;aspect-ratio:1;border-radius:16px;border:2px solid #e6dcf6;background:#fff}
+.gthumb{width:100%;height:auto;border-radius:16px;border:2px solid #e6dcf6;background:#fff}
 .gname{font-size:19px;font-weight:800;color:#3a2470;line-height:1.3;text-align:center}
 .gst{font-size:15px;font-weight:700;border-radius:999px;padding:2px 12px}
 .gst.ok{background:#d7f3cf;color:#1b6b3e}.gst.new{background:#fff2bf;color:#8a6500}.gst.go{background:#efe6fd;color:#5d4a86}
@@ -1020,22 +1021,24 @@ function PIC_HOUSE(){
   return {name:'הַבַּיִת בַּגִּנָּה',pal:['#a5d8ff','#ffe066','#ff8787','#ffc078','#8ce99a','#c08552','#faa2c1','#74c0fc','#b197fc'],sh:sh,cuts:cuts,
     deco:[[pC(318,418,4),'#2b1a10']]};
 }
-var PICBUILD=[PIC_UNICORN,PIC_FLOWER,PIC_CAPY,PIC_BEAR,PIC_SEA,PIC_HOUSE];
+var LETTER_SHEETS=[{"name":"מַחֲנֶה הַסַּפָּה וְחַד-הַקֶּרֶן","w":800.0,"h":600.0,"pal":["#7dd3fc","#4ade80","#facc15","#f9a8d4","#6b4423","#2dd4bf","#1e3a8a","#c08497","#cbd5e1","#334155","#f8fafc","#e5dcc5","#fed7aa"],"labels":["א","ב","ד","ה","ח","ט","כ","ל","מ","נ","ס","ע","פ"],"cnames":["תְּכֵלֶת","יָרוֹק","צָהוֹב","וָרוֹד בָּהִיר","חוּם כֵּהֶה","טוּרְקִיז","כָּחוֹל כֵּהֶה","וָרוֹד עַתִּיק","אָפוֹר בָּהִיר","שָׁחוֹר פֶּחָם","לָבָן שַׁמֶּנֶת","בֵּז׳ / חוֹל","צֶבַע גּוּף"],"sh":[["M0.0 0.0h800.0v390.0h-800.0Z",10],["M0.0 0.0h125.0v380.0h-125.0Z",10],["M12 135L88 118L106 205L28 222Z",2],["M235.0 18.0h530.0v115.0h-530.0Z",11],["M 320 42 Q 430 30 535 55 Q 485 88 345 78 Z",8],["M 555 58 Q 645 45 725 68 Q 685 95 570 85 Z",5],["M 375 92 Q 465 82 525 104 Q 455 120 385 110 Z",5],["M560 340L800 340L800 450L610 450Z",11],["M0 375L565 375L635 445L800 445L800 600L0 600Z",11],["M609.0 368.0a46.0 20.0 0 1 0 92.0 0a46.0 20.0 0 1 0 -92.0 0Z",9],["M642.0 334.0h26.0v16.0h-26.0Z",9],["M 55 245 L 135 245 L 155 415 L 95 405 C 72 365, 55 305, 55 245 Z",6],["M135 245L485 245L485 375L150 395Z",9],["M 165 365 C 180 320, 255 305, 315 335 C 335 350, 320 380, 265 385 L 165 385 Z",8],["M150 395L495 365L655 405L215 465Z",6],["M195 392L465 372L525 392L245 425Z",4],["M295 372L375 365L395 382L315 392Z",0],["M 178 422 C 215 412, 275 398, 325 392 C 330 375, 360 368, 385 378 C 405 385, 435 392, 465 395 L 455 408 C 420 405, 390 402, 365 402 C 315 410, 240 425, 185 435 C 170 436, 168 425, 178 422 Z",10],["M362 372L372 352L378 373Z",2],["M48 185L495 195L495 248L52 248Z",6],["M72 175L135 175L142 188L78 188Z",1],["M 135 178 C 165 162, 235 165, 265 182 L 258 208 C 215 212, 165 208, 138 198 Z",7],["M 235 175 C 232 142, 295 132, 355 145 C 415 152, 475 168, 470 198 C 465 218, 395 220, 325 212 C 265 208, 235 195, 235 175 Z",3],["M 485 215 C 475 265, 472 325, 482 365 L 575 365 C 585 320, 582 265, 570 215 Z",4],["M 498 435 L 526 435 L 520 502 C 508 512, 482 515, 472 505 C 468 498, 482 490, 495 488 Z",12],["M 534 435 L 562 435 L 564 492 C 564 504, 540 508, 526 500 L 530 482 Z",12],["M 492 385 L 566 385 L 572 442 L 532 442 L 530 422 L 526 442 L 486 442 Z",8],["M 488 312 L 452 365 C 446 374, 456 382, 464 374 L 496 330 Z",12],["M 568 312 L 584 372 C 586 382, 572 384, 568 374 L 558 330 Z",12],["M 486 285 L 572 285 L 582 315 L 565 322 L 565 386 L 492 386 L 492 322 L 476 315 Z",9],["M503.0 348.0a13.0 13.0 0 1 0 26.0 0a13.0 13.0 0 1 0 -26.0 0Z",0],["M529.0 348.0a13.0 13.0 0 1 0 26.0 0a13.0 13.0 0 1 0 -26.0 0Z",3],["M494.0 242.0a34.0 38.0 0 1 0 68.0 0a34.0 38.0 0 1 0 -68.0 0Z",12],["M 492 238 C 492 202, 564 202, 564 238 C 552 222, 534 224, 522 232 C 510 224, 498 228, 492 238 Z",4]],"deco2":[["M 45 450 Q 120 442 185 455 M 70 555 Q 190 545 290 562 M 580 485 Q 670 475 745 492","none","#94a3b8",2.0,"8 6"],["M235.0 455.0h10.0v45.0h-10.0Z","#1e293b","",2.0,""],["M615.0 405.0h10.0v40.0h-10.0Z","#1e293b","",2.0,""],["M349.0 384.0a3.0 3.0 0 1 0 6.0 0a3.0 3.0 0 1 0 -6.0 0Z","#1e293b","",2.0,""],["M 275 175 Q 345 162 425 185 M 295 194 Q 365 186 435 202","none","#1e293b",2.5,""],["M511.0 242.0a4.0 4.0 0 1 0 8.0 0a4.0 4.0 0 1 0 -8.0 0Z","#1e293b","",2.0,""],["M537.0 242.0a4.0 4.0 0 1 0 8.0 0a4.0 4.0 0 1 0 -8.0 0Z","#1e293b","",2.0,""],["M 526 250 L 528 254","none","#1e293b",2.0,""],["M 518 263 Q 528 271 538 263","none","#1e293b",2.5,""]]},{"name":"חַד-קֶרֶן קָסוּם","w":800.0,"h":600.0,"pal":["#7dd3fc","#4ade80","#f87171","#facc15","#f9a8d4","#a78bfa","#fb923c","#fde047","#1e3a8a","#c08497","#f8fafc"],"labels":["א","ב","ג","ד","ה","ו","ז","י","כ","ל","ס"],"cnames":["תְּכֵלֶת","יָרוֹק","אָדוֹם","צָהוֹב","וָרוֹד בָּהִיר","סָגוֹל","כָּתוֹם","צָהוֹב שֶׁמֶשׁ","כָּחוֹל כֵּהֶה","וָרוֹד עַתִּיק","לָבָן שַׁמֶּנֶת"],"sh":[["M0.0 0.0h800.0v470.0h-800.0Z",0],["M 420 470 A 230 230 0 0 1 770 470 L 735 470 A 195 195 0 0 0 455 470 Z",2],["M 455 470 A 195 195 0 0 1 735 470 L 700 470 A 160 160 0 0 0 490 470 Z",6],["M 490 470 A 160 160 0 0 1 700 470 L 665 470 A 125 125 0 0 0 525 470 Z",3],["M 525 470 A 125 125 0 0 1 665 470 L 630 470 A 90 90 0 0 0 560 470 Z",1],["M0.0 470.0h800.0v130.0h-800.0Z",1],["M160 90L172 118L202 120L179 139L186 168L160 152L134 168L141 139L118 120L148 118Z",7],["M650 110L660 132L684 134L666 149L671 172L650 160L629 172L634 149L616 134L640 132Z",7],["M 445 310 C 510 280, 565 320, 555 375 C 520 355, 480 355, 445 340 Z",4],["M 445 340 C 515 345, 575 390, 550 445 C 510 420, 475 405, 442 370 Z",5],["M 440 370 C 495 395, 535 445, 505 490 C 475 460, 455 430, 435 395 Z",8],["M 275 260 C 265 320, 275 390, 290 410 L 290 485 L 328 485 L 328 415 L 405 415 L 405 485 L 442 485 L 445 335 C 445 300, 410 295, 355 295 C 340 265, 330 230, 315 215 Z",9],["M290.0 485.0h38.0v22.0h-38.0Z",5],["M405.0 485.0h37.0v22.0h-37.0Z",5],["M 235 180 C 210 195, 195 230, 215 255 C 235 275, 285 270, 315 245 C 335 225, 330 185, 305 165 C 280 150, 250 165, 235 180 Z",10],["M 255 236 C 250 228, 238 232, 242 242 C 246 250, 255 255, 255 255 C 255 255, 264 250, 268 242 C 272 232, 260 228, 255 236 Z",2],["M 288 162 L 306 122 L 318 168 Z",4],["M242 172L264 164L256 135L239 142Z",3],["M239 142L256 135L249 108L236 113Z",4],["M236 113L249 108L240 78Z",3],["M 308 165 C 345 155, 385 180, 380 220 C 355 210, 335 210, 318 205 Z",5],["M 318 205 C 360 205, 405 235, 395 275 C 365 260, 345 255, 325 245 Z",4],["M 325 245 C 365 250, 405 280, 390 315 C 365 298, 348 292, 332 280 Z",8]],"deco2":[["M235.0 208.0a7.0 7.0 0 1 0 14.0 0a7.0 7.0 0 1 0 -14.0 0Z","#1e293b","",2.0,""],["M237.5 206.0a2.5 2.5 0 1 0 5.0 0a2.5 2.5 0 1 0 -5.0 0Z","#ffffff","",2.0,""],["M 212 238 Q 222 246 230 238","none","#1e293b",3.0,""]]},{"name":"קַפִּיבָּרָה רְגוּעָה","w":800.0,"h":600.0,"pal":["#7dd3fc","#4ade80","#facc15","#fb923c","#6b4423","#2dd4bf","#f8fafc","#e5dcc5"],"labels":["א","ב","ד","ז","ח","ט","ס","ע"],"cnames":["תְּכֵלֶת","יָרוֹק","צָהוֹב","כָּתוֹם","חוּם כֵּהֶה","טוּרְקִיז","לָבָן שַׁמֶּנֶת","בֵּז׳ / חוֹל"],"sh":[["M0.0 0.0h800.0v360.0h-800.0Z",0],["M615.0 110.0a55.0 55.0 0 1 0 110.0 0a55.0 55.0 0 1 0 -110.0 0Z",2],["M 130 140 C 110 140, 100 115, 120 105 C 125 80, 165 75, 180 95 C 200 85, 225 105, 215 125 C 230 135, 220 155, 195 155 L 135 155 C 120 155, 115 140, 130 140 Z",6],["M 0 360 Q 200 280 420 350 Q 620 270 800 340 L 800 410 L 0 410 Z",1],["M0.0 410.0h800.0v190.0h-800.0Z",5],["M 270 430 C 265 340, 340 295, 455 305 C 545 315, 585 365, 575 430 Z",4],["M402.4 207.3L403.2 211.3L403.6 215.3L403.5 219.3L403.0 223.0L402.1 226.5L400.7 229.6L398.9 232.3L396.8 234.4L394.4 236.1L391.7 237.1L388.9 237.5L386.0 237.3L383.1 236.5L380.2 235.1L377.5 233.1L374.9 230.5L372.6 227.6L370.5 224.2L368.9 220.5L367.6 216.7L366.8 212.7L366.4 208.7L366.5 204.7L367.0 201.0L367.9 197.5L369.3 194.4L371.1 191.7L373.2 189.6L375.6 187.9L378.3 186.9L381.1 186.5L384.0 186.7L386.9 187.5L389.8 188.9L392.5 190.9L395.1 193.5L397.4 196.4L399.5 199.8L401.1 203.5Z",7],["M 235 280 C 235 225, 290 205, 360 212 C 415 218, 435 260, 420 315 C 405 350, 330 355, 275 340 C 245 330, 235 305, 235 280 Z",4],["M 235 275 C 235 255, 265 252, 285 268 C 300 282, 295 315, 270 322 C 245 326, 235 302, 235 275 Z",7],["M297.0 182.0a28.0 28.0 0 1 0 56.0 0a28.0 28.0 0 1 0 -56.0 0Z",3],["M 325 154 C 335 132, 365 132, 365 150 C 352 158, 336 158, 325 154 Z",1]],"deco2":[["M 320 255 Q 335 245 350 255","none","#1e293b",3.5,""],["M250.0 276.0a4.0 4.0 0 1 0 8.0 0a4.0 4.0 0 1 0 -8.0 0Z","#1e293b","",2.0,""],["M 248 302 Q 262 310 274 300","none","#1e293b",3.0,""],["M 240 430 Q 410 448 600 430","none","#1e293b",3.0,""],["M 280 455 Q 410 470 550 455","none","#1e293b",2.5,""]]},{"name":"דּוּבִּי לְבָבוֹת חָמוּד","w":800.0,"h":600.0,"pal":["#7dd3fc","#f87171","#f9a8d4","#6b4423","#fde047","#c08497","#f8fafc"],"labels":["א","ג","ה","ח","י","ל","ס"],"cnames":["תְּכֵלֶת","אָדוֹם","וָרוֹד בָּהִיר","חוּם כֵּהֶה","צָהוֹב שֶׁמֶשׁ","וָרוֹד עַתִּיק","לָבָן שַׁמֶּנֶת"],"sh":[["M0.0 0.0h800.0v600.0h-800.0Z",0],["M 150 140 C 130 110, 85 125, 100 165 C 115 195, 150 215, 150 215 C 150 215, 185 195, 200 165 C 215 125, 170 110, 150 140 Z",2],["M 650 140 C 630 110, 585 125, 600 165 C 615 195, 650 215, 650 215 C 650 215, 685 195, 700 165 C 715 125, 670 110, 650 140 Z",1],["M145 280L156 304L182 306L162 323L168 348L145 334L122 348L128 323L108 306L134 304Z",4],["M655 280L666 304L692 306L672 323L678 348L655 334L632 348L638 323L618 306L644 304Z",4],["M233.0 145.0a52.0 52.0 0 1 0 104.0 0a52.0 52.0 0 1 0 -104.0 0Z",3],["M264.0 152.0a28.0 28.0 0 1 0 56.0 0a28.0 28.0 0 1 0 -56.0 0Z",5],["M463.0 145.0a52.0 52.0 0 1 0 104.0 0a52.0 52.0 0 1 0 -104.0 0Z",3],["M480.0 152.0a28.0 28.0 0 1 0 56.0 0a28.0 28.0 0 1 0 -56.0 0Z",5],["M 285 350 C 245 385, 245 480, 290 520 L 510 520 C 555 480, 555 385, 515 350 Z",3],["M223.0 510.0a52.0 38.0 0 1 0 104.0 0a52.0 38.0 0 1 0 -104.0 0Z",6],["M473.0 510.0a52.0 38.0 0 1 0 104.0 0a52.0 38.0 0 1 0 -104.0 0Z",6],["M265.0 245.0a135.0 115.0 0 1 0 270.0 0a135.0 115.0 0 1 0 -270.0 0Z",3],["M342.0 285.0a58.0 44.0 0 1 0 116.0 0a58.0 44.0 0 1 0 -116.0 0Z",6],["M378.0 264.0a22.0 15.0 0 1 0 44.0 0a22.0 15.0 0 1 0 -44.0 0Z",2],["M 400 395 C 365 345, 290 370, 315 435 C 340 485, 400 520, 400 520 C 400 520, 460 485, 485 435 C 510 370, 435 345, 400 395 Z",1]],"deco2":[["M331.0 222.0a14.0 14.0 0 1 0 28.0 0a14.0 14.0 0 1 0 -28.0 0Z","#1e293b","",2.0,""],["M336.5 218.0a4.5 4.5 0 1 0 9.0 0a4.5 4.5 0 1 0 -9.0 0Z","#ffffff","",2.0,""],["M441.0 222.0a14.0 14.0 0 1 0 28.0 0a14.0 14.0 0 1 0 -28.0 0Z","#1e293b","",2.0,""],["M446.5 218.0a4.5 4.5 0 1 0 9.0 0a4.5 4.5 0 1 0 -9.0 0Z","#ffffff","",2.0,""],["M 380 308 Q 400 324 420 308","none","#1e293b",3.0,""]]}];
+var PICBUILD=[PIC_UNICORN,PIC_FLOWER,PIC_CAPY,PIC_BEAR,PIC_SEA,PIC_HOUSE],NSYL=PICBUILD.length;
+LETTER_SHEETS.forEach(function(sh){PICBUILD.push(function(){return JSON.parse(JSON.stringify(sh));});});
 var CW=720;
 function buildRegions(pic){
-  var off=document.createElement('canvas');off.width=off.height=CW;
-  var x=off.getContext('2d',{willReadFrequently:true}),sc=CW/600;
-  x.fillStyle='#000';x.fillRect(0,0,CW,CW);x.setTransform(sc,0,0,sc,0,0);
+  var PW=pic.w||600,PH=pic.h||600,W=CW,H=Math.round(CW*PH/PW),sc=W/PW;
+  var off=document.createElement('canvas');off.width=W;off.height=H;
+  var x=off.getContext('2d',{willReadFrequently:true});
+  x.fillStyle='#000';x.fillRect(0,0,W,H);x.setTransform(sc,0,0,sc,0,0);
   var shapes=pic.sh.filter(function(s){return s[0]!=='~';}),paths=[],last=null;
-  x.lineWidth=3.4;x.lineJoin='round';x.lineCap='round';x.strokeStyle='#000';
+  x.lineWidth=3.4*600/PW*1.15;x.lineJoin='round';x.lineCap='round';x.strokeStyle='#000';
   pic.sh.forEach(function(s){
     if(s[0]==='~'){var C=new Path2D(s[1]);if(s[2]&&last){x.save();x.clip(last);x.stroke(C);x.restore();}else x.stroke(C);return;}
     var P=new Path2D(s[0]),id=paths.length+1,r=(id&31)*8,g=(id>>5)*8;paths.push(P);last=P;
     x.fillStyle='rgb('+r+','+g+','+(255-r)+')';x.fill(P);x.stroke(P);
   });
-  pic.cuts.forEach(function(c){x.stroke(new Path2D(c));});
-  var cuts=[];
-  var d=x.getImageData(0,0,CW,CW).data,N=CW*CW,lab=new Int32Array(N),i;
+  (pic.cuts||[]).forEach(function(c){x.stroke(new Path2D(c));});
+  var d=x.getImageData(0,0,W,H).data,N=W*H,lab=new Int32Array(N),i;
   function near8(v){var m=v%8;return m<=1||m>=7;}
   for(i=0;i<N;i++){
     var r=d[i*4],g=d[i*4+1],b=d[i*4+2];lab[i]=-1;
@@ -1045,27 +1048,34 @@ function buildRegions(pic){
   for(i=0;i<N;i++){
     if(lab[i]<0||comp[i]>=0)continue;
     var c=comps.length,sp=0,n=0,L=lab[i];st[sp++]=i;comp[i]=c;
-    while(sp){var q=st[--sp];n++;var qx=q%CW,qy=(q/CW)|0;
+    while(sp){var q=st[--sp];n++;var qx=q%W,qy=(q/W)|0;
       if(qx>0&&comp[q-1]<0&&lab[q-1]===L){comp[q-1]=c;st[sp++]=q-1;}
-      if(qx<CW-1&&comp[q+1]<0&&lab[q+1]===L){comp[q+1]=c;st[sp++]=q+1;}
-      if(qy>0&&comp[q-CW]<0&&lab[q-CW]===L){comp[q-CW]=c;st[sp++]=q-CW;}
-      if(qy<CW-1&&comp[q+CW]<0&&lab[q+CW]===L){comp[q+CW]=c;st[sp++]=q+CW;}}
+      if(qx<W-1&&comp[q+1]<0&&lab[q+1]===L){comp[q+1]=c;st[sp++]=q+1;}
+      if(qy>0&&comp[q-W]<0&&lab[q-W]===L){comp[q-W]=c;st[sp++]=q-W;}
+      if(qy<H-1&&comp[q+W]<0&&lab[q+W]===L){comp[q+W]=c;st[sp++]=q+W;}}
     comps.push({k:shapes[L][1],n:n,filled:false,tiny:n<90,lx:0,ly:0,best:-1});
   }
   /* distance to the nearest edge, to place each label in the roomiest spot */
   var dt=new Uint16Array(N),INF=60000;
-  for(i=0;i<N;i++){var cc=comp[i],xx=i%CW,yy=(i/CW)|0;
-    dt[i]=(cc<0||xx===0||yy===0||xx===CW-1||yy===CW-1||comp[i-1]!==cc||comp[i+1]!==cc||comp[i-CW]!==cc||comp[i+CW]!==cc)?0:INF;}
-  for(var y=1;y<CW;y++)for(var xq=1;xq<CW-1;xq++){i=y*CW+xq;if(dt[i]){var v=dt[i];v=Math.min(v,dt[i-1]+3,dt[i-CW]+3,dt[i-CW-1]+4,dt[i-CW+1]+4);dt[i]=v;}}
-  for(var y2=CW-2;y2>=0;y2--)for(var x2=CW-2;x2>0;x2--){i=y2*CW+x2;if(dt[i]){var w=dt[i];w=Math.min(w,dt[i+1]+3,dt[i+CW]+3,dt[i+CW+1]+4,dt[i+CW-1]+4);dt[i]=w;}}
-  for(i=0;i<N;i++){var k=comp[i];if(k>=0&&dt[i]>comps[k].best){comps[k].best=dt[i];comps[k].lx=i%CW;comps[k].ly=(i/CW)|0;}}
+  for(i=0;i<N;i++){var cc=comp[i],xx=i%W,yy=(i/W)|0;
+    dt[i]=(cc<0||xx===0||yy===0||xx===W-1||yy===H-1||comp[i-1]!==cc||comp[i+1]!==cc||comp[i-W]!==cc||comp[i+W]!==cc)?0:INF;}
+  for(var y=1;y<H;y++)for(var xq=1;xq<W-1;xq++){i=y*W+xq;if(dt[i]){var v=dt[i];v=Math.min(v,dt[i-1]+3,dt[i-W]+3,dt[i-W-1]+4,dt[i-W+1]+4);dt[i]=v;}}
+  for(var y2=H-2;y2>=0;y2--)for(var x2=W-2;x2>0;x2--){i=y2*W+x2;if(dt[i]){var w=dt[i];w=Math.min(w,dt[i+1]+3,dt[i+W]+3,dt[i+W+1]+4,dt[i+W-1]+4);dt[i]=w;}}
+  for(i=0;i<N;i++){var k=comp[i];if(k>=0&&dt[i]>comps[k].best){comps[k].best=dt[i];comps[k].lx=i%W;comps[k].ly=(i/W)|0;}}
   comps.forEach(function(o){var px=o.best/3;o.fs=Math.max(11,Math.min(28,px*1.1));if(px<3.5)o.tiny=true;if(o.tiny)o.filled=true;});
-  return {comp:comp,comps:comps,paths:paths,cuts:cuts};
+  return {comp:comp,comps:comps,W:W,H:H,sc:sc};
+}
+function drawDeco(x,pic){
+  (pic.deco||[]).forEach(function(dd){x.fillStyle=dd[1];x.fill(new Path2D(dd[0]));});
+  (pic.deco2||[]).forEach(function(dd){var P=new Path2D(dd[0]);
+    if(dd[1]&&dd[1]!=='none'){x.fillStyle=dd[1];x.fill(P);}
+    if(dd[2]&&dd[2]!=='none'){x.strokeStyle=dd[2];x.lineWidth=dd[3]||2;x.setLineDash(dd[4]?dd[4].split(/[ ,]+/).map(Number):[]);x.stroke(P);x.setLineDash([]);}});
 }
 function hexRGB(h){var n=parseInt(h.slice(1),16);return [n>>16&255,n>>8&255,n&255];}
 function startColor(idx){
   var pic=PICBUILD[idx](),reg=buildRegions(pic),saved=load('cp'+idx,null),lab=[];
-  if(saved&&saved.lab&&saved.lab.length===pic.pal.length){lab=saved.lab.map(function(x){return {s:x};});
+  if(pic.labels){lab=pic.labels.map(function(x){return {s:x};});(saved&&saved.f||[]).forEach(function(i){if(reg.comps[i])reg.comps[i].filled=true;});}
+  else if(saved&&saved.lab&&saved.lab.length===pic.pal.length){lab=saved.lab.map(function(x){return {s:x};});
     (saved.f||[]).forEach(function(i){if(reg.comps[i])reg.comps[i].filled=true;});}
   else{
     var letters=shuffle(pool()),seen={},vs=[PAT,KAM,SHVA],tries=0;
@@ -1085,27 +1095,29 @@ function saveColorProg(){
 /* gallery of pictures */
 function renderGallery(){
   var done=load('cdone',[]);
-  var cards=PICBUILD.map(function(fn,i){
+  function card(fn,i){
     var pic=fn(),isDone=done.indexOf(i)>-1,pct=load('cpct'+i,0),st;
     if(pct>0&&pct<100)st='<span class="gst go">הִתְחַלְתְּ · '+pct+'%</span><span class="gbar"><i style="width:'+pct+'%"></i></span>';
     else if(isDone)st='<span class="gst ok">✓ צָבַעְתְּ!</span>';
     else st='<span class="gst new">✨ חָדָשׁ</span>';
-    return '<button class="gcard" data-act="pickpic" data-i="'+i+'"><canvas class="gthumb" data-i="'+i+'" width="240" height="240"></canvas><span class="gname heb">'+pic.name+'</span>'+st+'</button>';
-  }).join('');
+    return '<button class="gcard" data-act="pickpic" data-i="'+i+'"><canvas class="gthumb" data-i="'+i+'" width="240" height="'+Math.round(240*(pic.h||600)/(pic.w||600))+'"></canvas><span class="gname heb">'+pic.name+'</span>'+st+'</button>';
+  }
+  var sy='',lt='';PICBUILD.forEach(function(fn,i){if(i<NSYL)sy+=card(fn,i);else lt+=card(fn,i);});
+  var cards=sy+'</div><h3 class="secline heb">🔤 דַּפֵּי אוֹתִיּוֹת</h3><p class="tip heb">כָּל אוֹת הִיא צֶבַע. צוֹבְעִים לְפִי הַמַּפְתֵּחַ!</p><div class="gallery">'+lt;
   return '<div class="bar t-pink"><button class="round" data-act="home" aria-label="לדף הבית">'+HOME+'</button><h2 class="bt heb">🎨 עוֹלַם הַצְּבִיעָה</h2><div class="pill" aria-label="'+coins()+' כוכבים">'+STAR+'<b>'+coins()+'</b></div></div>'+
-    '<p class="q heb">שָׁקֵד, אֵיזֶה צִיּוּר בָּא לָךְ לִצְבֹּעַ?</p><div class="gallery">'+cards+'</div>';
+    '<p class="q heb">שָׁקֵד, אֵיזֶה צִיּוּר בָּא לָךְ לִצְבֹּעַ?</p><h3 class="secline heb">🎨 צִיּוּרִים לְפִי הֲבָרוֹת</h3><div class="gallery">'+cards+'</div>';
 }
 function drawThumbs(){
   var done=load('cdone',[]);
   document.querySelectorAll('.gthumb').forEach(function(cv){
-    var i=+cv.dataset.i,pic=PICBUILD[i](),x=cv.getContext('2d'),sc=cv.width/600,color=done.indexOf(i)>-1&&!(load('cpct'+i,0)>0&&load('cpct'+i,0)<100),last=null;
+    var i=+cv.dataset.i,pic=PICBUILD[i](),x=cv.getContext('2d'),sc=cv.width/(pic.w||600),color=done.indexOf(i)>-1&&!(load('cpct'+i,0)>0&&load('cpct'+i,0)<100),last=null;
     x.setTransform(sc,0,0,sc,0,0);x.lineJoin='round';x.lineCap='round';x.strokeStyle='#4a3a5a';x.lineWidth=4;
     pic.sh.forEach(function(sh){
       if(sh[0]==='~'){var C=new Path2D(sh[1]);if(sh[2]&&last){x.save();x.clip(last);x.stroke(C);x.restore();}else x.stroke(C);return;}
       var P=new Path2D(sh[0]);last=P;x.fillStyle=color?pic.pal[sh[1]]:'#fff';x.fill(P);x.stroke(P);
     });
-    pic.cuts.forEach(function(c){x.stroke(new Path2D(c));});
-    (pic.deco||[]).forEach(function(dd){x.fillStyle=dd[1];x.fill(new Path2D(dd[0]));});
+    (pic.cuts||[]).forEach(function(c){x.stroke(new Path2D(c));});
+    drawDeco(x,pic);
   });
 }
 function colorDone(k){return S.cur.reg.comps.every(function(o){return o.k!==k||o.filled;});}
@@ -1113,32 +1125,31 @@ function colorCount(){var t=0,f=0;S.cur.reg.comps.forEach(function(o){if(!o.tiny
 function renderColor(){
   var c=S.cur,cnt=colorCount();
   var pal=c.pal.map(function(col,k){
-    return '<button class="sw heb'+(colorDone(k)?' done':'')+'" data-act="pickc" data-k="'+k+'" aria-pressed="'+(c.selC===k)+'"><i style="background:'+col+'"></i><b>'+c.lab[k].s+'</b></button>';
+    return '<button class="sw heb'+(colorDone(k)?' done':'')+'" data-act="pickc" data-k="'+k+'" aria-pressed="'+(c.selC===k)+'"><i style="background:'+col+'"></i><b>'+c.lab[k].s+'</b>'+(c.pic.cnames?'<small>'+c.pic.cnames[k]+'</small>':'')+'</button>';
   }).join('');
   return '<div class="bar t-pink"><button class="round" data-act="home" aria-label="לדף הבית">'+HOME+'</button>'+
     '<div class="dots heb" dir="ltr" style="font-size:18px;font-weight:700;color:var(--muted)">'+cnt[0]+' / '+cnt[1]+'</div><div class="pill" aria-label="כוכבים">'+STAR+'<b>'+S.stars+'</b></div></div>'+
     '<h2 class="q heb">'+(c.selC===null?'שָׁקֵד, בַּחֲרִי צֶבַע 🎨':'צִבְעִי אֶת הַחֲלָקִים עִם <span style="display:inline-block;width:22px;height:22px;border-radius:11px;vertical-align:middle;border:2px solid #3a3a4a;background:'+c.pal[c.selC]+'"></span> <span style="font-size:34px">'+c.lab[c.selC].s+'</span>')+'</h2>'+
-    '<div class="canvas"><canvas id="cv" width="'+CW+'" height="'+CW+'" role="img" aria-label="'+c.pic.name+'"></canvas></div>'+
+    '<div class="canvas"><canvas id="cv" width="'+c.reg.W+'" height="'+c.reg.H+'" role="img" aria-label="'+c.pic.name+'"></canvas></div>'+
     '<div class="pal">'+pal+'</div>'+
     '<p class="fb heb" id="fb" aria-live="polite"></p>';
 }
 function drawColor(){
   var cv=document.getElementById('cv');if(!cv)return;
-  var c=S.cur,R=c.reg,x=cv.getContext('2d'),img=x.createImageData(CW,CW),d=img.data,N=CW*CW,i;
+  var c=S.cur,R=c.reg,W=R.W,H=R.H,x=cv.getContext('2d');if(!R.img)R.img=x.createImageData(W,H);var img=R.img,d=img.data,N=W*H,i;
   for(i=0;i<N;i++){var k=R.comp[i],o=i*4,col=null;
     if(k<0||(R.comps[k].tiny&&R.comps[k].n<25)){d[o]=58;d[o+1]=58;d[o+2]=74;d[o+3]=255;continue;}
     if(R.comps[k].filled)col=c.rgb[R.comps[k].k];
     if(col){d[o]=col[0];d[o+1]=col[1];d[o+2]=col[2];}else{d[o]=d[o+1]=d[o+2]=255;}d[o+3]=255;}
   x.putImageData(img,0,0);
-  var sc=CW/600;x.setTransform(sc,0,0,sc,0,0);
-  (c.pic.deco||[]).forEach(function(dd){x.fillStyle=dd[1];x.fill(new Path2D(dd[0]));});
+  x.setTransform(R.sc,0,0,R.sc,0,0);drawDeco(x,c.pic);
   x.setTransform(1,0,0,1,0,0);x.textAlign='center';x.textBaseline='middle';x.fillStyle='#3a3a4a';
   R.comps.forEach(function(o){if(o.filled)return;x.font='700 '+Math.round(o.fs)+'px "Noto Sans Hebrew",sans-serif';x.fillText(c.lab[o.k].s,o.lx,o.ly);});
   cv.onpointerdown=function(e){
     if(document.getElementById('exitModal'))return;
-    var r=cv.getBoundingClientRect(),px=Math.round((e.clientX-r.left)*CW/r.width),py=Math.round((e.clientY-r.top)*CW/r.height),k=-1;
+    var r=cv.getBoundingClientRect(),px=Math.round((e.clientX-r.left)*W/r.width),py=Math.round((e.clientY-r.top)*H/r.height),k=-1;
     for(var rad=0;rad<=8&&k<0;rad+=2)for(var dy=-rad;dy<=rad&&k<0;dy+=2)for(var dx=-rad;dx<=rad&&k<0;dx+=2){
-      var xx=px+dx,yy=py+dy;if(xx>=0&&yy>=0&&xx<CW&&yy<CW)k=R.comp[yy*CW+xx];}
+      var xx=px+dx,yy=py+dy;if(xx>=0&&yy>=0&&xx<W&&yy<H)k=R.comp[yy*W+xx];}
     if(k>=0)paintComp(k);
   };
 }
