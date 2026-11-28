@@ -1,5 +1,5 @@
 // keeps the game working offline after the first visit
-const CACHE='shaked-v5';
+const CACHE='shaked-v6';
 const FILES=['./','index.html','manifest.json','icon-192.png','icon-512.png','icon-180.png','cover.jpg','a_book.png','a_capycrown.png','a_capyheart.png','a_capylie.png','a_capysun.png','a_magnifier.png','a_palette.png','a_puzzle.png','a_unimag.jpg','s_hdr.jpg','s_capy.jpg','s_uni.jpg','s_bow.png','s_crown.png','s_flower.png','s_glasses.png','s_party.png','s_starbuddy.png','s_sun.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)));self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('shaked-')&&k!==CACHE).map(k=>caches.delete(k)))));self.clients.claim();});
