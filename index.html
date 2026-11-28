@@ -1,4 +1,4 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>אותיות של שקד</title>
+<!doctype html><html lang="he" dir="rtl" data-theme="light"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>אותיות של שקד</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#2d6cdf">
 <meta name="mobile-web-app-capable" content="yes">
@@ -196,6 +196,47 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .sw b{font-size:30px;font-weight:800;line-height:1.2}
 .sw[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 3px var(--ink);transform:translateY(-3px)}
 .sw.done{opacity:.35}
+/* shop */
+.shoprow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.shopbtn{min-height:64px;border-radius:22px;background:var(--ct);font-size:22px;font-weight:800;box-shadow:0 5px 0 var(--shadow)}
+.shopbtn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--shadow)}
+.shopnote{margin:0;font-size:20px;font-weight:700;color:var(--purple);text-align:center}
+.shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.shelf.items{grid-template-columns:repeat(3,minmax(0,1fr))}
+.prod{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:10px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.prod svg{width:100%;max-width:150px;height:auto}
+.prod .nm{font-size:22px;font-weight:800;line-height:1.3}
+.items .prod .nm{font-size:18px}
+.prod .pr{display:flex;align-items:center;gap:4px;font-size:18px;font-weight:700;color:var(--muted)}
+.prod .pr svg{width:20px;height:20px}
+.buy{width:100%;min-height:46px;border-radius:14px;font-size:17px;font-weight:800;background:var(--green);color:var(--on-accent)}
+.buy[disabled]{background:var(--line);color:var(--muted)}
+.buy.own{background:var(--green-t);color:var(--green)}
+.stage{background:linear-gradient(var(--purple-t),var(--card));border-radius:30px;padding:10px;display:flex;justify-content:center}
+.stage svg{width:100%;max-width:300px;height:auto}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{min-height:48px;padding:6px 14px;border-radius:24px;background:var(--card);border:2px solid var(--line);font-size:19px;font-weight:700}
+.chip[aria-pressed="true"]{background:var(--purple);border-color:var(--purple);color:var(--on-accent)}
+.secT{margin:4px 0 0;font-size:22px;font-weight:800;text-align:center}
+/* cover design */
+body{background:linear-gradient(180deg,#8ad0fd 0,#bfe0fb 240px,#e9e3fb 520px,#f8def6 100%) fixed}
+body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:110px;pointer-events:none;z-index:0;
+  background:radial-gradient(70px 55px at 8% 100%,#fff 98%,transparent),radial-gradient(90px 60px at 26% 105%,#fbe7fb 98%,transparent),radial-gradient(80px 58px at 46% 100%,#fff 98%,transparent),radial-gradient(95px 62px at 66% 106%,#f7e0fb 98%,transparent),radial-gradient(75px 55px at 85% 100%,#fff 98%,transparent),radial-gradient(70px 50px at 100% 104%,#fbe7fb 98%,transparent);opacity:.95}
+.app{position:relative;z-index:1;padding-bottom:110px}
+.cover{position:relative;margin:-16px -16px 0;}
+.cover img{display:block;width:100%;height:auto;
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent),linear-gradient(#000 78%,transparent);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent),linear-gradient(#000 78%,transparent);mask-composite:intersect}
+.cover .pill{position:absolute;top:10px;left:10px;box-shadow:0 3px 10px rgba(80,60,140,.25)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tile{border:3px solid rgba(255,255,255,.9);border-radius:30px;box-shadow:0 6px 0 rgba(150,130,200,.35),0 10px 22px rgba(120,100,190,.18);background:linear-gradient(160deg,#fff 0%,var(--ct) 55%)}
+.tile:active{box-shadow:0 2px 0 rgba(150,130,200,.35)}
+.tile.t-orange{--ct:#ffeab3}.tile.t-pink{--ct:#ffd6ea}.tile.t-teal{--ct:#cdeff3}.tile.t-purple{--ct:#e6dafd}.tile.t-blue{--ct:#d3e5ff}.tile.t-green{--ct:#d7f3cf}
+.tile .tt{color:#4b2a6b}
+.shopbtn{border:3px solid rgba(255,255,255,.9);background:linear-gradient(160deg,#fff 0%,var(--ct) 60%);color:#4b2a6b}
+.shopbtn.t-pink{--ct:#ffc9e3}.shopbtn.t-purple{--ct:#dccdfd}
+.ghost,.round{background:rgba(255,255,255,.85)}
+.note{background:rgba(255,255,255,.85)}
 @media (prefers-reduced-motion: reduce){
   .sheet{animation:none}
   .opt.no,.ok{animation:none}
@@ -579,6 +620,130 @@ function next(){
 
 
 
+
+/* ---------- shop & dolls ---------- */
+S.spent=load('spent',0);S.own=load('own',{dolls:[],items:[]});S.active=load('active',null);S.outfit=load('outfit',{});S.pending=null;
+var DOLL_PRICE=50,ITEM_PRICE=10;
+function coins(){return Math.max(0,S.total-S.spent);}
+var STK='stroke="#4a3a5a" stroke-width="3" stroke-linejoin="round"';
+var DOLLS=[
+ {id:'capy',name:'קָפִּיבָּרָה',
+  back:'<ellipse cx="100" cy="176" rx="55" ry="50" fill="#b5814f" '+STK+'/><ellipse cx="100" cy="186" rx="32" ry="30" fill="#d4a373"/><ellipse cx="72" cy="224" rx="17" ry="9" fill="#6b4226" '+STK+'/><ellipse cx="128" cy="224" rx="17" ry="9" fill="#6b4226" '+STK+'/>',
+  front:'<ellipse cx="52" cy="168" rx="12" ry="22" fill="#a8743f" '+STK+'/><ellipse cx="148" cy="168" rx="12" ry="22" fill="#a8743f" '+STK+'/>'+
+   '<circle cx="58" cy="48" r="11" fill="#8a5a37" '+STK+'/><circle cx="142" cy="48" r="11" fill="#8a5a37" '+STK+'/>'+
+   '<ellipse cx="100" cy="82" rx="54" ry="44" fill="#b5814f" '+STK+'/><ellipse cx="100" cy="100" rx="34" ry="22" fill="#9c6a40"/>'+
+   '<ellipse cx="90" cy="96" rx="4" ry="3" fill="#3b2414"/><ellipse cx="110" cy="96" rx="4" ry="3" fill="#3b2414"/>'+
+   '<circle cx="78" cy="74" r="6" fill="#2b1a10"/><circle cx="80" cy="72" r="2" fill="#fff"/><circle cx="122" cy="74" r="6" fill="#2b1a10"/><circle cx="124" cy="72" r="2" fill="#fff"/>'+
+   '<path d="M92 110 Q100 116 108 110" fill="none" stroke="#3b2414" stroke-width="2.5" stroke-linecap="round"/>'+
+   '<circle cx="64" cy="94" r="7" fill="#f4a6a6" opacity=".7"/><circle cx="136" cy="94" r="7" fill="#f4a6a6" opacity=".7"/>',
+  top:''},
+ {id:'uni',name:'חַד־קֶרֶן',
+  back:'<circle cx="160" cy="210" r="13" fill="#f7a8d0" '+STK+'/><circle cx="170" cy="194" r="12" fill="#b9a2ff" '+STK+'/><circle cx="172" cy="178" r="11" fill="#8fd3ff" '+STK+'/>'+
+   '<ellipse cx="100" cy="176" rx="55" ry="50" fill="#fdfbff" '+STK+'/><ellipse cx="72" cy="224" rx="17" ry="9" fill="#c9b6f2" '+STK+'/><ellipse cx="128" cy="224" rx="17" ry="9" fill="#c9b6f2" '+STK+'/>',
+  front:'<ellipse cx="52" cy="168" rx="12" ry="22" fill="#fdfbff" '+STK+'/><ellipse cx="148" cy="168" rx="12" ry="22" fill="#fdfbff" '+STK+'/>'+
+   '<polygon points="62,58 66,24 84,46" fill="#fdfbff" '+STK+'/><polygon points="138,58 134,24 116,46" fill="#fdfbff" '+STK+'/>'+
+   '<ellipse cx="100" cy="82" rx="50" ry="44" fill="#fdfbff" '+STK+'/>'+
+   '<circle cx="78" cy="42" r="13" fill="#ffd166" '+STK+'/><circle cx="60" cy="54" r="14" fill="#f7a8d0" '+STK+'/><circle cx="51" cy="76" r="13" fill="#b9a2ff" '+STK+'/><circle cx="54" cy="99" r="12" fill="#8fd3ff" '+STK+'/>'+
+   '<ellipse cx="100" cy="103" rx="30" ry="18" fill="#ffe0ee"/><ellipse cx="91" cy="101" rx="3.5" ry="2.5" fill="#d77fa1"/><ellipse cx="109" cy="101" rx="3.5" ry="2.5" fill="#d77fa1"/>'+
+   '<circle cx="80" cy="76" r="6" fill="#2b1a3a"/><circle cx="82" cy="74" r="2" fill="#fff"/><circle cx="120" cy="76" r="6" fill="#2b1a3a"/><circle cx="122" cy="74" r="2" fill="#fff"/>'+
+   '<path d="M73 69 l-5 -4 M126 69 l5 -4" stroke="#2b1a3a" stroke-width="2.5" stroke-linecap="round"/>'+
+   '<path d="M93 112 Q100 117 107 112" fill="none" stroke="#2b1a3a" stroke-width="2.5" stroke-linecap="round"/>'+
+   '<circle cx="66" cy="96" r="7" fill="#f7a8d0" opacity=".6"/><circle cx="134" cy="96" r="7" fill="#f7a8d0" opacity=".6"/>',
+  top:'<polygon points="100,6 89,44 111,44" fill="#ffd166" stroke="#b8860b" stroke-width="3" stroke-linejoin="round"/><path d="M93 34 L107 28 M95 24 L105 19" stroke="#b8860b" stroke-width="2.5"/>'}
+];
+var ITEMS=[
+ {id:'crown',slot:'head',name:'כֶּתֶר',svg:'<polygon points="66,46 72,18 86,34 100,12 114,34 128,18 134,46" fill="#ffd23f" stroke="#b8860b" stroke-width="3" stroke-linejoin="round"/><circle cx="100" cy="36" r="5" fill="#e2483d"/><circle cx="80" cy="40" r="4" fill="#2d6cdf"/><circle cx="120" cy="40" r="4" fill="#1b8a52"/>'},
+ {id:'party',slot:'head',name:'כּוֹבַע מְסִבָּה',svg:'<polygon points="76,46 100,0 124,46" fill="#6fd3ff" stroke="#2d6cdf" stroke-width="3" stroke-linejoin="round"/><circle cx="92" cy="34" r="4" fill="#ffd23f"/><circle cx="106" cy="22" r="4" fill="#ff6fa5"/><circle cx="108" cy="40" r="4" fill="#fff"/><circle cx="100" cy="2" r="8" fill="#ff6fa5"/>'},
+ {id:'bow',slot:'head',name:'סֶרֶט',svg:'<polygon points="126,40 104,24 104,56" fill="#ff6fa5" stroke="#b8336a" stroke-width="3" stroke-linejoin="round"/><polygon points="126,40 148,24 148,56" fill="#ff6fa5" stroke="#b8336a" stroke-width="3" stroke-linejoin="round"/><circle cx="126" cy="40" r="7" fill="#ffd1e6" stroke="#b8336a" stroke-width="3"/>'},
+ {id:'flower',slot:'head',name:'פֶּרַח',svg:'<g transform="translate(130 40)"><circle cx="0" cy="-11" r="9" fill="#fff" stroke="#c94f7c" stroke-width="2"/><circle cx="10" cy="-3" r="9" fill="#fff" stroke="#c94f7c" stroke-width="2"/><circle cx="6" cy="9" r="9" fill="#fff" stroke="#c94f7c" stroke-width="2"/><circle cx="-6" cy="9" r="9" fill="#fff" stroke="#c94f7c" stroke-width="2"/><circle cx="-10" cy="-3" r="9" fill="#fff" stroke="#c94f7c" stroke-width="2"/><circle cx="0" cy="0" r="7" fill="#ffd23f"/></g>'},
+ {id:'glasses',slot:'eyes',name:'מִשְׁקָפַיִם',svg:'<circle cx="79" cy="75" r="14" fill="rgba(255,255,255,.3)" stroke="#2d6cdf" stroke-width="3.5"/><circle cx="121" cy="75" r="14" fill="rgba(255,255,255,.3)" stroke="#2d6cdf" stroke-width="3.5"/><path d="M93 74 Q100 69 107 74" fill="none" stroke="#2d6cdf" stroke-width="3.5"/>'},
+ {id:'sun',slot:'eyes',name:'מִשְׁקְפֵי שֶׁמֶשׁ',svg:'<path d="M62 66 H96 Q96 90 79 90 Q62 90 62 66 Z" fill="#222"/><path d="M104 66 H138 Q138 90 121 90 Q104 90 104 66 Z" fill="#222"/><path d="M96 68 H104" stroke="#222" stroke-width="4"/><path d="M68 71 l8 0" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/><path d="M110 71 l8 0" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>'},
+ {id:'dress',slot:'body',name:'שִׂמְלָה',svg:'<path d="M60 140 Q100 128 140 140 L162 214 Q100 234 38 214 Z" fill="#ff8fc7" stroke="#b8336a" stroke-width="3" stroke-linejoin="round"/><circle cx="80" cy="190" r="5" fill="#fff"/><circle cx="104" cy="204" r="5" fill="#fff"/><circle cx="126" cy="184" r="5" fill="#fff"/><circle cx="96" cy="166" r="5" fill="#fff"/>'},
+ {id:'shirt',slot:'body',name:'חֻלְצָה',svg:'<path d="M50 140 Q100 126 150 140 L152 198 Q100 210 48 198 Z" fill="#6fa8ff" stroke="#2d6cdf" stroke-width="3" stroke-linejoin="round"/><path d="M100 150 L100 200" stroke="#2d6cdf" stroke-width="2"/><circle cx="100" cy="162" r="3" fill="#fff"/><circle cx="100" cy="178" r="3" fill="#fff"/><polygon points="100,170 92,162 108,162" fill="#ffd23f" opacity="0"/>'},
+ {id:'scarf',slot:'neck',name:'צָעִיף',svg:'<path d="M56 120 Q100 140 144 120 L146 136 Q100 156 54 136 Z" fill="#e2483d" stroke="#8c1f18" stroke-width="3" stroke-linejoin="round"/><path d="M118 138 L114 176 L130 176 L132 136 Z" fill="#e2483d" stroke="#8c1f18" stroke-width="3" stroke-linejoin="round"/><path d="M116 168 H130" stroke="#ffd23f" stroke-width="3"/>'},
+ {id:'neck',slot:'neck',name:'שַׁרְשֶׁרֶת',svg:'<path d="M66 124 Q100 152 134 124" fill="none" stroke="#ffd23f" stroke-width="4"/><path d="M100 140 C92 132 84 142 100 154 C116 142 108 132 100 140 Z" fill="#ff6fa5" stroke="#b8336a" stroke-width="2"/>'},
+ {id:'balloon',slot:'hand',name:'בָּלוֹן',svg:'<path d="M150 182 Q166 130 176 96" fill="none" stroke="#4a3a5a" stroke-width="2"/><ellipse cx="178" cy="68" rx="20" ry="26" fill="#ef476f" stroke="#9b1d3a" stroke-width="3"/><path d="M174 94 l4 6 l4 -6 Z" fill="#ef476f"/><ellipse cx="171" cy="58" rx="5" ry="8" fill="#fff" opacity=".5"/>'},
+ {id:'wand',slot:'hand',name:'שַׁרְבִיט קְסָמִים',svg:'<path d="M150 186 L178 132" stroke="#8d6e63" stroke-width="6" stroke-linecap="round"/><polygon points="180,112 185,124 198,124 188,132 192,145 180,137 168,145 172,132 162,124 175,124" fill="#ffd23f" stroke="#b8860b" stroke-width="2.5" stroke-linejoin="round"/>'}
+];
+var SLOTS=['body','front','neck','eyes','head','hand'];
+function dollById(id){return DOLLS.filter(function(d){return d.id===id;})[0];}
+function itemById(id){return ITEMS.filter(function(i){return i.id===id;})[0];}
+function dollSvg(dollId,outfit,extra){
+  var d=dollById(dollId)||DOLLS[0],o=outfit||{},sv=d.back;
+  if(extra)o=Object.assign({},o,extra);
+  SLOTS.forEach(function(sl){
+    if(sl==='front'){sv+=d.front+d.top;return;}
+    var it=o[sl]&&itemById(o[sl]);if(it)sv+=it.svg;
+  });
+  return '<svg viewBox="0 0 200 240" aria-hidden="true">'+sv+'</svg>';
+}
+function shopHint(){
+  var c=coins();
+  if(!S.own.dolls.length)return c>=DOLL_PRICE?'🛍️ יֵשׁ לָךְ מַסְפִּיק כּוֹכָבִים לְבֻבָּה!':'🧸 עוֹד '+(DOLL_PRICE-c)+' כּוֹכָבִים וְקוֹנִים בֻּבָּה!';
+  return c>=ITEM_PRICE?'🛍️ אֶפְשָׁר לִקְנוֹת מַשֶּׁהוּ חָדָשׁ בַּחֲנוּת!':'🎀 עוֹד '+(ITEM_PRICE-c)+' כּוֹכָבִים לְאַבְזָר חָדָשׁ';
+}
+function priceTag(n){return '<span class="pr">'+STAR+n+'</span>';}
+function buyBtn(kind,id,price,owned){
+  if(owned)return '<button class="buy own heb" disabled>יֵשׁ לָךְ ✓</button>';
+  var c=coins();
+  if(c<price)return '<button class="buy heb" disabled>חָסְרִים '+(price-c)+' ⭐</button>';
+  return '<button class="buy heb" data-act="buy" data-kind="'+kind+'" data-id="'+id+'">קְנִי</button>';
+}
+function renderShop(){
+  var hasDoll=S.own.dolls.length>0,preview=S.active||'capy';
+  var dolls=DOLLS.map(function(d){
+    return '<div class="prod">'+dollSvg(d.id,{})+'<button class="nm heb" data-act="sayname" data-n="'+d.name+'">'+d.name+'</button>'+priceTag(DOLL_PRICE)+buyBtn('doll',d.id,DOLL_PRICE,S.own.dolls.indexOf(d.id)>-1)+'</div>';
+  }).join('');
+  var items=ITEMS.map(function(it){
+    var ex={};ex[it.slot]=it.id;
+    return '<div class="prod">'+dollSvg(preview,{},ex)+'<button class="nm heb" data-act="sayname" data-n="'+it.name+'">'+it.name+'</button>'+priceTag(ITEM_PRICE)+
+      (hasDoll?buyBtn('item',it.id,ITEM_PRICE,S.own.items.indexOf(it.id)>-1):'<button class="buy heb" disabled>קֹדֶם בֻּבָּה</button>')+'</div>';
+  }).join('');
+  return '<div class="bar t-pink"><button class="round" data-act="home" aria-label="לדף הבית">'+HOME+'</button><h2 class="bt heb">🛍️ הַחֲנוּת</h2><div class="pill" aria-label="'+coins()+' כוכבים">'+STAR+'<b>'+coins()+'</b></div></div>'+
+    '<p class="shopnote heb">'+shopHint()+'</p>'+
+    '<h3 class="secT heb">בֻּבּוֹת</h3><div class="shelf">'+dolls+'</div>'+
+    '<h3 class="secT heb">בְּגָדִים וַאֲבִיזָרִים</h3><div class="shelf items">'+items+'</div>'+
+    '<p class="fb heb" id="fb" aria-live="polite"></p>';
+}
+function renderRoom(){
+  var head='<div class="bar t-purple"><button class="round" data-act="home" aria-label="לדף הבית">'+HOME+'</button><h2 class="bt heb">🧸 הַבֻּבּוֹת שֶׁלִּי</h2><div class="pill" aria-label="'+coins()+' כוכבים">'+STAR+'<b>'+coins()+'</b></div></div>';
+  if(!S.own.dolls.length){
+    return head+'<div class="stage">'+dollSvg('capy',{})+'</div><p class="q heb">עוֹד אֵין לָךְ בֻּבָּה. אוֹסְפִים '+DOLL_PRICE+' כּוֹכָבִים וְקוֹנִים בַּחֲנוּת!</p><p class="shopnote heb">'+shopHint()+'</p><div class="row"><button class="btn primary heb" data-act="shop">🛍️ לַחֲנוּת</button></div>';
+  }
+  if(S.own.dolls.indexOf(S.active)<0){S.active=S.own.dolls[0];save('active',S.active);}
+  var d=dollById(S.active),o=S.outfit[S.active]||{};
+  var switcher=S.own.dolls.length>1?'<div class="chips">'+S.own.dolls.map(function(id){return '<button class="chip heb" data-act="doll" data-id="'+id+'" aria-pressed="'+(id===S.active)+'">'+dollById(id).name+'</button>';}).join('')+'</div>':'';
+  var mine=ITEMS.filter(function(it){return S.own.items.indexOf(it.id)>-1;});
+  var chips=mine.length?'<p class="tip heb">לוֹחֲצִים כְּדֵי לְהַלְבִּישׁ אוֹ לְהוֹרִיד</p><div class="chips">'+mine.map(function(it){return '<button class="chip heb" data-act="wear" data-id="'+it.id+'" aria-pressed="'+(o[it.slot]===it.id)+'">'+it.name+'</button>';}).join('')+'</div>':'<p class="tip heb">עוֹד אֵין בְּגָדִים. כָּל בֶּגֶד בַּחֲנוּת עוֹלֶה '+ITEM_PRICE+' כּוֹכָבִים</p>';
+  return head+switcher+'<div class="stage">'+dollSvg(S.active,o)+'</div>'+
+    '<button class="q heb" data-act="sayname" data-n="'+d.name+'" style="align-self:center">'+d.name+' שֶׁל שָׁקֵד</button>'+chips+
+    '<p class="fb heb" id="fb" aria-live="polite"></p>'+
+    '<div class="row"><button class="btn primary heb" data-act="shop">🛍️ לַחֲנוּת</button></div>';
+}
+function askBuy(kind,id){
+  var price=kind==='doll'?DOLL_PRICE:ITEM_PRICE;if(coins()<price)return;
+  var nm=kind==='doll'?dollById(id).name:itemById(id).name;
+  S.pending={kind:kind,id:id,price:price,name:nm};
+  speak(nm);
+  $app.insertAdjacentHTML('beforeend','<div class="modal" id="buyModal" role="dialog" aria-modal="true"><div class="sheet"><div class="face" aria-hidden="true">🛍️</div><h2 class="heb">לִקְנוֹת '+nm+'?</h2><p class="heb">זֶה עוֹלֶה '+price+' כּוֹכָבִים</p><button class="btn stay heb" data-act="buyyes">כֵּן, לִקְנוֹת!</button><button class="btn heb" data-act="buyno">לֹא עַכְשָׁו</button></div></div>');
+}
+function doBuy(){
+  var p=S.pending,bm=document.getElementById('buyModal');if(bm)bm.remove();
+  if(!p||coins()<p.price)return;
+  S.spent+=p.price;save('spent',S.spent);
+  if(p.kind==='doll'){S.own.dolls.push(p.id);S.active=p.id;save('active',S.active);}
+  else{S.own.items.push(p.id);var it=itemById(p.id),o=S.outfit[S.active]||{};o[it.slot]=p.id;S.outfit[S.active]=o;save('outfit',S.outfit);}
+  save('own',S.own);S.pending=null;
+  go('room');tone(WIN);
+  var fb=document.getElementById('fb');if(fb){fb.className='fb heb';fb.textContent='🎉 קָנִית '+p.name+'!';}
+  speak(p.name);
+}
+function toggleWear(id){
+  var it=itemById(id),o=S.outfit[S.active]||{};
+  if(o[it.slot]===id)delete o[it.slot];else{o[it.slot]=id;speak(it.name);}
+  S.outfit[S.active]=o;save('outfit',S.outfit);tone([[880,0,.08]]);render();
+}
+
 /* ---------- coloring by syllables ---------- */
 /* pictures: palette colors + regions [shape, attrs, color index, label x, label y] */
 var PICS=[
@@ -784,8 +949,9 @@ function renderHome(){
   var note='';
   if(!('speechSynthesis' in window))note='המכשיר או האפליקציה הזו לא יכולים להשמיע קול. נסו לפתוח את הקישור בדפדפן Chrome.';
   else if(useEnglish())note='המשחק מקריא בעזרת הקול האנגלי של המכשיר. אפשר לשנות את זה בכפתור "למבוגרים".';
-  return '<header class="hello"><div><h1 class="heb">שָׁלוֹם שָׁקֵד!</h1><p class="heb">בּוֹאוּ נִלְמַד לִקְרֹא</p></div>'+
-    '<div class="pill" aria-label="'+S.total+' כוכבים">'+STAR+'<b>'+S.total+'</b></div></header>'+
+  return '<header class="cover"><img src="cover.jpg" alt=""><h1 class="vh">שָׁלוֹם שָׁקֵד! בּוֹאִי לְגַלּוֹת, לִלְמֹד וּלְשַׂחֵק!</h1>'+
+    '<div class="pill" aria-label="'+coins()+' כוכבים">'+STAR+'<b>'+coins()+'</b></div></header>'+
+    '<div class="shoprow"><button class="shopbtn t-pink heb" data-act="shop">🛍️ הַחֲנוּת</button><button class="shopbtn t-purple heb" data-act="room">🧸 הַבֻּבּוֹת שֶׁלִּי</button></div>'+
     '<div class="tiles">'+
       tile('build','orange','🧩','בּוֹנִים מִלָּה','מסדרים אותיות לפי התמונה')+
       tile('words','pink','דָּג','קוֹרְאִים מִלִּים','קוראים ובוחרים מילה לתמונה')+
@@ -856,6 +1022,7 @@ function renderEnd(){
     '<section class="end"><h1 class="heb">כָּל הַכָּבוֹד, שָׁקֵד!</h1>'+
     '<div class="stars" aria-label="'+S.stars+' כוכבים מתוך '+NN+'">'+st+'</div>'+
     '<p class="score heb">'+S.stars+' כּוֹכָבִים מִתּוֹךְ '+NN+'</p>'+
+    '<p class="shopnote heb">'+shopHint()+'</p>'+
     '<div class="row"><button class="btn primary heb" data-act="again">עוֹד פַּעַם</button><button class="btn heb" data-act="home">הַבַּיְתָה</button></div></section>';
 }
 function renderLab(){
@@ -896,7 +1063,7 @@ function renderSettings(){
 }
 var $app=document.getElementById('app');
 function render(){
-  var f={home:renderHome,game:renderGame,end:renderEnd,lab:renderLab,settings:renderSettings}[S.screen];
+  var f={home:renderHome,game:renderGame,end:renderEnd,lab:renderLab,settings:renderSettings,shop:renderShop,room:renderRoom}[S.screen];
   $app.innerHTML=f();
 }
 function go(screen){S.screen=screen;render();window.scrollTo(0,0);}
@@ -920,6 +1087,14 @@ $app.addEventListener('click',function(e){
   else if(a==='again'){startMode(S.mode);window.scrollTo(0,0);}
   else if(a==='sound'){S.sound=!S.sound;save('sound',S.sound);render();if(S.sound)tone(GOOD);}
   else if(a==='settings'){go('settings');}
+  else if(a==='shop'){go('shop');}
+  else if(a==='room'){go('room');}
+  else if(a==='buy'){askBuy(b.dataset.kind,b.dataset.id);}
+  else if(a==='buyyes'){doBuy();}
+  else if(a==='buyno'){var bm=document.getElementById('buyModal');if(bm)bm.remove();S.pending=null;}
+  else if(a==='wear'){toggleWear(b.dataset.id);}
+  else if(a==='doll'){S.active=b.dataset.id;save('active',S.active);render();speak(dollById(S.active).name);}
+  else if(a==='sayname'){speak(b.dataset.n);}
   else if(a==='voice'){S.voice=b.dataset.v;save('voice',S.voice);render();speak('בַּנָּנָה');}
   else if(a==='test'){speak('בַּנָּנָה');}
   else if(a==='lab-letter'){S.labI=+b.dataset.i;render();speak(soundOf(L[S.labI],S.labV));}
