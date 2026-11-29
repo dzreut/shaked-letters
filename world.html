@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>עולם של שקד</title>
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#ff5d9e">
@@ -35,7 +35,49 @@
         var(--bg-cream);
       color: var(--ink-main);
       min-height: 100vh;
+      min-height: 100dvh;
       overflow-x: hidden;
+      overflow-x: clip;
+      padding-top: max(12px, env(safe-area-inset-top));
+      padding-bottom: max(12px, env(safe-area-inset-bottom));
+      padding-left: max(12px, env(safe-area-inset-left));
+      padding-right: max(12px, env(safe-area-inset-right));
+    }
+
+    /* the stage never gets taller than the screen (phones in landscape) */
+    .stage-box {
+      aspect-ratio: 1 / 1;
+      max-width: min(460px, 100%, calc(100dvh - 150px));
+      min-width: 220px;
+    }
+
+    /* the shop / bag / album panel follows the screen height */
+    #studio-panel-content {
+      min-height: min(430px, 55dvh);
+      max-height: min(620px, 72dvh);
+      overscroll-behavior: contain;
+    }
+    @media (min-width: 1024px) {
+      #studio-panel-content { max-height: calc(100dvh - 210px); min-height: 430px; }
+    }
+    @media (orientation: landscape) and (max-height: 520px) {
+      #studio-panel-content { max-height: calc(100dvh - 40px); min-height: 0; }
+      .stage-box { max-width: min(100%, calc(100dvh - 40px)); }
+    }
+    @media (max-width: 360px) {
+      .char-switch-btn { padding: 6px 9px !important; font-size: 11px !important; }
+      .display-title { font-size: 1.15rem !important; }
+    }
+
+    .mission-tag {
+      font-size: 10px;
+      font-weight: 900;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      border-radius: 999px;
+      padding: 0 6px;
+      margin-inline-start: 4px;
     }
 
     .display-title {
@@ -168,6 +210,9 @@
             <button type="button" data-char-switch="labubu" class="char-switch-btn bubbly-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-extrabold border border-pink-200">
               🐰 בובת לבובו
             </button>
+            <button type="button" data-char-switch="dumpling" class="char-switch-btn bubbly-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-extrabold border border-pink-200">
+              🥟 דמפלינג
+            </button>
           </div>
           <span id="active-char-badge" class="text-xs font-extrabold text-pink-700 bg-pink-50 px-3 py-1 rounded-full border border-pink-200">
             פעיל: בובת לבובו
@@ -175,7 +220,7 @@
         </div>
 
         <!-- קנבס הדמות + בית בובות 3 קומות + מסיבה + איפור + לבוש -->
-        <div class="relative w-full aspect-square max-w-[460px] mx-auto rounded-3xl overflow-hidden border-4 border-pink-200 bg-[#fffdf9] shadow-inner">
+        <div class="stage-box relative w-full aspect-square max-w-[460px] mx-auto rounded-3xl overflow-hidden border-4 border-pink-200 bg-[#fffdf9] shadow-inner">
           <canvas id="character-stage" class="stage-canvas"></canvas>
           <div
             id="active-tool-pill"
@@ -303,7 +348,7 @@
           </button>
         </div>
 
-        <div id="studio-panel-content" class="min-h-[430px] max-h-[540px] overflow-y-auto custom-scroll pr-0.5 space-y-4"></div>
+        <div id="studio-panel-content" class="overflow-y-auto custom-scroll pr-0.5 space-y-4"></div>
       </div>
     </section>
 
@@ -314,7 +359,7 @@
     >
       <div class="bg-white rounded-3xl max-w-xl w-full p-5 sm:p-6 border-4 border-amber-300 shadow-2xl space-y-4 pop-in">
         <div class="flex items-center justify-between gap-2">
-          <h3 class="display-title text-xl sm:text-2xl font-bold text-amber-950">
+          <h3 id="riddle-modal-title" class="display-title text-xl sm:text-2xl font-bold text-amber-950">
             📖 חידת קריאה: פַּתַח, קָמַץ וְחִירִיק!
           </h3>
           <button
@@ -528,15 +573,17 @@
       // איפור למריחה עם האצבע/עכבר
       { id: 'brush_blush_pink', cat: 'makeup', area: 'cheeks', color: 'rgba(255, 93, 158, 0.42)', name: 'סומק ורוד מסטיק', icon: '🌸', price: 15 },
       { id: 'brush_blush_peach', cat: 'makeup', area: 'cheeks', color: 'rgba(255, 138, 101, 0.42)', name: 'סומק אפרסק חם', icon: '🍑', price: 15 },
-      { id: 'brush_lip_berry', cat: 'makeup', area: 'lips', color: 'rgba(225, 29, 72, 0.56)', name: 'אודם תות נוצץ', icon: '💋', price: 15 },
-      { id: 'brush_lip_gloss', cat: 'makeup', area: 'lips', color: 'rgba(244, 114, 182, 0.52)', name: 'ליפגלוס נצנצים', icon: '✨', price: 20 },
+      { id: 'brush_lip_berry', cat: 'makeup', area: 'lips', color: 'rgba(225, 29, 72, 0.56)', name: 'אודם תות נוצץ', icon: '💋', price: 15 , mission: { prompt: 'הקפיברה רוצה שפתיים אדומות כמו... מה אדום?', options: ['תּוּת', 'מְלָפְפוֹן', 'עָנָן'], answer: 'תּוּת', hint: 'פרי קטן ואדום עם נקודות קטנות (והוא לא מלפפון שהתבייש 😄)' } },
+      { id: 'brush_lip_gloss', cat: 'makeup', area: 'lips', color: 'rgba(244, 114, 182, 0.52)', name: 'ליפגלוס נצנצים', icon: '✨', price: 20 , mission: { prompt: 'איזו מילה מתחרזת עם נוֹצֵץ?', options: ['קוֹפֵץ', 'שֻׁלְחָן', 'דָּג'], answer: 'קוֹפֵץ', hint: 'נוֹצֵץ... ?וֹצֵץ — מי עושה בּוֹיִנְג בּוֹיִנְג?' } },
       { id: 'brush_eye_lilac', cat: 'makeup', area: 'eyes', color: 'rgba(168, 85, 247, 0.42)', name: 'צללית לילך חלומית', icon: '💜', price: 20 },
-      { id: 'brush_eye_gold', cat: 'makeup', area: 'eyes', color: 'rgba(250, 204, 21, 0.48)', name: 'צללית זהב קסומה', icon: '🌟', price: 25 },
+      { id: 'brush_eye_dragon', cat: 'makeup', area: 'eyes', color: 'rgba(34, 197, 94, 0.45)', name: 'צללית ירוק דרקון', icon: '🐉', price: 20, mission: { prompt: 'הדרקון מתעטש! מה אומרים לו?', options: ['לַבְּרִיאוּת', 'לַיְלָה טוֹב', 'בְּתֵאָבוֹן'], answer: 'לַבְּרִיאוּת', hint: 'אומרים את זה כשמישהו עושה אַפְּצִ\'י!' } },
+      { id: 'brush_blush_berry', cat: 'makeup', area: 'cheeks', color: 'rgba(147, 51, 234, 0.35)', name: 'סומק פטל מצחקק', icon: '🫐', price: 15 },
+      { id: 'brush_eye_gold', cat: 'makeup', area: 'eyes', color: 'rgba(250, 204, 21, 0.48)', name: 'צללית זהב קסומה', icon: '🌟', price: 25 , mission: { prompt: 'כמה כוכבים יש כאן? ⭐⭐⭐', options: ['שְׁלוֹשָׁה', 'חֲמִשָּׁה', 'אֶחָד'], answer: 'שְׁלוֹשָׁה', hint: 'סופרים לאט עם האצבע: אחד, שתיים...' } },
 
       // מבחר רחב של בגדים ואביזרים
       { id: 'outfit_scarf', cat: 'outfit', slot: 'scarf', name: 'צעיף פסים חמים', icon: '🧣', price: 20 },
       { id: 'outfit_dress', cat: 'outfit', slot: 'dress', name: 'שמלת נצנצים ורודה', icon: '👗', price: 30 },
-      { id: 'outfit_crown', cat: 'outfit', slot: 'crown', name: 'כתר מלכות זהב', icon: '👑', price: 25 },
+      { id: 'outfit_crown', cat: 'outfit', slot: 'crown', name: 'כתר מלכות זהב', icon: '👑', price: 25 , mission: { prompt: 'מי חובש כתר?', options: ['מֶלֶךְ', 'דָּג', 'מְקָרֵר'], answer: 'מֶלֶךְ', hint: 'מקרר עם כתר זה מצחיק, אבל לא 😂' } },
       { id: 'outfit_glasses', cat: 'outfit', slot: 'glasses', name: 'משקפי כוכב קוליים', icon: '🕶️', price: 20 },
       { id: 'outfit_hoodie', cat: 'outfit', slot: 'hoodie', name: 'סווטשירט תכלת נעים', icon: '🧥', price: 20 },
       { id: 'outfit_tutu', cat: 'outfit', slot: 'tutu', name: 'חצאית טוטו סגולה', icon: '🩰', price: 25 },
@@ -545,13 +592,19 @@
       { id: 'outfit_cap', cat: 'outfit', slot: 'cap', name: 'כובע מצחייה ורוד', icon: '🧢', price: 15 },
       { id: 'outfit_beanie', cat: 'outfit', slot: 'beanie', name: 'כובע גרב לילך', icon: '🧶', price: 20 },
       { id: 'outfit_bow_tie', cat: 'outfit', slot: 'bow_tie', name: 'פפיון מנטה חגיגי', icon: '🎀', price: 15 },
-      { id: 'outfit_cape', cat: 'outfit', slot: 'cape', name: 'גלימת גיבורים סגולה', icon: '🦸', price: 30 },
+      { id: 'outfit_helmet', cat: 'outfit', slot: 'helmet', name: 'קסדת אבירים מקרטון', icon: '⛑️', price: 20 },
+      { id: 'outfit_sword', cat: 'outfit', slot: 'sword', name: 'חרב משחק (רכה ובטוחה)', icon: '🗡️', price: 20, mission: { prompt: 'איזו מילה מתחילה באות ח, כמו חֶרֶב?', options: ['חָתוּל', 'סוּס', 'כֶּלֶב'], answer: 'חָתוּל', hint: 'מי אומר מְיָאוּ?' } },
+      { id: 'outfit_shield', cat: 'outfit', slot: 'shield', name: 'מגן אבירים עגול', icon: '🛡️', price: 20, mission: { prompt: 'המגן עגול כמו...?', options: ['צַלַּחַת', 'מַקֵּל', 'חֶבֶל'], answer: 'צַלַּחַת', hint: 'אוכלים עליה ארוחת ערב' } },
+      { id: 'outfit_goggles', cat: 'outfit', slot: 'goggles', name: 'משקפי ממציאים', icon: '🥽', price: 15 },
+      { id: 'outfit_cape', cat: 'outfit', slot: 'cape', name: 'גלימת גיבורים סגולה', icon: '🦸', price: 30 , mission: { prompt: 'הגלימה מתעופפת ברוח! מה עוד עף?', options: ['צִפּוֹר', 'סַפָּה', 'אֶבֶן'], answer: 'צִפּוֹר', hint: 'יש לה כנפיים והיא אומרת ציוץ' } },
 
       // ציוד מסיבה
       { id: 'party_balloons', cat: 'party', prop: 'balloons', name: 'בלונים חגיגיים', icon: '🎈', price: 20 },
       { id: 'party_bunting', cat: 'party', prop: 'bunting', name: 'שרשרת דגלים ואורות', icon: '🎪', price: 25 },
       { id: 'party_cake', cat: 'party', prop: 'cake', name: 'עוגת יום הולדת', icon: '🎂', price: 30 },
       { id: 'party_hat', cat: 'party', prop: 'hat', name: 'כובע מסיבה שמח', icon: '🥳', price: 15 },
+      { id: 'party_rocket', cat: 'party', prop: 'rocket', name: 'רקטה מקרטון מהחצר', icon: '🚀', price: 25, mission: { prompt: 'לאן טסה הרקטה?', options: ['לַיָּרֵחַ', 'לַמְּקָרֵר', 'לַגַּן שֶׁל סַבְתָא'], answer: 'לַיָּרֵחַ', hint: 'הוא מאיר בלילה ולפעמים הוא כמו בננה 🌙' } },
+      { id: 'party_bubbles', cat: 'party', prop: 'bubbles', name: 'מכונת בועות מטורפת', icon: '🫧', price: 20 },
 
       // ריהוט לבית הבובות של 3 קומות (כל פריט דורש פתרון חידת קריאה בניקוד)
       {
@@ -654,6 +707,35 @@
       }
     ];
 
+    SHOP_ITEMS.push(
+      {
+        id: 'furn_castle', cat: 'furniture', floor: 2, piece: 'castle', name: 'טִירַת כָּרִיּוֹת (קומה 2)', icon: '🏰', price: 25,
+        nikudType: 'חִירִיק',
+        riddlePrompt: 'בְּ"טִירָה" יש חִירִיק. באיזו מילה עוד יש חִירִיק (צליל אִי)?',
+        options: ['פִּיל', 'פַּח', 'פָּר'], answer: 'פִּיל', speech: 'פִּיל, ניקוד חִירִיק'
+      },
+      {
+        id: 'furn_workbench', cat: 'furniture', floor: 1, piece: 'workbench', name: 'שֻׁלְחַן מַמְצִיאִים (קומה 1)', icon: '🛠️', price: 20,
+        nikudType: 'פַּתַח',
+        riddlePrompt: 'ממציאים צריכים פַּטִּישׁ! באיזו מילה יש פַּתַח (צליל אַ) בהתחלה?',
+        options: ['פַּטִּישׁ', 'פִּיל', 'פֶּה'], answer: 'פַּטִּישׁ', speech: 'פַּטִּישׁ, ניקוד פַּתַח'
+      },
+      {
+        id: 'furn_telescope', cat: 'furniture', floor: 3, piece: 'telescope', name: 'טֶלֶסְקוֹפּ לַגַּג (קומה 3)', icon: '🔭', price: 20,
+        nikudType: 'קָמַץ',
+        riddlePrompt: 'מה רואים בטלסקופ? בחרי את המילה שמתחילה בקָמַץ (צליל אָ):',
+        options: ['יָרֵחַ', 'שֶׁמֶשׁ', 'עִיר'], answer: 'יָרֵחַ', speech: 'יָרֵחַ, ניקוד קָמַץ'
+      }
+    );
+
+    /* funny lines a character says when you tap "speak" */
+    const CHAR_JOKES = {
+      capybara: ['אני קפיברה. אני רגועה כמו גבינה במקרר.', 'קפיברה אוהבת אמבטיה חמה... ובלי ברווזים שצועקים קווא!'],
+      unicorn: ['יש לי קרן קסם, אבל היא לא פותחת קופסת שימורים.', 'חד קרן אומר: נצנצים זה לא איפור, זה אורח חיים!'],
+      labubu: ['אני לבובו, יש לי תשע שיניים וכולן מחייכות!', 'לבובו רצתה חרב, קיבלה מטרייה. גם טוב!'],
+      dumpling: ['אני דמפלינג! מבחוץ בצק, מבפנים לב חם.', 'דמפלינג לא מפחד מדרקונים. רק ממזלגות!', 'תאדי אותי? לא, תודה. אני מעדיפה מסיבה!']
+    };
+
     const CATEGORY_LABELS = {
       makeup: 'איפור למריחה',
       outfit: 'לבוש ואביזרים',
@@ -700,6 +782,17 @@
           strokesDataUrl: '',
           album: []
         },
+        dumpling: {
+          heName: 'דמפלינג',
+          speechName: 'דַּמְפְּלִינְג',
+          floor: 1,
+          owned: ['brush_blush_peach', 'outfit_bow_tie', 'furn_chair'],
+          equipped: ['outfit_bow_tie'],
+          partyItems: [],
+          furniture: ['chair'],
+          strokesDataUrl: '',
+          album: []
+        },
         labubu: {
           heName: 'בובת לבובו',
           speechName: 'בובת לבובו',
@@ -725,7 +818,8 @@
         characters: {
           capybara: createDefaultCharacterState('capybara'),
           unicorn: createDefaultCharacterState('unicorn'),
-          labubu: createDefaultCharacterState('labubu')
+          labubu: createDefaultCharacterState('labubu'),
+          dumpling: createDefaultCharacterState('dumpling')
         }
       };
     }
@@ -819,15 +913,17 @@
         if (!raw) return createDefaultAppState();
         const parsed = JSON.parse(raw);
         const base = createDefaultAppState();
-        return {
-          ...base,
-          ...parsed,
-          characters: {
-            capybara: { ...base.characters.capybara, ...(parsed.characters?.capybara || {}) },
-            unicorn: { ...base.characters.unicorn, ...(parsed.characters?.unicorn || {}) },
-            labubu: { ...base.characters.labubu, ...(parsed.characters?.labubu || {}) }
-          }
-        };
+        /* merge every known character (dumpling included) without losing saved progress */
+        const characters = {};
+        Object.keys(base.characters).forEach((key) => {
+          characters[key] = { ...base.characters[key], ...((parsed.characters && parsed.characters[key]) || {}) };
+          ['owned', 'equipped', 'partyItems', 'furniture', 'album'].forEach((f) => {
+            if (!Array.isArray(characters[key][f])) characters[key][f] = base.characters[key][f].slice();
+          });
+        });
+        const merged = { ...base, ...parsed, characters };
+        if (!characters[merged.activeChar]) merged.activeChar = base.activeChar;
+        return merged;
       } catch (_) {
         return createDefaultAppState();
       }
@@ -1032,7 +1128,7 @@
       const floorH = 114;
 
       // גג בית בובות דו-ממדי צבעוני
-      ctx.fillStyle = charType === 'unicorn' ? '#f472b6' : charType === 'labubu' ? '#a855f7' : '#fb7185';
+      ctx.fillStyle = charType === 'unicorn' ? '#f472b6' : charType === 'labubu' ? '#a855f7' : charType === 'dumpling' ? '#f59e0b' : '#fb7185';
       ctx.strokeStyle = '#4a2c40';
       ctx.lineWidth = 3;
       ctx.beginPath();
@@ -1103,6 +1199,18 @@
       if (furnitureList.includes('garden')) {
         ctx.font = '28px sans-serif';
         ctx.fillText('🌷', houseX + 118, houseTop + 8 + floorH * 2 + 90);
+      }
+      if (furnitureList.includes('telescope')) {
+        ctx.font = '26px sans-serif';
+        ctx.fillText('🔭', houseX + 326, houseTop + 60);
+      }
+      if (furnitureList.includes('castle')) {
+        ctx.font = '28px sans-serif';
+        ctx.fillText('🏰', houseX + 326, houseTop + 8 + floorH + 50);
+      }
+      if (furnitureList.includes('workbench')) {
+        ctx.font = '26px sans-serif';
+        ctx.fillText('🛠️', houseX + 326, houseTop + 8 + floorH * 2 + 50);
       }
 
       ctx.restore();
@@ -1200,6 +1308,18 @@
       if (partyItems.includes('party_cake')) {
         ctx.font = '32px sans-serif';
         ctx.fillText('🎂', 355, 378);
+      }
+
+      if (partyItems.includes('party_rocket')) {
+        ctx.font = '34px sans-serif';
+        ctx.fillText('🚀', 50, 330);
+      }
+
+      if (partyItems.includes('party_bubbles')) {
+        ctx.font = '24px sans-serif';
+        ctx.fillText('🫧', 70, 150);
+        ctx.fillText('🫧', 350, 140);
+        ctx.fillText('🫧', 330, 290);
       }
       ctx.restore();
     }
@@ -1387,6 +1507,82 @@
       ctx.restore();
     }
 
+    function drawDumpling(ctx) {
+      ctx.save();
+      // soft steam on top
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.7)';
+      ctx.lineWidth = 4;
+      ctx.lineCap = 'round';
+      [180, 210, 240].forEach((x, i) => {
+        ctx.beginPath();
+        ctx.moveTo(x, 150 - i % 2 * 6);
+        ctx.bezierCurveTo(x - 12, 132, x + 12, 118, x, 100);
+        ctx.stroke();
+      });
+
+      // the dumpling body: round bottom, pleated top
+      ctx.fillStyle = '#fdf1dc';
+      ctx.strokeStyle = '#b98a5e';
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.moveTo(108, 268);
+      ctx.bezierCurveTo(104, 196, 150, 160, 210, 158);
+      ctx.bezierCurveTo(270, 160, 316, 196, 312, 268);
+      ctx.bezierCurveTo(316, 330, 270, 346, 210, 346);
+      ctx.bezierCurveTo(150, 346, 104, 330, 108, 268);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // pleats
+      ctx.strokeStyle = '#d8b48c';
+      ctx.lineWidth = 3;
+      for (let i = 0; i < 6; i++) {
+        const x = 150 + i * 24;
+        ctx.beginPath();
+        ctx.moveTo(x, 168 + Math.abs(2.5 - i) * 5);
+        ctx.quadraticCurveTo(x + 8, 186, x + 4, 198);
+        ctx.stroke();
+      }
+
+      // eyes
+      ctx.fillStyle = '#2b1d14';
+      ctx.beginPath();
+      ctx.ellipse(172, 214, 9, 11, 0, 0, Math.PI * 2);
+      ctx.ellipse(248, 214, 9, 11, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(169, 210, 3.2, 0, Math.PI * 2);
+      ctx.arc(245, 210, 3.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      // natural blush
+      ctx.fillStyle = 'rgba(251, 146, 160, 0.45)';
+      ctx.beginPath();
+      ctx.ellipse(150, 246, 16, 9, 0, 0, Math.PI * 2);
+      ctx.ellipse(270, 246, 16, 9, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // happy mouth
+      ctx.strokeStyle = '#7c3f1d';
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.arc(210, 262, 18, 0.18 * Math.PI, 0.82 * Math.PI);
+      ctx.stroke();
+
+      // little feet
+      ctx.fillStyle = '#f3dcb8';
+      ctx.strokeStyle = '#b98a5e';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.ellipse(170, 350, 18, 9, 0, 0, Math.PI * 2);
+      ctx.ellipse(250, 350, 18, 9, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+
     function drawOutfitAndPartyFront(ctx, equipped, partyItems) {
       ctx.save();
       ctx.textAlign = 'center';
@@ -1525,6 +1721,52 @@
         ctx.stroke();
       }
 
+      if (equipped.includes('outfit_helmet')) {
+        ctx.fillStyle = '#cbd5e1';
+        ctx.strokeStyle = '#475569';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(210, 160, 60, Math.PI, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#ef4444';
+        ctx.beginPath();
+        ctx.moveTo(210, 100);
+        ctx.quadraticCurveTo(236, 78, 228, 60);
+        ctx.quadraticCurveTo(214, 80, 204, 100);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      if (equipped.includes('outfit_goggles')) {
+        ctx.strokeStyle = '#92400e';
+        ctx.fillStyle = 'rgba(253, 186, 116, 0.45)';
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.arc(172, 212, 26, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(248, 212, 26, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(198, 212);
+        ctx.lineTo(222, 212);
+        ctx.stroke();
+      }
+
+      if (equipped.includes('outfit_shield')) {
+        ctx.font = '56px sans-serif';
+        ctx.fillText('🛡️', 112, 360);
+      }
+
+      if (equipped.includes('outfit_sword')) {
+        ctx.font = '56px sans-serif';
+        ctx.fillText('🗡️', 310, 350);
+      }
+
       if (equipped.includes('outfit_crown')) {
         ctx.font = '44px sans-serif';
         ctx.fillText('👑', 210, 108);
@@ -1574,6 +1816,8 @@
         drawUnicorn(ctx);
       } else if (charType === 'labubu') {
         drawLabubuDoll(ctx);
+      } else if (charType === 'dumpling') {
+        drawDumpling(ctx);
       } else {
         drawCapybara(ctx);
       }
@@ -1696,7 +1940,7 @@
             <span class="text-2xl shrink-0">${item.icon}</span>
             <div class="truncate">
               <div class="font-extrabold text-sm text-[#2d233a] truncate">${item.name}</div>
-              <div class="text-[11px] font-bold text-[#6c5d7c]">${CATEGORY_LABELS[item.cat]}</div>
+              <div class="text-[11px] font-bold text-[#6c5d7c]">${CATEGORY_LABELS[item.cat]}${item.mission && !owned ? '<span class="mission-tag">🎯 משימה קטנה</span>' : ''}</div>
             </div>
           </div>
           <button
@@ -1719,6 +1963,10 @@
             }
             if (item.cat === 'furniture') {
               openNikudFurnitureRiddle(item);
+              return;
+            }
+            if (item.mission) {
+              openShopMission(item);
               return;
             }
             completeItemPurchase(item);
@@ -1745,10 +1993,82 @@
       updateTopBar();
       renderStage();
       renderStudioPanel();
-      showToast(`קנית את "${item.name}" והוא סודר בבית של ${charData.heName}!`, 'success');
+      const yay = ['מרוצה עד האוזניים', 'עושה ריקוד ניצחון', 'צוחקת מרוב שמחה', 'אומרת: וואו, איזה סטייל!'];
+      showToast(`קנית את "${item.name}"! ${charData.heName} ${yay[Math.floor(Math.random() * yay.length)]} 🎉`, 'success');
+    }
+
+    /* a short, funny one-question task before buying some items; wrong answers just show a hint */
+    function openShopMission(item) {
+      pendingFurnitureItem = item;
+      const m = item.mission;
+      const modal = document.getElementById('nikud-riddle-modal');
+      const body = document.getElementById('nikud-riddle-body');
+      document.getElementById('riddle-modal-title').textContent = '🎯 משימה קטנה לפני הקנייה!';
+      ShakedSound.speak(m.prompt, 'he-IL', 0.95);
+      body.innerHTML = `
+        <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="text-3xl">${item.icon}</span>
+            <div>
+              <div class="font-black text-amber-950 text-base">${item.name}</div>
+              <div class="text-xs font-bold text-amber-800">מחיר: ${item.price} ⭐ · שאלה אחת וזהו!</div>
+            </div>
+          </div>
+          <button type="button" id="mission-read-btn" class="bubbly-btn bg-sky-500 text-white font-extrabold px-3 py-2 rounded-xl text-xs">🔊 הקראה</button>
+        </div>
+        <p class="text-lg font-extrabold text-[#2d233a] leading-relaxed">${m.prompt}</p>
+        <div id="mission-options" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+        <div id="mission-feedback" class="text-sm font-extrabold text-center min-h-[24px]"></div>
+        <div class="flex flex-wrap justify-center gap-2">
+          <button type="button" id="mission-hint-btn" class="bubbly-btn bg-purple-100 text-purple-900 font-extrabold px-3 py-2 rounded-xl text-xs">💡 רמז</button>
+          <button type="button" id="mission-other-btn" class="bubbly-btn bg-gray-100 text-gray-700 font-extrabold px-3 py-2 rounded-xl text-xs">↩️ אבחר משהו אחר</button>
+        </div>
+      `;
+      const fb = body.querySelector('#mission-feedback');
+      body.querySelector('#mission-read-btn').addEventListener('click', () => ShakedSound.speak(m.prompt, 'he-IL', 0.92));
+      body.querySelector('#mission-hint-btn').addEventListener('click', () => {
+        fb.className = 'text-sm font-extrabold text-center text-purple-800';
+        fb.textContent = '💡 ' + m.hint;
+        ShakedSound.speak(m.hint, 'he-IL', 0.92);
+      });
+      body.querySelector('#mission-other-btn').addEventListener('click', () => {
+        pendingFurnitureItem = null;
+        modal.classList.add('hidden');
+      });
+      const grid = body.querySelector('#mission-options');
+      m.options.forEach((opt) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'bubbly-btn bg-pink-50 hover:bg-pink-100 text-pink-950 border-2 border-pink-200 rounded-2xl py-4 px-3 text-2xl font-black';
+        btn.textContent = opt;
+        btn.addEventListener('click', () => {
+          ShakedSound.speak(opt, 'he-IL', 0.88);
+          if (opt === m.answer) {
+            ShakedSound.play('success');
+            fb.className = 'text-sm font-extrabold text-center text-emerald-700';
+            fb.textContent = 'בּוּל! המשימה הושלמה 🎉';
+            setTimeout(() => {
+              modal.classList.add('hidden');
+              if (pendingFurnitureItem) {
+                const target = pendingFurnitureItem;
+                pendingFurnitureItem = null;
+                completeItemPurchase(target);
+              }
+            }, 700);
+          } else {
+            ShakedSound.play('error');
+            btn.disabled = true;
+            fb.className = 'text-sm font-extrabold text-center text-rose-700';
+            fb.textContent = `"${opt}"? 😂 חמוד, אבל לא. רמז: ${m.hint}`;
+          }
+        });
+        grid.appendChild(btn);
+      });
+      modal.classList.remove('hidden');
     }
 
     function openNikudFurnitureRiddle(item) {
+      document.getElementById('riddle-modal-title').textContent = '📖 חידת קריאה: פַּתַח, קָמַץ וְחִירִיק!';
       pendingFurnitureItem = item;
       const modal = document.getElementById('nikud-riddle-modal');
       const body = document.getElementById('nikud-riddle-body');
@@ -2187,7 +2507,10 @@
 
       document.getElementById('btn-speak-char').addEventListener('click', () => {
         const charData = appState.characters[appState.activeChar];
-        ShakedSound.speak(charData.speechName, 'he-IL', 0.95);
+        const jokes = CHAR_JOKES[appState.activeChar] || [];
+        const joke = jokes.length ? jokes[Math.floor(Math.random() * jokes.length)] : '';
+        ShakedSound.speak(`${charData.speechName}. ${joke}`, 'he-IL', 0.95);
+        if (joke) showToast(`${charData.heName}: "${joke}"`, 'info');
       });
 
       const freeBtn=document.getElementById('btn-add-test-coins');
@@ -2764,7 +3087,7 @@
       const h1 = document.querySelector('header h1');
       const sub = h1 && h1.parentElement.querySelector('p');
       if (h1) h1.textContent = eng ? 'English של שקד' : 'עולם של שקד';
-      if (sub) sub.textContent = eng ? 'משחקי אותיות A–Z, דפי צביעה ותפזורת מילים באנגלית' : 'סטודיו איפור, לבוש, מסיבה ובית בובות 3 קומות · קפיברה, חד-קרן ובובת לבובו · חידות ניקוד';
+      if (sub) sub.textContent = eng ? 'משחקי אותיות A–Z, דפי צביעה ותפזורת מילים באנגלית' : 'סטודיו איפור, לבוש, מסיבה ובית בובות 3 קומות · קפיברה, חד-קרן, לבובו ודמפלינג · חידות ומשימות';
       document.title = eng ? 'English של שקד' : 'עולם של שקד';
     }
     applyZoneMode();
@@ -2781,10 +3104,21 @@
       initEnglishSections();
     });
 
-    window.addEventListener('resize', () => {
-      syncStageDpr();
-      drawColoringOutline();
-    });
+    let resizeQueued = false;
+    function refitCanvases() {
+      if (resizeQueued) return;
+      resizeQueued = true;
+      requestAnimationFrame(() => {
+        resizeQueued = false;
+        syncStageDpr();
+        renderStage();
+        syncColoringCanvas();
+        drawColoringOutline();
+      });
+    }
+    window.addEventListener('resize', refitCanvases);
+    window.addEventListener('orientationchange', () => setTimeout(refitCanvases, 200));
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', refitCanvases);
   </script>
 </body>
 </html>
