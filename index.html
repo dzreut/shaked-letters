@@ -630,6 +630,7 @@ function startMode(m){
   if(m==='search'){startSearch();return;}
   if(m==='story'){go('stories');return;}
   if(m==='world'){location.href='world.html';return;}
+  if(m==='english'){location.href='world.html#english';return;}
   if(m==='color'){go('gallery');return;}
   S.mode=m;S.q=0;S.stars=0;
   var p=m==='words'?wpool(false):m==='missing'?wpool(true):m==='build'?bpool():m==='sent'?SENT:pool(),r=[];
@@ -1413,7 +1414,8 @@ function renderHome(){
     '<div class="shoprow"><button class="shopbtn t-pink heb" data-act="shop">🛍️ הַחֲנוּת</button><button class="shopbtn t-purple heb" data-act="room">🧸 הַבֻּבּוֹת שֶׁלִּי</button></div>'+
     '<div class="tiles2">'+
       tile2('story','orange','','📖','סִפּוּרִים','קוראים סיפור ומשלימים את המילה החסרה','<span class="newtag">✨ חָדָשׁ</span>',true)+
-      tile2('world','pink','','✨','הָעוֹלָם שֶׁל שָׁקֵד','סטודיו איפור, בית בובות ומשחקים באנגלית','<span class="newtag">✨ חָדָשׁ</span>',true)+
+      tile2('world','pink','','✨','הָעוֹלָם שֶׁל שָׁקֵד','סטודיו איפור, לבוש ובית בובות','<span class="newtag">✨ חָדָשׁ</span>')+
+      tile2('english','blue','','ABC','English','משחקי אותיות, צביעה ותפזורת באנגלית','<span class="newtag">✨ חָדָשׁ</span>')+
       tile2('build','orange','a_puzzle.png','','בּוֹנִים מִלָּה','מסדרים אותיות לפי התמונה')+
       tile2('words','pink','a_capycrown.png','דָּג','קוֹרְאִים מִלִּים','קוראים ובוחרים מילה לתמונה')+
       tile2('missing','teal','','?קֵד','הֲבָרָה חֲסֵרָה','איזו הברה חסרה במילה?','<img class="stk stk-r" src="a_capysun.png" alt="">')+
