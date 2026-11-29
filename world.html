@@ -154,7 +154,7 @@
     </div>
 
     <!-- אזור 1: סטודיו הדמויות, בית הבובות 3 קומות, חנות, תיק ואוסף -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+    <section id="studio-zone" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
       <!-- עמודת הדמות ובית הבובות (תמיד גלויה) -->
       <div class="lg:col-span-6 bg-white rounded-3xl p-4 sm:p-5 border-2 border-pink-100 shadow-lg space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -394,7 +394,7 @@
     </div>
 
     <!-- אזור 2: משחקי אנגלית — 4 משחקי אותיות (A-Z בלבד), דפי צביעה ותפזורת מילים -->
-    <section class="bg-white rounded-3xl p-4 sm:p-6 border-2 border-sky-100 shadow-lg space-y-5">
+    <section id="english-zone" class="bg-white rounded-3xl p-4 sm:p-6 border-2 border-sky-100 shadow-lg space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-3 border-b border-sky-100 pb-4">
         <div>
           <h2 class="display-title text-xl sm:text-2xl font-bold text-sky-950">
@@ -2754,6 +2754,22 @@
      * 7. אתחול ראשי
      * =========================================================================
      */
+    /* שני מסכים נפרדים: world.html = הסטודיו, world.html#english = פינת האנגלית */
+    function applyZoneMode() {
+      const eng = location.hash === '#english';
+      const sz = document.getElementById('studio-zone');
+      const ez = document.getElementById('english-zone');
+      if (sz) sz.style.display = eng ? 'none' : '';
+      if (ez) ez.style.display = eng ? '' : 'none';
+      const h1 = document.querySelector('header h1');
+      const sub = h1 && h1.parentElement.querySelector('p');
+      if (h1) h1.textContent = eng ? 'English של שקד' : 'עולם של שקד';
+      if (sub) sub.textContent = eng ? 'משחקי אותיות A–Z, דפי צביעה ותפזורת מילים באנגלית' : 'סטודיו איפור, לבוש, מסיבה ובית בובות 3 קומות · קפיברה, חד-קרן ובובת לבובו · חידות ניקוד';
+      document.title = eng ? 'English של שקד' : 'עולם של שקד';
+    }
+    applyZoneMode();
+    window.addEventListener('hashchange', () => location.reload());
+
     window.addEventListener('DOMContentLoaded', () => {
       appState = loadAppState();
       updateTopBar();
