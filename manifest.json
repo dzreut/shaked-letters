@@ -1,5 +1,5 @@
 {
-  "name": "אותיות וניקוד של שקד",
+  "name": "אותיות של שקד · משחקי קריאה",
   "short_name": "אותיות של שקד",
   "lang": "he",
   "dir": "rtl",
@@ -7,8 +7,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#f4f7ff",
-  "theme_color": "#2d6cdf",
+  "background_color": "#f3e8ff",
+  "theme_color": "#8b5cf6",
   "icons": [
     {
       "src": "icon-192.png",
@@ -25,6 +25,41 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "הָעוֹלָם שֶׁל שָׁקֵד",
+      "short_name": "העולם של שקד",
+      "url": "world.html",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "הַחֲנוּת",
+      "short_name": "חנות",
+      "url": "world.html#shop",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "English",
+      "short_name": "English",
+      "url": "world.html#english",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     }
   ]
 }
