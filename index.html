@@ -255,6 +255,7 @@ body{overflow-x:clip}
 .tile2 .gl{display:block;font-size:44px;line-height:1.15;color:var(--c)}
 .tile2 .td{font-size:14px;color:#5a4f72;line-height:1.35}
 .tile2 .ic{width:76px;height:76px;object-fit:contain;flex-shrink:0;position:relative;z-index:2}
+.shoplink{margin:-4px 4px 6px;text-align:center;font-size:14px;font-weight:700;color:#7b5aa6}
 .tile2 .dumpav{display:block;background:url("1000128515.png") no-repeat;background-size:258.8px 172.6px;background-position:-44.8px -97px}
 .tile2.wide{grid-column:1/-1;min-height:110px;padding-inline-start:28px}
 .tile2.wide .tx{align-items:center;text-align:center}
@@ -942,10 +943,10 @@ function dollSvg(dollId,outfit,extra,vb){
   });
   return '<svg viewBox="'+(vb||'0 0 200 240')+'" aria-hidden="true">'+sv+'</svg>';
 }
+/* the shop and the dolls now live in "the world of Shaked" (world.html); the stars are the same stars */
 function shopHint(){
   var c=coins();
-  if(!S.own.dolls.length)return c>=DOLL_PRICE?'🛍️ יֵשׁ לָךְ מַסְפִּיק כּוֹכָבִים לְבֻבָּה!':'🧸 עוֹד '+(DOLL_PRICE-c)+' כּוֹכָבִים וְקוֹנִים בֻּבָּה!';
-  return c>=ITEM_PRICE?'🛍️ אֶפְשָׁר לִקְנוֹת מַשֶּׁהוּ חָדָשׁ בַּחֲנוּת!':'🎀 עוֹד '+(ITEM_PRICE-c)+' כּוֹכָבִים לְאַבְזָר חָדָשׁ';
+  return c>=10?'🛍️ יֵשׁ לָךְ '+c+' כּוֹכָבִים! אֶפְשָׁר לִקְנוֹת בַּחֲנוּת שֶׁל הָעוֹלָם שֶׁל שָׁקֵד':'🎀 עוֹד '+(10-c)+' כּוֹכָבִים וְקוֹנִים מַשֶּׁהוּ חָדָשׁ לַבֻּבּוֹת';
 }
 function buyBtn(kind,id,price,owned,needDoll){
   if(owned)return '<button class="buy2 own heb" disabled>✓ יֵשׁ לָךְ</button>';
@@ -1506,6 +1507,7 @@ function renderHome(){
   return '<header class="cover"><img src="cover.jpg" alt=""><h1 class="vh">שָׁלוֹם שָׁקֵד! בּוֹאִי לְגַלּוֹת, לִלְמֹד וּלְשַׂחֵק!</h1>'+
     '<div class="pill" aria-label="'+coins()+' כוכבים">'+STAR+'<b>'+coins()+'</b></div></header>'+
     '<div class="shoprow"><button class="shopbtn t-pink heb" data-act="shop">🛍️ הַחֲנוּת</button><button class="shopbtn t-purple heb" data-act="room">🧸 הַבֻּבּוֹת שֶׁלִּי</button></div>'+
+    '<p class="shoplink heb">הַחֲנוּת וְהַבֻּבּוֹת נִמְצָאוֹת בָּעוֹלָם שֶׁל שָׁקֵד ✨ אוֹתָם כּוֹכָבִים, אוֹתָן בֻּבּוֹת</p>'+
     '<div class="tiles2">'+
       tile2('story','orange','','📖','סִפּוּרִים','הרפתקאות של שקד ונדב: אבירים, דרקון מצונן והמצאות מטורפות','<span class="newtag">✨ חָדָשׁ</span>',true)+
       tile2('world','pink','','✨','הָעוֹלָם שֶׁל שָׁקֵד','סטודיו איפור, בית בובות ודמפלינג חדש 🥟','<span class="ic dumpav" aria-hidden="true"></span><span class="newtag">✨ חָדָשׁ</span>')+
@@ -1659,8 +1661,8 @@ $app.addEventListener('click',function(e){
   else if(a==='spa'){startSpa();}
   else if(a==='sound'){S.sound=!S.sound;save('sound',S.sound);render();if(S.sound)tone(GOOD);}
   else if(a==='settings'){go('settings');}
-  else if(a==='shop'){go('shop');}
-  else if(a==='room'){go('room');}
+  else if(a==='shop'){location.href='world.html#shop';}
+  else if(a==='room'){location.href='world.html#dolls';}
   else if(a==='buy'){askBuy(b.dataset.kind,b.dataset.id);}
   else if(a==='buyyes'){doBuy();}
   else if(a==='buyno'){var bm=document.getElementById('buyModal');if(bm)bm.remove();S.pending=null;}
