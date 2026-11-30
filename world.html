@@ -1027,6 +1027,10 @@
       { id: 'outfit_sword', cat: 'outfit', slot: 'sword', name: 'חרב משחק (רכה ובטוחה)', icon: '🗡️', price: 20, mission: { prompt: 'איזו מילה מתחילה באות ח, כמו חֶרֶב?', options: ['חָתוּל', 'סוּס', 'כֶּלֶב'], answer: 'חָתוּל', hint: 'מי אומר מְיָאוּ?' } },
       { id: 'outfit_shield', cat: 'outfit', slot: 'shield', name: 'מגן אבירים עגול', icon: '🛡️', price: 20, mission: { prompt: 'המגן עגול כמו...?', options: ['צַלַּחַת', 'מַקֵּל', 'חֶבֶל'], answer: 'צַלַּחַת', hint: 'אוכלים עליה ארוחת ערב' } },
       { id: 'outfit_goggles', cat: 'outfit', slot: 'goggles', name: 'משקפי ממציאים', icon: '🥽', price: 15 },
+      { id: 'outfit_flower', cat: 'outfit', slot: 'flower', name: 'פרח לשיער', icon: '🌸', price: 10 },
+      { id: 'outfit_sunglasses', cat: 'outfit', slot: 'sunglasses', name: 'משקפי שמש לבבות', icon: '🕶️', price: 15 },
+      { id: 'outfit_necklace', cat: 'outfit', slot: 'necklace', name: 'שרשרת לב זהב', icon: '💖', price: 15 },
+      { id: 'outfit_wand', cat: 'outfit', slot: 'wand', name: 'שרביט קסמים', icon: '🪄', price: 20 },
       { id: 'outfit_cape', cat: 'outfit', slot: 'cape', name: 'גלימת גיבורים סגולה', icon: '🦸', price: 30 , mission: { prompt: 'הגלימה מתעופפת ברוח! מה עוד עף?', options: ['צִפּוֹר', 'סַפָּה', 'אֶבֶן'], answer: 'צִפּוֹר', hint: 'יש לה כנפיים והיא אומרת ציוץ' } },
 
       // ציוד מסיבה
@@ -1341,8 +1345,7 @@
     function loadAppState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return createDefaultAppState();
-        const parsed = JSON.parse(raw);
+        const parsed = raw ? JSON.parse(raw) : { strokesV2: true };
         const base = createDefaultAppState();
         /* merge every known character (dumpling included) without losing saved progress */
         const characters = {};
@@ -1355,6 +1358,41 @@
         const merged = { ...base, ...parsed, characters };
         if (!characters[merged.activeChar]) merged.activeChar = base.activeChar;
         /* makeup is now painted in character space (pictures): old strokes would sit in the wrong place */
+        /* the shop and dolls used to live in the reading games: carry over what Shaked already bought there (once) */
+        if (!merged.migratedReadingShop) {
+          try {
+            const read = (k, d) => { const v = localStorage.getItem('shaked-' + k); return v === null ? d : JSON.parse(v); };
+            const oldOwn = read('own', { dolls: [], items: [] }) || { dolls: [], items: [] };
+            const oldOutfit = read('outfit', {}) || {};
+            const DOLL_MAP = { capy: 'capybara', uni: 'unicorn' };
+            const ITEM_MAP = {
+              crown: 'outfit_crown', party: 'party_hat', bow: 'outfit_bow_tie', flower: 'outfit_flower', glasses: 'outfit_glasses',
+              sun: 'outfit_sunglasses', dress: 'outfit_dress', shirt: 'outfit_tee_star', scarf: 'outfit_scarf', neck: 'outfit_necklace',
+              balloon: 'party_balloons', wand: 'outfit_wand', lips: 'brush_lip_berry', blush: 'brush_blush_pink', shadow: 'brush_eye_lilac',
+              lashes: 'brush_eye_dragon', glitter: 'brush_eye_gold', nails: 'brush_blush_berry'
+            };
+            const items = (oldOwn.items || []).map((id) => ITEM_MAP[id]).filter(Boolean);
+            const dolls = (oldOwn.dolls || []).map((id) => DOLL_MAP[id]).filter((k) => characters[k]);
+            const targets = dolls.length ? dolls : (items.length ? ['capybara'] : []);
+            targets.forEach((k) => {
+              const c = characters[k];
+              items.forEach((id) => {
+                if (!c.owned.includes(id)) c.owned.push(id);
+                if (id.startsWith('party_') && !c.partyItems.includes(id)) c.partyItems.push(id);
+              });
+            });
+            Object.entries(oldOutfit).forEach(([oldDoll, slots]) => {
+              const c = characters[DOLL_MAP[oldDoll]];
+              if (!c || !slots) return;
+              Object.values(slots).forEach((oldId) => {
+                const id = ITEM_MAP[oldId];
+                if (id && id.startsWith('outfit_') && !c.equipped.includes(id)) c.equipped.push(id);
+              });
+            });
+            if (items.length || dolls.length) merged.showMigrateNote = true;
+          } catch (e) { /* nothing to carry over */ }
+          merged.migratedReadingShop = true;
+        }
         if (!merged.strokesV2) {
           Object.values(characters).forEach((c) => { c.strokesDataUrl = ''; });
           merged.strokesV2 = true;
@@ -2314,6 +2352,46 @@
         ctx.moveTo(198, 212);
         ctx.lineTo(222, 212);
         ctx.stroke();
+      }
+
+      if (equipped.includes('outfit_sunglasses')) {
+        ctx.fillStyle = '#4c1d95';
+        ctx.strokeStyle = '#f472b6';
+        ctx.lineWidth = 4;
+        [[172, 212], [248, 212]].forEach(([x, y]) => {
+          ctx.beginPath();
+          ctx.moveTo(x, y + 18);
+          ctx.bezierCurveTo(x - 34, y - 2, x - 22, y - 28, x, y - 12);
+          ctx.bezierCurveTo(x + 22, y - 28, x + 34, y - 2, x, y + 18);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+        });
+        ctx.beginPath();
+        ctx.moveTo(196, 206);
+        ctx.quadraticCurveTo(210, 198, 224, 206);
+        ctx.stroke();
+      }
+
+      if (equipped.includes('outfit_necklace')) {
+        ctx.strokeStyle = '#eab308';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(160, 292);
+        ctx.quadraticCurveTo(210, 336, 260, 292);
+        ctx.stroke();
+        ctx.font = '26px sans-serif';
+        ctx.fillText('💖', 210, 336);
+      }
+
+      if (equipped.includes('outfit_flower')) {
+        ctx.font = '46px sans-serif';
+        ctx.fillText('🌸', 270, 140);
+      }
+
+      if (equipped.includes('outfit_wand')) {
+        ctx.font = '52px sans-serif';
+        ctx.fillText('🪄', 312, 338);
       }
 
       if (equipped.includes('outfit_shield')) {
@@ -3691,6 +3769,20 @@
       syncStageDpr();
       renderStudioPanel();
       initEnglishSections();
+
+      const tabFromLink = { '#shop': 'shop', '#bag': 'bag', '#dolls': 'bag', '#album': 'album' }[location.hash];
+      if (tabFromLink) {
+        appState.activeStudioTab = tabFromLink;
+        saveAppState();
+        renderStudioPanel();
+        const panel = document.getElementById('studio-panel-content');
+        if (panel) setTimeout(() => panel.parentElement.scrollIntoView({ behavior: 'smooth', block: 'start' }), 300);
+      }
+      if (appState.showMigrateNote) {
+        appState.showMigrateNote = false;
+        saveAppState();
+        showToast('🎁 הבובות והבגדים שקנית בחנות הישנה עברו לכאן, לעולם של שקד!', 'success');
+      }
     });
 
     let resizeQueued = false;
