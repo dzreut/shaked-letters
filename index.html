@@ -255,6 +255,7 @@ body{overflow-x:clip}
 .tile2 .gl{display:block;font-size:44px;line-height:1.15;color:var(--c)}
 .tile2 .td{font-size:14px;color:#5a4f72;line-height:1.35}
 .tile2 .ic{width:76px;height:76px;object-fit:contain;flex-shrink:0;position:relative;z-index:2}
+.tile2 .dumpav{display:block;background:url("1000128515.png") no-repeat;background-size:258.8px 172.6px;background-position:-44.8px -97px}
 .tile2.wide{grid-column:1/-1;min-height:110px;padding-inline-start:28px}
 .tile2.wide .tx{align-items:center;text-align:center}
 .tile2.wide .ic{order:-1}
@@ -270,12 +271,25 @@ body{overflow-x:clip}
   .tile2{flex-direction:column-reverse;justify-content:center;text-align:center;padding:12px 8px;min-height:150px}
   .tile2 .tx{align-items:center;padding:0!important}
   .tile2 .ic{width:64px;height:64px}
+  .tile2 .dumpav{background-size:218px 145.3px;background-position:-37.7px -81.7px}
   .tile2 .tt{font-size:20px}.tile2 .gl{font-size:38px}
   .stk{width:58px;bottom:auto;top:-16px}.stk-r{right:-10px}.stk-l{left:-10px}
   .stk-round{width:56px;height:56px;top:-14px}.stk-big{width:78px;top:auto;bottom:-10px}
   .tile2.wide{flex-direction:row;min-height:110px}
   .tile2.wide .tx{padding-left:60px!important}
 }
+/* end screen like the design: crown, golden ribbon, purple burst */
+.end{position:relative;margin:8px 0 0;padding:34px 16px 22px;border-radius:34px;border:3px solid #fff;
+  background:repeating-conic-gradient(from 0deg at 50% 30%,rgba(255,255,255,.10) 0deg 10deg,transparent 10deg 20deg),radial-gradient(circle at 50% 30%,#fff3b0 0%,#e9a8ff 30%,#9b5cf6 66%,#5b21b6 100%);
+  box-shadow:0 14px 34px rgba(91,33,182,.35)}
+.end::before{content:"👑";font-size:78px;line-height:1;filter:drop-shadow(0 6px 10px rgba(120,60,0,.35));margin-bottom:-6px}
+.end h1{position:relative;padding:10px 40px;color:#8a2b00;font-size:clamp(26px,8vw,38px);
+  background:linear-gradient(180deg,#ffe680,#ffb020);clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%);text-shadow:0 2px 0 rgba(255,255,255,.6)}
+.end .shopnote{color:#4c1d95;background:rgba(255,255,255,.9);border-radius:999px;padding:8px 18px;font-size:18px;box-shadow:0 6px 16px rgba(80,30,140,.25)}
+.end .score{color:#fff;text-shadow:0 2px 6px rgba(60,20,120,.5)}
+.end .stars svg{filter:drop-shadow(0 4px 6px rgba(120,60,0,.35))}
+.end .btn{border-radius:999px;border:3px solid #fff}
+.end .btn.primary{background:linear-gradient(180deg,#b48cff,#7c3aed);color:#fff;box-shadow:0 6px 0 #5b21b6}
 /* shop like the design */
 .app:has(.shdr){max-width:640px}
 .shdr{position:relative;margin:-16px -16px 0}
@@ -1494,7 +1508,7 @@ function renderHome(){
     '<div class="shoprow"><button class="shopbtn t-pink heb" data-act="shop">🛍️ הַחֲנוּת</button><button class="shopbtn t-purple heb" data-act="room">🧸 הַבֻּבּוֹת שֶׁלִּי</button></div>'+
     '<div class="tiles2">'+
       tile2('story','orange','','📖','סִפּוּרִים','הרפתקאות של שקד ונדב: אבירים, דרקון מצונן והמצאות מטורפות','<span class="newtag">✨ חָדָשׁ</span>',true)+
-      tile2('world','pink','','✨','הָעוֹלָם שֶׁל שָׁקֵד','סטודיו איפור, בית בובות ודמפלינג חדש 🥟','<span class="newtag">✨ חָדָשׁ</span>')+
+      tile2('world','pink','','✨','הָעוֹלָם שֶׁל שָׁקֵד','סטודיו איפור, בית בובות ודמפלינג חדש 🥟','<span class="ic dumpav" aria-hidden="true"></span><span class="newtag">✨ חָדָשׁ</span>')+
       tile2('english','blue','','ABC','English','משחקי אותיות, צביעה ותפזורת באנגלית','<span class="newtag">✨ חָדָשׁ</span>')+
       tile2('build','orange','a_puzzle.png','','בּוֹנִים מִלָּה','מסדרים אותיות לפי התמונה')+
       tile2('words','pink','a_capycrown.png','דָּג','קוֹרְאִים מִלִּים','קוראים ובוחרים מילה לתמונה')+
