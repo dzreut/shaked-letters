@@ -130,16 +130,419 @@
     .pop-in {
       animation: popIn 0.22s ease-out forwards;
     }
+
+    /* =====================================================================
+       עיצוב "עולם של שקד": סגול-ורוד חלומי, כרטיסי זכוכית, צ'יפים מבריקים
+       ===================================================================== */
+    :root {
+      --w-plum: #3b1f6e;
+      --w-plum-soft: #6b4f95;
+      --w-pink1: #ff8cc8;
+      --w-pink2: #ff4fa3;
+      --w-violet1: #b68cff;
+      --w-violet2: #8b5cf6;
+      --w-glow: rgba(150, 90, 230, 0.22);
+    }
+    body {
+      background:
+        radial-gradient(1.6px 1.6px at 12% 18%, #fff 98%, transparent),
+        radial-gradient(2px 2px at 82% 9%, #fff 98%, transparent),
+        radial-gradient(1.4px 1.4px at 64% 32%, #fff 98%, transparent),
+        radial-gradient(2.2px 2.2px at 24% 66%, #fff 98%, transparent),
+        radial-gradient(1.6px 1.6px at 90% 72%, #fff 98%, transparent),
+        radial-gradient(circle at 10% 0%, #f3c6ff 0%, transparent 42%),
+        radial-gradient(circle at 95% 15%, #ffd0ec 0%, transparent 40%),
+        radial-gradient(circle at 50% 100%, #ffd9ef 0%, transparent 55%),
+        linear-gradient(180deg, #e7d8ff 0%, #f3e6ff 45%, #ffe7f4 100%) fixed !important;
+      color: var(--w-plum);
+      padding-bottom: calc(104px + env(safe-area-inset-bottom)) !important;
+    }
+    body::before {
+      content: "✦  ✧      ✦        ✧   ✦";
+      position: fixed;
+      inset: 8px 0 auto 0;
+      text-align: center;
+      font-size: 18px;
+      letter-spacing: 22px;
+      color: rgba(255, 255, 255, 0.85);
+      pointer-events: none;
+      z-index: 0;
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
+    }
+    body > div { position: relative; }
+    .hidden { display: none !important; }
+
+    .wcard {
+      background: rgba(255, 255, 255, 0.74) !important;
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border: 2px solid rgba(255, 255, 255, 0.95) !important;
+      border-radius: 32px !important;
+      box-shadow: 0 12px 32px var(--w-glow), inset 0 0 0 1px #f1dcff !important;
+    }
+    .display-title { color: var(--w-plum) !important; letter-spacing: 0.2px; }
+    header .display-title::after { content: " 👑"; font-size: 0.8em; }
+
+    /* round icon buttons in the header */
+    .home-circle {
+      width: 52px !important;
+      height: 52px !important;
+      border-radius: 999px !important;
+      background: linear-gradient(180deg, #ffffff, #f3e8ff) !important;
+      border: 3px solid #fff !important;
+      box-shadow: 0 4px 0 #d8b9ff, 0 8px 18px var(--w-glow) !important;
+    }
+    .spark-badge {
+      border-radius: 999px !important;
+      background: radial-gradient(circle at 35% 30%, #fff7c2, #ffc94d 55%, #ff9fcf) !important;
+      border: 3px solid #fff;
+      box-shadow: 0 6px 16px rgba(255, 170, 60, 0.35) !important;
+    }
+
+    /* glossy stat chips */
+    .chip {
+      border-radius: 999px !important;
+      border-width: 2px !important;
+      position: relative;
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.75), 0 3px 0 var(--chip-edge), 0 6px 14px rgba(120, 80, 180, 0.15) !important;
+    }
+    .chip-star { --chip-edge: #e0a100; background: linear-gradient(180deg, #fff9cf, #ffd75e) !important; border-color: #f4b400 !important; color: #7a4b00 !important; }
+    .chip-wipe { --chip-edge: #7cc3ef; background: linear-gradient(180deg, #f0f9ff, #cbe9ff) !important; border-color: #8fd0f7 !important; color: #0c4a6e !important; }
+    .chip-reset { --chip-edge: #f39bc5; background: linear-gradient(180deg, #fff1f8, #ffd3e9) !important; border-color: #ffa9d0 !important; color: #be185d !important; }
+
+    /* character chips */
+    .chip-av { width: 26px; height: 26px; object-fit: contain; display: inline-block; vertical-align: middle; margin-inline-end: 2px; filter: drop-shadow(0 1px 2px rgba(80, 40, 120, 0.3)); }
+    .char-switch-btn {
+      border-radius: 999px !important;
+      background: #fff;
+      border: 2px solid #ffd0e7 !important;
+      color: var(--w-plum) !important;
+      box-shadow: 0 3px 0 #f6c5df !important;
+    }
+    .char-switch-btn.bg-pink-500 {
+      background: linear-gradient(180deg, var(--w-pink1), var(--w-pink2)) !important;
+      border-color: #fff !important;
+      color: #fff !important;
+      box-shadow: 0 4px 0 #d6337f, 0 8px 16px rgba(255, 79, 163, 0.3) !important;
+    }
+    #active-char-badge {
+      background: linear-gradient(180deg, #fff, #ffe3f1) !important;
+      border: 2px solid #ffc1df !important;
+      border-radius: 999px !important;
+      color: #c0267a !important;
+    }
+
+    /* the stage */
+    .stage-box {
+      border: 4px solid #fff !important;
+      border-radius: 32px !important;
+      background: linear-gradient(180deg, #fdf3ff, #fff8fc) !important;
+      box-shadow: 0 0 0 3px #ead0ff, 0 14px 30px rgba(150, 90, 220, 0.25) !important;
+    }
+    #active-tool-pill, #active-floor-pill {
+      border-radius: 999px !important;
+      border: 2px solid #fff !important;
+      box-shadow: 0 3px 10px rgba(120, 70, 190, 0.2) !important;
+    }
+    #active-tool-pill { background: linear-gradient(180deg, #fff, #f1e6ff) !important; color: #5b21b6 !important; }
+    #active-floor-pill { background: linear-gradient(180deg, #fff6c9, #ffd96a) !important; color: #7a4b00 !important; }
+
+    /* floor picker */
+    .floor-box {
+      background: linear-gradient(180deg, #fffbea, #fff1c7) !important;
+      border: 2px solid #fff !important;
+      border-radius: 26px !important;
+      box-shadow: 0 0 0 2px #fde68a, 0 8px 18px rgba(245, 158, 11, 0.15) !important;
+    }
+    .floor-switch-btn { border-radius: 18px !important; border: 2px solid #fde68a !important; }
+    .floor-switch-btn.bg-amber-500 {
+      background: linear-gradient(180deg, #ffd36b, #f59e0b) !important;
+      border-color: #fff !important;
+      box-shadow: 0 4px 0 #c97a06 !important;
+    }
+    #btn-toggle-dollhouse-view { border-radius: 999px !important; }
+
+    /* big glossy quick-action buttons */
+    .qa-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px !important; }
+    .qa-btn {
+      position: relative;
+      overflow: hidden;
+      min-height: 76px;
+      border-radius: 26px !important;
+      border: 3px solid rgba(255, 255, 255, 0.9);
+      font-size: 17px !important;
+      font-weight: 900 !important;
+      justify-content: space-between !important;
+      padding: 10px 16px !important;
+      text-shadow: 0 1px 0 rgba(0, 0, 0, 0.12);
+    }
+    .qa-btn span:first-child {
+      font-size: 36px;
+      filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.18));
+      order: 2;
+    }
+    .qa-btn::after {
+      content: "";
+      position: absolute;
+      inset: 4px 10px auto 10px;
+      height: 42%;
+      border-radius: 20px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
+      pointer-events: none;
+    }
+    .qa-btn::before {
+      content: "✦";
+      position: absolute;
+      top: 6px;
+      right: 12px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.95);
+    }
+    .qa-pink { background: linear-gradient(180deg, #ff8cc8, #ff3f9a) !important; box-shadow: 0 5px 0 #d12a7d, 0 10px 20px rgba(255, 63, 154, 0.3) !important; }
+    .qa-sky { background: linear-gradient(180deg, #7fd1ff, #2f8ff0) !important; box-shadow: 0 5px 0 #1f6dc0, 0 10px 20px rgba(47, 143, 240, 0.3) !important; }
+    .qa-yellow { background: linear-gradient(180deg, #ffe680, #ffbe2e) !important; color: #5a3500 !important; box-shadow: 0 5px 0 #d99500, 0 10px 20px rgba(255, 190, 46, 0.35) !important; text-shadow: none; }
+    .qa-violet { background: linear-gradient(180deg, #b48cff, #7c4dff) !important; box-shadow: 0 5px 0 #5b2fd1, 0 10px 20px rgba(124, 77, 255, 0.3) !important; }
+
+    #stage-hint {
+      background: rgba(255, 255, 255, 0.85) !important;
+      border: 2px solid #f1dcff;
+      border-radius: 999px !important;
+      color: var(--w-plum-soft) !important;
+      font-weight: 700 !important;
+    }
+    #stage-hint::before { content: "💡 "; }
+
+    /* tabs */
+    .tabbar {
+      background: rgba(255, 255, 255, 0.8) !important;
+      border: 2px solid #fff !important;
+      border-radius: 999px !important;
+      box-shadow: inset 0 0 0 1px #f3dcff, 0 4px 12px rgba(150, 90, 220, 0.12);
+    }
+    .studio-tab-btn { border-radius: 999px !important; box-shadow: none !important; color: var(--w-plum) !important; }
+    .studio-tab-btn.bg-pink-500 {
+      background: linear-gradient(180deg, var(--w-pink1), var(--w-pink2)) !important;
+      color: #fff !important;
+      box-shadow: 0 3px 0 #d6337f !important;
+    }
+
+    /* shop */
+    .wipe-box {
+      background: linear-gradient(180deg, #f2faff, #d9efff) !important;
+      border: 2px solid #fff !important;
+      border-radius: 26px !important;
+      box-shadow: 0 0 0 2px #bfe3fb !important;
+    }
+    .pill-btn { border-radius: 999px !important; }
+    .filter-pill {
+      border-radius: 999px !important;
+      background: #fff !important;
+      border: 2px solid #eadcff;
+      color: #5b21b6 !important;
+      box-shadow: 0 2px 0 #e2d2fb !important;
+    }
+    .filter-pill.on {
+      background: linear-gradient(180deg, var(--w-violet1), var(--w-violet2)) !important;
+      border-color: #fff;
+      color: #fff !important;
+      box-shadow: 0 3px 0 #6d3fd6 !important;
+    }
+    .shop-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px 10px 10px;
+      border-radius: 26px;
+      border: 2px solid #fff;
+      background: linear-gradient(135deg, #ffffff 0%, var(--sc) 100%);
+      box-shadow: 0 0 0 2px var(--sc-ring), 0 8px 18px rgba(150, 90, 220, 0.12);
+    }
+    .shop-card.cat-makeup { --sc: #ffe1f0; --sc-ring: #ffc6e2; }
+    .shop-card.cat-outfit { --sc: #ece2ff; --sc-ring: #d9c6ff; }
+    .shop-card.cat-party { --sc: #fff1c4; --sc-ring: #ffe08a; }
+    .shop-card.cat-furniture { --sc: #dcf7ea; --sc-ring: #b7ecd2; }
+    .shop-ic {
+      width: 54px;
+      height: 54px;
+      flex: none;
+      border-radius: 999px;
+      background: radial-gradient(circle at 35% 30%, #fff, #fff4fb);
+      box-shadow: 0 3px 8px rgba(150, 90, 220, 0.2), inset 0 0 0 2px #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+    }
+    .shop-name { font-weight: 900; font-size: 14px; color: var(--w-plum); line-height: 1.25; }
+    .shop-sub { font-weight: 700; font-size: 11px; color: var(--w-plum-soft); }
+    .buy-col { display: flex; flex-direction: column; align-items: center; gap: 4px; flex: none; }
+    .buy-pill {
+      min-width: 66px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 14px;
+      color: #fff;
+      background: linear-gradient(180deg, #ff7ac0, #e93d94);
+      box-shadow: 0 3px 0 #b8246f, inset 0 2px 0 rgba(255, 255, 255, 0.45);
+      transition: transform 0.12s;
+    }
+    .buy-pill:active { transform: translateY(2px); box-shadow: 0 1px 0 #b8246f; }
+    .buy-pill.owned { background: linear-gradient(180deg, #7ee2a8, #22c55e); box-shadow: 0 3px 0 #15803d; }
+    .price-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      font-size: 11px;
+      font-weight: 900;
+      color: #7a4b00;
+      background: linear-gradient(180deg, #fff7c7, #ffd968);
+      border: 1.5px solid #fff;
+      border-radius: 999px;
+      padding: 0 8px;
+      box-shadow: 0 1px 3px rgba(200, 140, 0, 0.35);
+    }
+
+    /* modal + toast */
+    #nikud-riddle-modal > div, #word-naming-modal > div {
+      border-radius: 32px !important;
+      border: 3px solid #fff !important;
+      background: linear-gradient(180deg, #ffffff, #fbf3ff) !important;
+      box-shadow: 0 0 0 3px #e7cbff, 0 20px 50px rgba(80, 30, 140, 0.35) !important;
+    }
+    #toast-banner {
+      position: fixed !important;
+      z-index: 70 !important;
+      top: max(10px, env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(560px, calc(100vw - 24px));
+      border-radius: 999px !important;
+      border: 2px solid #fff !important;
+      box-shadow: 0 10px 26px rgba(120, 60, 190, 0.28) !important;
+    }
+
+    /* bottom navigation */
+    #bottom-nav {
+      position: fixed !important;
+      z-index: 40 !important;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      width: min(640px, 100%);
+      padding: 6px 10px calc(8px + env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: end;
+      background: rgba(255, 255, 255, 0.9);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border-radius: 28px 28px 0 0;
+      box-shadow: 0 -6px 24px rgba(120, 70, 190, 0.18);
+    }
+    #bottom-nav button, #bottom-nav a {
+      border: 0;
+      background: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--w-plum-soft);
+      padding: 4px 0;
+      text-decoration: none;
+    }
+    #bottom-nav .nv-ic { font-size: 24px; line-height: 1; }
+    #bottom-nav .nv-on { color: #e93d94; }
+    #bottom-nav .nav-home .nv-ic {
+      width: 64px;
+      height: 64px;
+      margin-top: -30px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      background: radial-gradient(circle at 35% 30%, #d8b8ff, #8b5cf6 70%);
+      border: 4px solid #fff;
+      box-shadow: 0 6px 16px rgba(124, 77, 255, 0.4);
+    }
+
+    /* celebration screen */
+    #celebrate {
+      position: fixed !important;
+      inset: 0;
+      z-index: 80 !important;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        repeating-conic-gradient(from 0deg at 50% 40%, rgba(255, 255, 255, 0.10) 0deg 10deg, transparent 10deg 20deg),
+        radial-gradient(circle at 50% 40%, #fff3b0 0%, #e9a8ff 28%, #9b5cf6 62%, #5b21b6 100%);
+    }
+    #celebrate.show { display: flex; }
+    .cel-box { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; animation: popIn 0.3s ease-out; }
+    .cel-crown { font-size: 92px; line-height: 1; filter: drop-shadow(0 8px 14px rgba(120, 60, 0, 0.35)); animation: celBob 1.6s ease-in-out infinite; }
+    @keyframes celBob { 50% { transform: translateY(-8px) rotate(-3deg); } }
+    .cel-ribbon {
+      position: relative;
+      padding: 12px 46px;
+      font-family: 'Fredoka', 'Heebo', sans-serif;
+      font-size: clamp(30px, 9vw, 44px);
+      font-weight: 900;
+      color: #8a2b00;
+      background: linear-gradient(180deg, #ffe680, #ffb020);
+      border: 3px solid #fff;
+      clip-path: polygon(0 0, 100% 0, 94% 50%, 100% 100%, 0 100%, 6% 50%);
+      text-shadow: 0 2px 0 rgba(255, 255, 255, 0.6);
+    }
+    .cel-sub {
+      font-size: 20px;
+      font-weight: 900;
+      color: #4c1d95;
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 999px;
+      padding: 8px 20px;
+      box-shadow: 0 6px 16px rgba(80, 30, 140, 0.25);
+    }
+    .cel-icon {
+      width: 120px;
+      height: 120px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 66px;
+      background: radial-gradient(circle, #fffbe0 0%, rgba(255, 238, 150, 0.6) 55%, transparent 72%);
+    }
+    .cel-btn {
+      min-width: 220px;
+      padding: 14px 28px;
+      border-radius: 999px;
+      font-size: 22px;
+      font-weight: 900;
+      color: #fff;
+      background: linear-gradient(180deg, #b48cff, #7c3aed);
+      border: 3px solid #fff;
+      box-shadow: 0 6px 0 #5b21b6, 0 12px 24px rgba(60, 20, 120, 0.35);
+    }
+    .cel-stars span { position: absolute; color: #fff7c2; text-shadow: 0 0 10px #fff; animation: celTw 1.8s ease-in-out infinite; }
+    @keyframes celTw { 50% { opacity: 0.3; transform: scale(0.7); } }
   </style>
 </head>
 <body class="p-3 sm:p-5 md:p-7">
   <div class="max-w-7xl mx-auto space-y-6">
 
     <!-- סרגל עליון ראשי: כוכבים, חבילת 5 מגבונים, בונוס כוכבים ואיפוס -->
-    <header class="bg-white/90 backdrop-blur rounded-3xl p-4 sm:p-5 border-2 border-pink-100 shadow-lg flex flex-wrap items-center justify-between gap-4">
+    <header class="wcard bg-white/90 backdrop-blur rounded-3xl p-4 sm:p-5 border-2 border-pink-100 shadow-lg flex flex-wrap items-center justify-between gap-4">
       <div class="flex items-center gap-3">
-        <a href="index.html" aria-label="חזרה למשחקי הקריאה" class="bubbly-btn w-12 h-12 rounded-2xl bg-white border-2 border-pink-200 flex items-center justify-center text-2xl shadow">🏠</a>
-        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-pink-400 via-amber-300 to-sky-300 flex items-center justify-center text-2xl shadow">
+        <a href="index.html" aria-label="חזרה למשחקי הקריאה" class="home-circle bubbly-btn w-12 h-12 rounded-2xl bg-white border-2 border-pink-200 flex items-center justify-center text-2xl shadow">🏠</a>
+        <div class="spark-badge w-12 h-12 rounded-2xl bg-gradient-to-br from-pink-400 via-amber-300 to-sky-300 flex items-center justify-center text-2xl shadow">
           ✨
         </div>
         <div>
@@ -153,13 +556,13 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
-        <div class="bg-amber-50 border-2 border-amber-300 text-amber-900 px-4 py-2 rounded-2xl font-extrabold text-base sm:text-lg flex items-center gap-2 shadow-sm">
+        <div class="chip chip-star bg-amber-50 border-2 border-amber-300 text-amber-900 px-4 py-2 rounded-2xl font-extrabold text-base sm:text-lg flex items-center gap-2 shadow-sm">
           <span>⭐</span>
           <span id="global-coins">65</span>
           <span class="text-xs font-bold text-amber-700">כוכבים</span>
         </div>
 
-        <div class="bg-sky-50 border-2 border-sky-200 text-sky-900 px-3.5 py-2 rounded-2xl font-bold text-sm flex items-center gap-1.5 shadow-sm">
+        <div class="chip chip-wipe bg-sky-50 border-2 border-sky-200 text-sky-900 px-3.5 py-2 rounded-2xl font-bold text-sm flex items-center gap-1.5 shadow-sm">
           <span>🧻</span>
           <span id="global-wipes">5/5</span>
           <span class="text-xs text-sky-700">מגבונים</span>
@@ -177,7 +580,7 @@
         <button
           id="btn-reset-all"
           type="button"
-          class="bubbly-btn bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold px-3 py-2 rounded-2xl text-xs sm:text-sm"
+          class="chip chip-reset bubbly-btn bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold px-3 py-2 rounded-2xl text-xs sm:text-sm"
         >
           איפוס נתונים
         </button>
@@ -198,20 +601,20 @@
     <!-- אזור 1: סטודיו הדמויות, בית הבובות 3 קומות, חנות, תיק ואוסף -->
     <section id="studio-zone" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
       <!-- עמודת הדמות ובית הבובות (תמיד גלויה) -->
-      <div class="lg:col-span-6 bg-white rounded-3xl p-4 sm:p-5 border-2 border-pink-100 shadow-lg space-y-4">
+      <div class="wcard lg:col-span-6 bg-white rounded-3xl p-4 sm:p-5 border-2 border-pink-100 shadow-lg space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap gap-2">
             <button type="button" data-char-switch="capybara" class="char-switch-btn bubbly-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-extrabold border border-pink-200">
-              🦫 קפיברה
+              <img class="chip-av" data-char="capybara" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ctext x='13' y='20' font-size='18' text-anchor='middle'%3E🦫%3C/text%3E%3C/svg%3E" alt=""> קפיברה
             </button>
             <button type="button" data-char-switch="unicorn" class="char-switch-btn bubbly-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-extrabold border border-pink-200">
-              🦄 חד-קרן
+              <img class="chip-av" data-char="unicorn" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ctext x='13' y='20' font-size='18' text-anchor='middle'%3E🦄%3C/text%3E%3C/svg%3E" alt=""> חד-קרן
             </button>
             <button type="button" data-char-switch="labubu" class="char-switch-btn bubbly-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-extrabold border border-pink-200">
-              🐰 בובת לבובו
+              <img class="chip-av" data-char="labubu" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ctext x='13' y='20' font-size='18' text-anchor='middle'%3E🐰%3C/text%3E%3C/svg%3E" alt=""> בובת לבובו
             </button>
             <button type="button" data-char-switch="dumpling" class="char-switch-btn bubbly-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-extrabold border border-pink-200">
-              🥟 דמפלינג
+              <img class="chip-av" data-char="dumpling" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ctext x='13' y='20' font-size='18' text-anchor='middle'%3E🥟%3C/text%3E%3C/svg%3E" alt=""> דמפלינג
             </button>
           </div>
           <span id="active-char-badge" class="text-xs font-extrabold text-pink-700 bg-pink-50 px-3 py-1 rounded-full border border-pink-200">
@@ -237,7 +640,7 @@
         </div>
 
         <!-- בחירת קומה בבית הבובות הדו-ממדי של 3 קומות -->
-        <div class="bg-amber-50/80 border-2 border-amber-200 rounded-2xl p-3 space-y-2">
+        <div class="floor-box bg-amber-50/80 border-2 border-amber-200 rounded-2xl p-3 space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="text-xs sm:text-sm font-black text-amber-950">
               🏠 בית בובות דו-ממדי של 3 קומות — איפה הדמות עומדת?
@@ -276,11 +679,11 @@
         </div>
 
         <!-- פעולות מהירות מתחת לדמות: שמירה לאוסף, מגבון, קונפטי (+5 כוכבים) והקראה -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <div class="qa-grid grid grid-cols-2 sm:grid-cols-4 gap-2.5">
           <button
             id="btn-save-to-album"
             type="button"
-            class="bubbly-btn bg-pink-500 hover:bg-pink-600 text-white font-extrabold py-2.5 px-3 rounded-2xl text-sm flex items-center justify-center gap-1.5"
+            class="qa-btn qa-pink bubbly-btn bg-pink-500 hover:bg-pink-600 text-white font-extrabold py-2.5 px-3 rounded-2xl text-sm flex items-center justify-center gap-1.5"
           >
             <span>📸</span>
             <span>שמור לאוסף</span>
@@ -289,7 +692,7 @@
           <button
             id="btn-use-wipe"
             type="button"
-            class="bubbly-btn bg-sky-500 hover:bg-sky-600 text-white font-extrabold py-2.5 px-3 rounded-2xl text-sm flex items-center justify-center gap-1.5"
+            class="qa-btn qa-sky bubbly-btn bg-sky-500 hover:bg-sky-600 text-white font-extrabold py-2.5 px-3 rounded-2xl text-sm flex items-center justify-center gap-1.5"
           >
             <span>🧻</span>
             <span>מגבון ניקוי</span>
@@ -298,18 +701,18 @@
           <button
             id="btn-party-celebrate"
             type="button"
-            class="bubbly-btn bg-amber-400 hover:bg-amber-500 text-amber-950 font-extrabold py-2.5 px-3 rounded-2xl text-sm flex items-center justify-center gap-1.5"
+            class="qa-btn qa-yellow bubbly-btn bg-amber-400 hover:bg-amber-500 text-amber-950 font-extrabold py-2.5 px-3 rounded-2xl text-sm flex items-center justify-center gap-1.5"
           >
-            <span>🎊</span>
-            <span>פזר קונפטי 🎊</span>
+            <span>🎉</span>
+            <span>פזר קונפטי</span>
           </button>
 
           <button
             id="btn-speak-char"
             type="button"
-            class="bubbly-btn bg-violet-500 hover:bg-violet-600 text-white font-extrabold py-2.5 px-3 rounded-2xl text-sm flex items-center justify-center gap-1.5"
+            class="qa-btn qa-violet bubbly-btn bg-violet-500 hover:bg-violet-600 text-white font-extrabold py-2.5 px-3 rounded-2xl text-sm flex items-center justify-center gap-1.5"
           >
-            <span>🔊</span>
+            <span>🎤</span>
             <span>הקרא שם</span>
           </button>
         </div>
@@ -320,8 +723,8 @@
       </div>
 
       <!-- פאנל טאבים מתחלף: חנות וריהוט | תיק ובית | אוסף ושמות -->
-      <div class="lg:col-span-6 bg-white rounded-3xl p-4 sm:p-5 border-2 border-pink-100 shadow-lg space-y-4">
-        <div class="grid grid-cols-3 gap-2 bg-pink-50/80 p-1.5 rounded-2xl border border-pink-100">
+      <div class="wcard lg:col-span-6 bg-white rounded-3xl p-4 sm:p-5 border-2 border-pink-100 shadow-lg space-y-4">
+        <div class="tabbar grid grid-cols-3 gap-2 bg-pink-50/80 p-1.5 rounded-2xl border border-pink-100">
           <button
             type="button"
             data-studio-tab="shop"
@@ -439,7 +842,7 @@
     </div>
 
     <!-- אזור 2: משחקי אנגלית — 4 משחקי אותיות (A-Z בלבד), דפי צביעה ותפזורת מילים -->
-    <section id="english-zone" class="bg-white rounded-3xl p-4 sm:p-6 border-2 border-sky-100 shadow-lg space-y-5">
+    <section id="english-zone" class="wcard bg-white rounded-3xl p-4 sm:p-6 border-2 border-sky-100 shadow-lg space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-3 border-b border-sky-100 pb-4">
         <div>
           <h2 class="display-title text-xl sm:text-2xl font-bold text-sky-950">
@@ -561,6 +964,34 @@
       </div>
     </section>
 
+  </div>
+
+  <!-- ניווט תחתון -->
+  <nav id="bottom-nav" aria-label="ניווט">
+    <button type="button" data-nav="shop"><span class="nv-ic">🎁</span><span>חנות</span></button>
+    <button type="button" data-nav="bag"><span class="nv-ic">🎒</span><span>תיק</span></button>
+    <a href="index.html" class="nav-home" aria-label="חזרה למשחקי הקריאה"><span class="nv-ic">🏠</span><span>בית</span></a>
+    <button type="button" data-nav="album"><span class="nv-ic">📚</span><span>אוסף</span></button>
+    <button type="button" data-nav="top"><span class="nv-ic">✨</span><span>סטודיו</span></button>
+  </nav>
+
+  <!-- מסך חגיגה אחרי קנייה -->
+  <div id="celebrate" role="dialog" aria-modal="true" aria-labelledby="cel-title">
+    <div class="cel-stars" aria-hidden="true">
+      <span style="top:12%;left:14%;font-size:26px">✦</span>
+      <span style="top:18%;right:12%;font-size:34px;animation-delay:.4s">★</span>
+      <span style="top:62%;left:8%;font-size:30px;animation-delay:.8s">★</span>
+      <span style="top:70%;right:10%;font-size:22px;animation-delay:.2s">✦</span>
+      <span style="top:40%;right:20%;font-size:16px;animation-delay:1s">✧</span>
+      <span style="top:34%;left:22%;font-size:18px;animation-delay:.6s">✧</span>
+    </div>
+    <div class="cel-box">
+      <div class="cel-crown" aria-hidden="true">👑</div>
+      <div id="cel-title" class="cel-ribbon">כל הכבוד!</div>
+      <div id="cel-sub" class="cel-sub"></div>
+      <div id="cel-icon" class="cel-icon" aria-hidden="true">⭐</div>
+      <button type="button" id="cel-ok" class="cel-btn">⭐ מעולה!</button>
+    </div>
   </div>
 
   <script>
@@ -923,6 +1354,11 @@
         });
         const merged = { ...base, ...parsed, characters };
         if (!characters[merged.activeChar]) merged.activeChar = base.activeChar;
+        /* makeup is now painted in character space (pictures): old strokes would sit in the wrong place */
+        if (!merged.strokesV2) {
+          Object.values(characters).forEach((c) => { c.strokesDataUrl = ''; });
+          merged.strokesV2 = true;
+        }
         return merged;
       } catch (_) {
         return createDefaultAppState();
@@ -946,7 +1382,22 @@
       banner.className = `rounded-2xl px-4 py-3 text-sm sm:text-base font-bold border-2 shadow pop-in flex items-center justify-between gap-3 ${styles[tone] || styles.info}`;
       textEl.textContent = message;
       banner.classList.remove('hidden');
+      clearTimeout(showToast.t);
+      showToast.t = setTimeout(() => banner.classList.add('hidden'), 3600);
     }
+
+    function celebrate(title, sub, icon) {
+      const el = document.getElementById('celebrate');
+      document.getElementById('cel-title').textContent = title;
+      document.getElementById('cel-sub').textContent = sub;
+      document.getElementById('cel-icon').textContent = icon || '⭐';
+      el.classList.add('show');
+      ShakedSound.play('success');
+      document.getElementById('cel-ok').focus();
+    }
+    document.getElementById('cel-ok').addEventListener('click', () => {
+      document.getElementById('celebrate').classList.remove('show');
+    });
 
     document.getElementById('toast-close').addEventListener('click', () => {
       document.getElementById('toast-banner').classList.add('hidden');
@@ -1034,13 +1485,94 @@
       saveAppState();
     }
 
+    /* character pictures (drawn in "character space" 420x420, body centred at 210,250)
+       box = where the picture is drawn; face = makeup spots measured on each picture */
+    const CHAR_ART = {
+      unicorn: { crop: [218, 6, 462, 570], box: [88.5, 100, 243, 300], face: { eyes: [[213, 242], [279, 220]], cheeks: [[204, 269], [289, 247]], lips: [[262, 264]] }, fit: [246, 231, 0.68] },
+      capybara: { crop: [824, 0, 384, 557], box: [106.5, 100, 207, 300], face: { eyes: [[156, 188], [225, 191]], cheeks: [[141, 219], [232, 222]], lips: [[166, 233]] }, fit: [190.5, 189.5, 0.78] },
+      dumpling: { crop: [266, 594, 451, 414], box: [60, 124.6, 300, 275.4], face: { eyes: [[146, 253], [273, 244]], cheeks: [[123, 284], [306, 268]], lips: [[214, 272]] }, fit: [209.5, 248.5, 0.55] },
+      labubu: { crop: [964, 507, 364, 517], box: [104.4, 100, 211, 300], face: { eyes: [[192, 239], [253, 250]], cheeks: [[170, 266], [273, 275]], lips: [[214, 278]] }, fit: [222.5, 244.5, 0.83] }
+    };
+    const FACE_RADIUS = { eyes: 30, cheeks: 34, lips: 28 };
+    const CHAR_SCALE = 0.56;
+    /* all four characters come from one picture with a transparent background; each is cut out here.
+       capybara's feet touch labubu's ears, so in that small zone the pinkish fur goes to labubu. */
+    const CHAR_SHEET = '1000128515.png';
+    function cutCharacters(sheet) {
+      Object.entries(CHAR_ART).forEach(([key, art]) => {
+        const [cx, cy, cw, ch] = art.crop;
+        const cv = document.createElement('canvas');
+        cv.width = cw;
+        cv.height = ch;
+        const c = cv.getContext('2d');
+        c.drawImage(sheet, cx, cy, cw, ch, 0, 0, cw, ch);
+        if (key === 'capybara' || key === 'labubu') {
+          try {
+            const data = c.getImageData(0, 0, cw, ch);
+            const d = data.data;
+            // seam where they touch (x 1030-1309, y 485-564): 1 = capybara, 0 = labubu, run-length coded
+            const SEAM = [0,170,110,169,111,169,111,168,112,167,113,167,113,166,114,166,114,166,114,165,115,165,115,164,116,163,117,162,118,162,118,161,119,161,119,160,120,159,121,158,122,157,123,157,123,156,124,155,125,155,125,154,126,153,127,87,27,37,129,87,31,31,131,87,34,27,132,87,34,27,132,82,39,26,133,82,43,21,134,79,46,19,136,79,46,18,137,78,53,11,138,75,56,10,139,74,57,9,140,74,57,6,143,73,58,5,144,70,210,70,210,70,210,70,210,70,210,67,213,67,213,66,214,65,215,65,215,64,216,64,216,64,216,64,216,62,220,59,223,57,224,56,225,55,228,48,234,46,235,45,236,44,237,43,238,41,241,39,242,38,244,33,249,30,253,25,258,20,266,12,2474];
+            const seamBits = new Uint8Array(280 * 80);
+            let pos = 0;
+            SEAM.forEach((run, i) => { if (i % 2) seamBits.fill(1, pos, pos + run); pos += run; });
+            for (let y = 0; y < ch; y++) {
+              const gy = y + cy;
+              if (gy < 485 || gy > 564) continue;
+              for (let x = 0; x < cw; x++) {
+                const gx = x + cx;
+                if (gx < 1030 || gx > 1309) continue;
+                const isCapy = seamBits[(gy - 485) * 280 + (gx - 1030)] === 1;
+                if (key === 'capybara' ? !isCapy : isCapy) d[(y * cw + x) * 4 + 3] = 0;
+              }
+            }
+            // keep only the piece connected to the middle of the character (drops bits of the neighbour)
+            const keep = new Uint8Array(cw * ch);
+            const stack = [((ch >> 1) * cw) + (cw >> 1)];
+            keep[stack[0]] = 1;
+            while (stack.length) {
+              const p = stack.pop();
+              const px = p % cw;
+              const py = (p - px) / cw;
+              const nb = [px > 0 ? p - 1 : -1, px < cw - 1 ? p + 1 : -1, py > 0 ? p - cw : -1, py < ch - 1 ? p + cw : -1];
+              for (const q of nb) {
+                if (q >= 0 && !keep[q] && d[q * 4 + 3] > 20) { keep[q] = 1; stack.push(q); }
+              }
+            }
+            for (let p = 0; p < cw * ch; p++) if (!keep[p]) d[p * 4 + 3] = 0;
+            c.putImageData(data, 0, 0);
+          } catch (e) { /* drawing still works without the fix */ }
+        }
+        art.img = cv;
+        art.ready = true;
+        try {
+          const url = cv.toDataURL('image/png');
+          document.querySelectorAll(`img.chip-av[data-char="${key}"]`).forEach((im) => { im.src = url; });
+        } catch (e) {}
+      });
+      if (typeof renderStage === 'function') renderStage();
+    }
+    const charSheetImg = new Image();
+    charSheetImg.onload = () => cutCharacters(charSheetImg);
+    charSheetImg.src = CHAR_SHEET;
+
+    /* stage point -> character space (the character is drawn scaled around its floor) */
+    function toCharSpace(pt) {
+      const cy = getFloorCenterY(appState.characters[appState.activeChar].floor);
+      return { x: (pt.x - 210) / CHAR_SCALE + 210, y: (pt.y - cy) / CHAR_SCALE + 250 };
+    }
+
     function getFloorCenterY(floorNum) {
-      if (floorNum === 3) return 102;
-      if (floorNum === 1) return 336;
-      return 218;
+      // the character stands on the floor of its storey
+      if (floorNum === 3) return 78;
+      if (floorNum === 1) return 302;
+      return 190;
     }
 
     function isInsideArea(x, y, area) {
+      const art = CHAR_ART[appState.activeChar];
+      if (art && art.ready && art.face[area]) {
+        return art.face[area].some(([fx, fy]) => Math.hypot(x - fx, y - fy) <= FACE_RADIUS[area]);
+      }
       const charData = appState.characters[appState.activeChar];
       const floorOffsetY = getFloorCenterY(charData.floor) - 250;
       if (area === 'cheeks') {
@@ -1073,12 +1605,13 @@
 
     function paintAt(pt) {
       if (!activeMakeupTool || activeMakeupTool.cat !== 'makeup') return;
+      pt = toCharSpace(pt);
       if (!isInsideArea(pt.x, pt.y, activeMakeupTool.area)) return;
 
       strokeCtx.save();
       strokeCtx.fillStyle = activeMakeupTool.color;
       strokeCtx.beginPath();
-      strokeCtx.arc(pt.x, pt.y, 15, 0, Math.PI * 2);
+      strokeCtx.arc(pt.x, pt.y, 22, 0, Math.PI * 2);
       strokeCtx.fill();
       strokeCtx.restore();
       renderStage();
@@ -1140,17 +1673,43 @@
       ctx.stroke();
 
       // 3 קומות (קומה 3 למעלה, קומה 2 באמצע, קומה 1 למטה)
-      const floorColors = ['#fef9c3', '#fdf2f8', '#ecfdf5'];
+      const floorColors = ['#fff4c2', '#ffe4f1', '#dcf8ea'];
       for (let i = 0; i < 3; i++) {
         const floorNum = 3 - i;
         const fy = houseTop + 8 + i * floorH;
         ctx.fillStyle = floorColors[i];
-        ctx.strokeStyle = activeFloor === floorNum ? '#ec4899' : '#7c5c78';
-        ctx.lineWidth = activeFloor === floorNum ? 3.5 : 2.5;
+        ctx.strokeStyle = activeFloor === floorNum ? '#ec4899' : '#8b5a9a';
+        ctx.lineWidth = activeFloor === floorNum ? 4.5 : 3;
         ctx.beginPath();
-        ctx.roundRect(houseX, fy, houseW, floorH, 8);
+        ctx.roundRect(houseX, fy, houseW, floorH, 12);
         ctx.fill();
+
+        // wallpaper dots
+        ctx.save();
+        ctx.clip();
+        ctx.fillStyle = ['rgba(245, 190, 60, 0.18)', 'rgba(236, 72, 153, 0.12)', 'rgba(16, 185, 129, 0.12)'][i];
+        for (let dy = 14; dy < floorH - 14; dy += 22) {
+          for (let dx = 14 + ((dy / 22) % 2) * 11; dx < houseW; dx += 22) {
+            ctx.beginPath();
+            ctx.arc(houseX + dx, fy + dy, 2.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        // wooden floor strip
+        ctx.fillStyle = ['#f6d58a', '#f5b8d4', '#a7e3c4'][i];
+        ctx.fillRect(houseX, fy + floorH - 10, houseW, 10);
+        ctx.restore();
+
+        ctx.beginPath();
+        ctx.roundRect(houseX, fy, houseW, floorH, 12);
         ctx.stroke();
+
+        if (activeFloor === floorNum) {
+          ctx.font = '16px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('💗', houseX + 92, fy + floorH - 30);
+          ctx.fillText('💗', houseX + houseW - 92, fy + floorH - 30);
+        }
 
         // סולם מחבר בין הקומות
         if (i < 2) {
@@ -1809,10 +2368,18 @@
       const charCenterY = getFloorCenterY(charData.floor);
       ctx.save();
       ctx.translate(210, charCenterY);
-      ctx.scale(0.56, 0.56);
+      ctx.scale(CHAR_SCALE, CHAR_SCALE);
       ctx.translate(-210, -250);
 
-      if (charType === 'unicorn') {
+      const art = CHAR_ART[charType];
+      if (art && art.ready) {
+        // soft shadow under the character
+        ctx.fillStyle = 'rgba(91, 33, 182, 0.12)';
+        ctx.beginPath();
+        ctx.ellipse(210, 400, art.box[2] * 0.42, 14, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.drawImage(art.img, art.box[0], art.box[1], art.box[2], art.box[3]);
+      } else if (charType === 'unicorn') {
         drawUnicorn(ctx);
       } else if (charType === 'labubu') {
         drawLabubuDoll(ctx);
@@ -1823,7 +2390,17 @@
       }
 
       ctx.drawImage(strokeLayer, 0, 0);
-      drawOutfitAndPartyFront(ctx, charData.equipped, charData.partyItems);
+      if (art && art.ready && art.fit) {
+        // clothes were designed for the drawn bodies: move/scale them onto the picture (eyes -> eyes, neck -> neck)
+        ctx.save();
+        ctx.translate(art.fit[0], art.fit[1]);
+        ctx.scale(art.fit[2], art.fit[2]);
+        ctx.translate(-210, -212);
+        drawOutfitAndPartyFront(ctx, charData.equipped, charData.partyItems);
+        ctx.restore();
+      } else {
+        drawOutfitAndPartyFront(ctx, charData.equipped, charData.partyItems);
+      }
       ctx.restore();
 
       if (confettiParticles.length > 0) {
@@ -1863,7 +2440,7 @@
       container.innerHTML = '';
 
       const wipeBox = document.createElement('div');
-      wipeBox.className = 'bg-sky-50 border-2 border-sky-200 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3';
+      wipeBox.className = 'wipe-box bg-sky-50 border-2 border-sky-200 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3';
       const wipesFull = appState.wipes >= WIPE_PACK_COUNT;
       wipeBox.innerHTML = `
         <div>
@@ -1874,7 +2451,7 @@
         </div>
         <button
           type="button"
-          class="bubbly-btn bg-sky-500 hover:bg-sky-600 text-white font-extrabold px-4 py-2 rounded-xl text-sm"
+          class="pill-btn bubbly-btn bg-sky-500 hover:bg-sky-600 text-white font-extrabold px-4 py-2 rounded-xl text-sm"
           ${wipesFull ? 'disabled' : ''}
         >
           ${wipesFull ? 'חבילה מלאה (5/5)' : `קנה חבילה (${WIPE_PACK_PRICE} ⭐)`}
@@ -1912,9 +2489,7 @@
         const b = document.createElement('button');
         b.type = 'button';
         const isAct = appState.activeShopFilter === f.key;
-        b.className = `bubbly-btn px-3 py-1.5 rounded-xl text-xs font-extrabold ${
-          isAct ? 'bg-purple-600 text-white' : 'bg-purple-50 text-purple-900'
-        }`;
+        b.className = `filter-pill bubbly-btn px-3 py-1.5 rounded-xl text-xs font-extrabold ${isAct ? 'on' : ''}`;
         b.textContent = f.label;
         b.addEventListener('click', () => {
           appState.activeShopFilter = f.key;
@@ -1934,24 +2509,21 @@
       visibleItems.forEach((item) => {
         const owned = charData.owned.includes(item.id);
         const card = document.createElement('div');
-        card.className = 'border-2 border-pink-100 hover:border-pink-200 rounded-2xl p-3 bg-white flex items-center justify-between gap-2 shadow-2xs';
+        card.className = `shop-card cat-${item.cat}`;
         card.innerHTML = `
           <div class="flex items-center gap-2.5 min-w-0">
-            <span class="text-2xl shrink-0">${item.icon}</span>
-            <div class="truncate">
-              <div class="font-extrabold text-sm text-[#2d233a] truncate">${item.name}</div>
-              <div class="text-[11px] font-bold text-[#6c5d7c]">${CATEGORY_LABELS[item.cat]}${item.mission && !owned ? '<span class="mission-tag">🎯 משימה קטנה</span>' : ''}</div>
+            <span class="shop-ic">${item.icon}</span>
+            <div class="min-w-0">
+              <div class="shop-name">${item.name}</div>
+              <div class="shop-sub">${CATEGORY_LABELS[item.cat]}${item.mission && !owned ? '<span class="mission-tag">🎯 משימה קטנה</span>' : ''}</div>
             </div>
           </div>
-          <button
-            type="button"
-            class="bubbly-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-extrabold ${
-              owned ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-400 hover:bg-amber-500 text-amber-950'
-            }"
-            ${owned ? 'disabled' : ''}
-          >
-            ${owned ? 'בתיק ✓' : `קנה (${item.price} ⭐)`}
-          </button>
+          <div class="buy-col">
+            <button type="button" class="buy-pill ${owned ? 'owned' : ''}" ${owned ? 'disabled' : ''} aria-label="${owned ? 'כבר בתיק' : `קני ב-${item.price} כוכבים`}">
+              ${owned ? '✓ בתיק' : 'קני'}
+            </button>
+            ${owned ? '' : `<span class="price-tag">⭐ ${item.price}</span>`}
+          </div>
         `;
 
         if (!owned) {
@@ -1994,7 +2566,7 @@
       renderStage();
       renderStudioPanel();
       const yay = ['מרוצה עד האוזניים', 'עושה ריקוד ניצחון', 'צוחקת מרוב שמחה', 'אומרת: וואו, איזה סטייל!'];
-      showToast(`קנית את "${item.name}"! ${charData.heName} ${yay[Math.floor(Math.random() * yay.length)]} 🎉`, 'success');
+      celebrate('כל הכבוד!', `קנית ${item.name}! ${charData.heName} ${yay[Math.floor(Math.random() * yay.length)]}`, item.icon);
     }
 
     /* a short, funny one-question task before buying some items; wrong answers just show a hint */
@@ -3092,6 +3664,23 @@
     }
     applyZoneMode();
     window.addEventListener('hashchange', () => location.reload());
+
+    document.querySelectorAll('#bottom-nav [data-nav]').forEach((btn) => {
+      if (location.hash === '#english') { btn.style.visibility = 'hidden'; return; }
+      btn.addEventListener('click', () => {
+        const where = btn.dataset.nav;
+        if (where === 'top') {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+        appState.activeStudioTab = where;
+        saveAppState();
+        renderStudioPanel();
+        const panel = document.getElementById('studio-panel-content');
+        if (panel) panel.parentElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        document.querySelectorAll('#bottom-nav [data-nav]').forEach((b) => b.classList.toggle('nv-on', b === btn));
+      });
+    });
 
     window.addEventListener('DOMContentLoaded', () => {
       appState = loadAppState();
