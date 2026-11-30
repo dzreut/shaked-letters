@@ -533,57 +533,201 @@
     }
     .cel-stars span { position: absolute; color: #fff7c2; text-shadow: 0 0 10px #fff; animation: celTw 1.8s ease-in-out infinite; }
     @keyframes celTw { 50% { opacity: 0.3; transform: scale(0.7); } }
+
+    /* ===================== STUDIO LAYOUT (dollhouse first) ===================== */
+    body { padding-bottom: max(16px, env(safe-area-inset-bottom)) !important; }
+    body.sheet-open { overflow: hidden; }
+    .top-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 12px !important; }
+    .top-title { font-size: clamp(1.25rem, 4.6vw, 1.9rem) !important; line-height: 1.1; margin: 0; }
+    .home-circle { display: flex; align-items: center; justify-content: center; font-size: 24px; flex: none; text-decoration: none; }
+    .top-actions { margin-inline-start: auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .top-stars { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; font-weight: 900; font-size: 18px; }
+    .dest-btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px;
+      background: #fff; border: 2px solid #f1dcff; font-weight: 900; font-size: 14px; color: var(--w-plum);
+      box-shadow: 0 3px 0 #ead6ff; transition: transform .12s;
+    }
+    .dest-btn:active { transform: translateY(2px); box-shadow: none; }
+    .dest-btn b { background: #ff7ac0; color: #fff; border-radius: 999px; padding: 0 7px; font-size: 11px; min-width: 20px; text-align: center; }
+    .parent-btn { width: 34px; height: 34px; border-radius: 999px; font-size: 17px; opacity: .45; background: transparent; border: 0; }
+    .parent-btn:hover { opacity: .9; }
+
+    .studio { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
+    .stage-col, .panel-col {
+      background: rgba(255, 255, 255, 0.74); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+      border: 2px solid #fff; border-radius: 30px; box-shadow: 0 12px 32px var(--w-glow), inset 0 0 0 1px #f1dcff; padding: 12px;
+    }
+    @media (min-width: 900px) {
+      .studio { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+      .panel-col { position: sticky; top: 12px; max-height: calc(100dvh - 24px); overflow-y: auto; }
+    }
+
+    .char-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
+    .char-pick {
+      display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px 5px; border-radius: 20px;
+      background: #fff; border: 2px solid #f3e1f7; font-weight: 800; font-size: 12.5px; color: var(--w-plum);
+      transition: transform .15s, box-shadow .15s;
+    }
+    .char-pick .chip-av { width: 46px; height: 46px; margin: 0; }
+    .char-pick.is-on { background: linear-gradient(180deg, #fff, #ffe3f1); border-color: #ff7ac0; box-shadow: 0 0 0 3px #ffd0e7; transform: translateY(-2px); color: #c0267a; }
+
+    .stage-col .stage-box {
+      position: relative; width: 100%; aspect-ratio: 1 / 1; margin: 0 auto; overflow: hidden;
+      max-width: min(600px, 100%, calc(100dvh - 250px)) !important; min-width: 0;
+    }
+    @media (max-width: 899px) { .stage-col .stage-box { max-width: min(600px, 100%, calc(100dvh - 120px)) !important; } }
+    .st-pill {
+      position: absolute; top: 10px; padding: 4px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 900;
+      background: rgba(255, 255, 255, .94); border: 2px solid #fff; box-shadow: 0 3px 10px rgba(120, 70, 190, .2); pointer-events: none;
+    }
+    .st-floor { left: 10px; color: #7a4b00; background: linear-gradient(180deg, #fff6c9, #ffd96a); }
+    .st-mode { right: 10px; color: #5b21b6; max-width: 62%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .st-fab {
+      position: absolute; bottom: 10px; width: 52px; height: 52px; border-radius: 999px; font-size: 24px;
+      background: #fff; border: 3px solid #fff; box-shadow: 0 4px 14px rgba(120, 70, 190, .32); display: flex; align-items: center; justify-content: center;
+    }
+    .st-fab:active { transform: scale(.93); }
+    .st-photo { left: 10px; background: linear-gradient(180deg, #ff9fd0, #ff4fa3); }
+    .st-talk { right: 10px; }
+    .char-menu {
+      position: absolute; right: 10px; bottom: 70px; z-index: 3; background: #fff; border-radius: 20px; padding: 6px;
+      box-shadow: 0 10px 26px rgba(80, 40, 140, .3); display: flex; flex-direction: column; gap: 4px; min-width: 150px;
+    }
+    .char-menu button { border: 0; padding: 9px 12px; border-radius: 14px; font-weight: 800; font-size: 14px; text-align: right; color: var(--w-plum); background: #faf5ff; }
+    .stage-flash { animation: stFlash .5s ease-out; }
+    @keyframes stFlash { 0% { box-shadow: 0 0 0 3px #ead0ff, 0 0 0 0 rgba(255, 122, 192, .75); } 100% { box-shadow: 0 0 0 3px #ead0ff, 0 0 0 20px rgba(255, 122, 192, 0); } }
+
+    .floor-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+    .floor-switch-btn {
+      display: flex; flex-direction: column; align-items: center; gap: 0; padding: 6px 4px !important; line-height: 1.15;
+      border-radius: 18px !important; background: #fff !important; border: 2px solid #fde68a !important; color: #7a4b00 !important;
+      font-size: 11.5px; font-weight: 700; box-shadow: none !important;
+    }
+    .floor-switch-btn b { font-size: 14px; font-weight: 900; }
+    .floor-switch-btn .fl-ic { font-size: 20px; }
+    .floor-switch-btn.is-on {
+      background: linear-gradient(180deg, #ffe680, #ffc23d) !important; border-color: #fff !important;
+      box-shadow: 0 0 0 3px #ffd970, 0 4px 10px rgba(245, 158, 11, .3) !important; color: #5a3500 !important;
+    }
+
+    .mode-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; background: #f6ecff; border-radius: 24px; padding: 5px; }
+    .mode-btn {
+      border: 0;
+      display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 2px; border-radius: 19px;
+      font-weight: 900; font-size: 13.5px; color: var(--w-plum-soft); background: transparent; transition: background .15s, transform .15s;
+    }
+    .mode-btn .mi { font-size: 27px; line-height: 1; }
+    .mode-btn.is-on { background: #fff; color: #d6337f; box-shadow: 0 3px 10px rgba(150, 90, 220, .25); transform: translateY(-1px); }
+
+    .mode-panel { margin-top: 10px; }
+    .mp-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    .mp-head h2 { font-size: 18px; font-weight: 900; color: var(--w-plum); margin: 0; line-height: 1.2; }
+    .mp-shop { flex: none; font-size: 12.5px; font-weight: 800; color: #be185d; background: #fff0f7; border: 1.5px solid #ffc6e2; border-radius: 999px; padding: 6px 11px; }
+    .mp-hint { font-size: 13px; font-weight: 700; color: var(--w-plum-soft); background: #faf5ff; border-radius: 14px; padding: 7px 11px; margin: 0 0 10px; line-height: 1.35; }
+    .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 8px; }
+    .tile {
+      position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px;
+      padding: 10px 4px 8px; border-radius: 20px; background: #fff; border: 2px solid #f1e4fb; min-height: 100px;
+      font-weight: 800; font-size: 12px; line-height: 1.2; color: var(--w-plum); text-align: center; transition: transform .12s, box-shadow .15s;
+    }
+    .tile:active { transform: scale(.95); }
+    .t-ic { font-size: 34px; line-height: 1; }
+    .t-nm { display: block; }
+    .tile-on { border-color: #ff7ac0; background: linear-gradient(180deg, #fff, #ffeaf5); box-shadow: 0 0 0 3px #ffd0e7; }
+    .tile-on::after {
+      content: "✓"; position: absolute; top: 5px; left: 6px; width: 21px; height: 21px; border-radius: 999px;
+      background: #22c55e; color: #fff; font-size: 13px; font-weight: 900; display: flex; align-items: center; justify-content: center;
+    }
+    .tile-locked { background: #f8f5fb; border-style: dashed; border-color: #e3d6f0; color: #8a7a9e; }
+    .tile-locked .t-ic { filter: grayscale(.75); opacity: .55; }
+    .t-lock { font-size: 11px; font-weight: 900; color: #7a4b00; background: #fff3c4; border-radius: 999px; padding: 1px 7px; margin-top: auto; }
+    .tile-pop { animation: tilePop .45s ease-out; }
+    @keyframes tilePop { 40% { transform: scale(1.12); } }
+    .mp-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .tool-btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; border-radius: 999px; background: #fff;
+      border: 2px solid #e9dcff; font-weight: 800; font-size: 13.5px; color: var(--w-plum);
+    }
+    .tool-btn small { font-weight: 700; opacity: .75; }
+    .tool-btn.big { background: linear-gradient(180deg, #ffe680, #ffbe2e); border-color: #fff; color: #5a3500; font-size: 16px; padding: 11px 20px; box-shadow: 0 4px 0 #d99500; }
+    .tool-btn.danger { background: #ffe4e6; border-color: #fecdd3; color: #be123c; }
+
+    /* sheets: shop and album open over the dollhouse */
+    .sheet-wrap { position: fixed !important; inset: 0; z-index: 45 !important; background: rgba(60, 30, 100, .38); display: flex; align-items: flex-end; justify-content: center; }
+    .sheet-wrap.hidden { display: none !important; }
+    .sheet {
+      width: min(760px, 100%); max-height: 90dvh; overflow-y: auto; overscroll-behavior: contain;
+      background: linear-gradient(180deg, #fff, #fbf5ff); border-radius: 30px 30px 0 0;
+      padding: 0 14px calc(16px + env(safe-area-inset-bottom)); box-shadow: 0 -10px 40px rgba(60, 20, 120, .3); animation: sheetUp .25s ease-out;
+    }
+    @media (min-width: 768px) { .sheet-wrap { align-items: center; padding: 24px; } .sheet { border-radius: 30px; } }
+    @keyframes sheetUp { from { transform: translateY(40px); opacity: 0; } }
+    .sheet-head { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 10px; padding: 14px 0 10px; background: linear-gradient(180deg, #fff 80%, rgba(255, 255, 255, 0)); }
+    .sheet-head h2 { font-size: 21px; font-weight: 900; color: var(--w-plum); margin: 0 0 0 auto; margin-inline-end: auto; }
+    .sheet-head .chip { display: inline-flex; gap: 5px; padding: 5px 12px; font-weight: 900; }
+    .sheet-close { border: 0; width: 40px; height: 40px; flex: none; border-radius: 999px; background: #f3e8ff; font-size: 17px; font-weight: 900; color: var(--w-plum); }
+    .shop-filters { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 4px; scrollbar-width: none; }
+    .shop-filters .filter-pill { flex: none; padding: 7px 13px; font-size: 13px; font-weight: 800; }
+    .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+    .sc {
+      display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 12px 8px; border-radius: 24px;
+      background: linear-gradient(160deg, #ffffff 0%, var(--sc) 100%); border: 2px solid #fff; box-shadow: 0 0 0 2px var(--sc-ring); text-align: center;
+    }
+    .sc.cat-makeup { --sc: #ffe1f0; --sc-ring: #ffc6e2; }
+    .sc.cat-outfit { --sc: #ece2ff; --sc-ring: #d9c6ff; }
+    .sc.cat-party { --sc: #fff1c4; --sc-ring: #ffe08a; }
+    .sc.cat-furniture { --sc: #dcf7ea; --sc-ring: #b7ecd2; }
+    .sc .t-ic { font-size: 42px; }
+    .sc-name { font-weight: 900; font-size: 13.5px; color: var(--w-plum); line-height: 1.2; }
+    .sc-sub { font-size: 11.5px; font-weight: 800; color: var(--w-plum-soft); }
+    .sc .buy-pill { margin-top: auto; }
+    .buy-pill.poor { background: #ece6f3; color: #8a7a9e; box-shadow: none; }
+
+    .alb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+    .alb-card { background: #fff; border-radius: 20px; padding: 6px; box-shadow: 0 4px 12px rgba(150, 90, 220, .15); display: flex; flex-direction: column; gap: 4px; font-weight: 800; font-size: 13px; color: var(--w-plum); text-align: center; }
+    .alb-card img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 15px; }
+    .alb-new { border: 2px dashed #e2c8ff; background: #faf5ff; justify-content: center; align-items: center; min-height: 130px; }
+    .alb-empty { text-align: center; padding: 6px 10px 12px; display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--w-plum-soft); font-weight: 700; }
+    .alb-empty-ic { font-size: 44px; }
+    .alb-empty-t { font-size: 20px; font-weight: 900; color: var(--w-plum); }
+    .alb-empty p { margin: 0 0 6px; font-size: 14px; }
+    .alb-view img { width: min(100%, 340px); aspect-ratio: 1; object-fit: cover; border-radius: 24px; border: 4px solid #fff; box-shadow: 0 10px 26px rgba(120, 60, 190, .25); display: block; margin: 6px auto; }
+    .alb-nav { display: flex; justify-content: space-between; align-items: center; }
+    .alb-count { font-weight: 900; color: var(--w-plum-soft); }
+    .alb-name { font-size: 24px; font-weight: 900; color: #e93d94; text-align: center; }
+    .alb-actions { justify-content: center; }
+    .cel-use { background: linear-gradient(180deg, #ff9fd0, #ff3f9a); box-shadow: 0 6px 0 #c0267a, 0 12px 24px rgba(120, 20, 80, .3); }
+    #cel-ok.cel-btn:not(:only-of-type) { }
+    @media (max-width: 600px) {
+      .top-bar { row-gap: 8px; }
+      .top-actions { width: 100%; justify-content: space-between; gap: 6px; }
+      .top-stars { font-size: 16px; padding: 5px 12px; }
+      .dest-btn { padding: 6px 11px; font-size: 13px; }
+      .home-circle { width: 44px !important; height: 44px !important; font-size: 20px; }
+    }
+    @media (max-width: 380px) {
+      .dest-btn span:not([aria-hidden]) { display: none; }
+      .mode-btn { font-size: 12px; }
+      .char-pick .chip-av { width: 40px; height: 40px; }
+      .tiles { grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); }
+    }
   </style>
 </head>
 <body class="p-3 sm:p-5 md:p-7">
   <div class="max-w-7xl mx-auto space-y-6">
 
-    <!-- סרגל עליון ראשי: כוכבים, חבילת 5 מגבונים, בונוס כוכבים ואיפוס -->
-    <header class="wcard bg-white/90 backdrop-blur rounded-3xl p-4 sm:p-5 border-2 border-pink-100 shadow-lg flex flex-wrap items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <a href="index.html" aria-label="חזרה למשחקי הקריאה" class="home-circle bubbly-btn w-12 h-12 rounded-2xl bg-white border-2 border-pink-200 flex items-center justify-center text-2xl shadow">🏠</a>
-        <div class="spark-badge w-12 h-12 rounded-2xl bg-gradient-to-br from-pink-400 via-amber-300 to-sky-300 flex items-center justify-center text-2xl shadow">
-          ✨
-        </div>
-        <div>
-          <h1 class="display-title text-2xl sm:text-3xl font-bold text-[#2d233a] leading-tight">
-            עולם של שקד
-          </h1>
-          <p class="text-xs sm:text-sm text-[#6c5d7c] font-medium">
-            סטודיו איפור, לבוש, מסיבה ובית בובות 3 קומות · קפיברה, חד-קרן ובובת לבובו · חידות ניקוד ומשחקי אנגלית
-          </p>
-        </div>
-      </div>
-
-      <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
-        <div class="chip chip-star bg-amber-50 border-2 border-amber-300 text-amber-900 px-4 py-2 rounded-2xl font-extrabold text-base sm:text-lg flex items-center gap-2 shadow-sm">
+    <!-- סרגל עליון: בית, שם המקום, כוכבים ושני יעדים משניים (חנות, אלבום) -->
+    <header class="wcard top-bar">
+      <a href="index.html" aria-label="חזרה למשחקי הקריאה" class="home-circle">🏠</a>
+      <h1 class="display-title top-title">עולם של שקד</h1>
+      <div class="top-actions">
+        <div class="chip chip-star top-stars" aria-label="כוכבים">
           <span>⭐</span>
-          <span id="global-coins">65</span>
-          <span class="text-xs font-bold text-amber-700">כוכבים</span>
+          <span id="global-coins">0</span>
         </div>
-
-        <div class="chip chip-wipe bg-sky-50 border-2 border-sky-200 text-sky-900 px-3.5 py-2 rounded-2xl font-bold text-sm flex items-center gap-1.5 shadow-sm">
-          <span>🧻</span>
-          <span id="global-wipes">5/5</span>
-          <span class="text-xs text-sky-700">מגבונים</span>
-        </div>
-
-        <button
-          id="btn-add-test-coins"
-          type="button"
-          class="bubbly-btn bg-emerald-400 hover:bg-emerald-500 text-white font-extrabold px-3.5 py-2 rounded-2xl text-sm flex items-center gap-1.5"
-        >
-          <span>➕</span>
-          <span>25 כוכבים</span>
-        </button>
-
-        <button
-          id="btn-reset-all"
-          type="button"
-          class="chip chip-reset bubbly-btn bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold px-3 py-2 rounded-2xl text-xs sm:text-sm"
-        >
-          איפוס נתונים
-        </button>
+        <button type="button" id="btn-open-shop" class="dest-btn"><span aria-hidden="true">🛍️</span><span>חנות</span></button>
+        <button type="button" id="btn-open-album" class="dest-btn"><span aria-hidden="true">📚</span><span>אלבום</span><b id="album-count">0</b></button>
+        <button type="button" id="btn-reset-all" class="parent-btn" aria-label="איפוס (להורים)" title="איפוס (להורים)">⚙️</button>
       </div>
     </header>
 
@@ -598,162 +742,69 @@
       </button>
     </div>
 
-    <!-- אזור 1: סטודיו הדמויות, בית הבובות 3 קומות, חנות, תיק ואוסף -->
-    <section id="studio-zone" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-      <!-- עמודת הדמות ובית הבובות (תמיד גלויה) -->
-      <div class="wcard lg:col-span-6 bg-white rounded-3xl p-4 sm:p-5 border-2 border-pink-100 shadow-lg space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex flex-wrap gap-2">
-            <button type="button" data-char-switch="capybara" class="char-switch-btn bubbly-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-extrabold border border-pink-200">
-              <img class="chip-av" data-char="capybara" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ctext x='13' y='20' font-size='18' text-anchor='middle'%3E🦫%3C/text%3E%3C/svg%3E" alt=""> קפיברה
-            </button>
-            <button type="button" data-char-switch="unicorn" class="char-switch-btn bubbly-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-extrabold border border-pink-200">
-              <img class="chip-av" data-char="unicorn" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ctext x='13' y='20' font-size='18' text-anchor='middle'%3E🦄%3C/text%3E%3C/svg%3E" alt=""> חד-קרן
-            </button>
-            <button type="button" data-char-switch="labubu" class="char-switch-btn bubbly-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-extrabold border border-pink-200">
-              <img class="chip-av" data-char="labubu" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ctext x='13' y='20' font-size='18' text-anchor='middle'%3E🐰%3C/text%3E%3C/svg%3E" alt=""> בובת לבובו
-            </button>
-            <button type="button" data-char-switch="dumpling" class="char-switch-btn bubbly-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-extrabold border border-pink-200">
-              <img class="chip-av" data-char="dumpling" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ctext x='13' y='20' font-size='18' text-anchor='middle'%3E🥟%3C/text%3E%3C/svg%3E" alt=""> דמפלינג
-            </button>
-          </div>
-          <span id="active-char-badge" class="text-xs font-extrabold text-pink-700 bg-pink-50 px-3 py-1 rounded-full border border-pink-200">
-            פעיל: בובת לבובו
-          </span>
+    <!-- אזור 1: בית הבובות במרכז. מעליו בוחרים דמות, מתחתיו קומה, ולידו (או מתחתיו בטלפון) מה עושים -->
+    <section id="studio-zone" class="studio">
+      <div class="stage-col">
+        <div class="char-row" role="tablist" aria-label="בחירת דמות">
+          <button type="button" role="tab" data-char-switch="capybara" class="char-pick"><img class="chip-av" data-char="capybara" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ctext x='13' y='20' font-size='18' text-anchor='middle'%3E🦫%3C/text%3E%3C/svg%3E" alt=""><span>קפיברה</span></button>
+          <button type="button" role="tab" data-char-switch="unicorn" class="char-pick"><img class="chip-av" data-char="unicorn" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ctext x='13' y='20' font-size='18' text-anchor='middle'%3E🦄%3C/text%3E%3C/svg%3E" alt=""><span>חד-קרן</span></button>
+          <button type="button" role="tab" data-char-switch="labubu" class="char-pick"><img class="chip-av" data-char="labubu" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ctext x='13' y='20' font-size='18' text-anchor='middle'%3E🐰%3C/text%3E%3C/svg%3E" alt=""><span>לבובו</span></button>
+          <button type="button" role="tab" data-char-switch="dumpling" class="char-pick"><img class="chip-av" data-char="dumpling" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ctext x='13' y='20' font-size='18' text-anchor='middle'%3E🥟%3C/text%3E%3C/svg%3E" alt=""><span>דמפלינג</span></button>
         </div>
 
-        <!-- קנבס הדמות + בית בובות 3 קומות + מסיבה + איפור + לבוש -->
-        <div class="stage-box relative w-full aspect-square max-w-[460px] mx-auto rounded-3xl overflow-hidden border-4 border-pink-200 bg-[#fffdf9] shadow-inner">
-          <canvas id="character-stage" class="stage-canvas"></canvas>
-          <div
-            id="active-tool-pill"
-            class="absolute top-3 right-3 bg-white/95 backdrop-blur px-3 py-1 rounded-full text-xs font-extrabold text-purple-900 border border-purple-200 shadow"
-          >
-            מצב: צפייה / אקססוריז
-          </div>
-          <div
-            id="active-floor-pill"
-            class="absolute top-3 left-3 bg-amber-100/95 backdrop-blur px-3 py-1 rounded-full text-xs font-black text-amber-950 border border-amber-300 shadow"
-          >
-            קומה 2 (סלון, מסיבה ואיפור)
+        <div class="stage-box" id="stage-box">
+          <canvas id="character-stage" class="stage-canvas" aria-label="בית הבובות"></canvas>
+          <div id="active-floor-pill" class="st-pill st-floor"></div>
+          <div id="active-tool-pill" class="st-pill st-mode"></div>
+          <button type="button" id="btn-save-to-album" class="st-fab st-photo" aria-label="צלמי תמונה לאלבום">📸</button>
+          <button type="button" id="btn-char-menu" class="st-fab st-talk" aria-label="לדבר עם הדמות" aria-expanded="false">💬</button>
+          <div id="char-menu" class="char-menu hidden" role="menu">
+            <button type="button" id="btn-speak-char" role="menuitem">🔊 מה השם שלי?</button>
+            <button type="button" id="btn-party-celebrate" role="menuitem">🎉 קונפטי!</button>
           </div>
         </div>
 
-        <!-- בחירת קומה בבית הבובות הדו-ממדי של 3 קומות -->
-        <div class="floor-box bg-amber-50/80 border-2 border-amber-200 rounded-2xl p-3 space-y-2">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs sm:text-sm font-black text-amber-950">
-              🏠 בית בובות דו-ממדי של 3 קומות — איפה הדמות עומדת?
-            </span>
-            <button
-              type="button"
-              id="btn-toggle-dollhouse-view"
-              class="bubbly-btn bg-white hover:bg-amber-100 text-amber-950 border border-amber-300 px-3 py-1 rounded-xl text-xs font-extrabold"
-            >
-              מעבר בין קומות
-            </button>
-          </div>
-          <div class="grid grid-cols-3 gap-2">
-            <button
-              type="button"
-              data-floor-btn="3"
-              class="floor-switch-btn bubbly-btn py-2 px-2.5 rounded-xl text-xs font-extrabold border"
-            >
-              🌙 קומה 3: עליית גג ושינה
-            </button>
-            <button
-              type="button"
-              data-floor-btn="2"
-              class="floor-switch-btn bubbly-btn py-2 px-2.5 rounded-xl text-xs font-extrabold border"
-            >
-              💄 קומה 2: סלון, מסיבה ואיפור
-            </button>
-            <button
-              type="button"
-              data-floor-btn="1"
-              class="floor-switch-btn bubbly-btn py-2 px-2.5 rounded-xl text-xs font-extrabold border"
-            >
-              ☕ קומה 1: מטבח וגינה
-            </button>
-          </div>
+        <div class="floor-row" role="group" aria-label="קומה בבית הבובות">
+          <button type="button" data-floor-btn="3" class="floor-switch-btn"><span class="fl-ic">🌙</span><b>קומה 3</b><span>חדר שינה</span></button>
+          <button type="button" data-floor-btn="2" class="floor-switch-btn"><span class="fl-ic">🛋️</span><b>קומה 2</b><span>סלון</span></button>
+          <button type="button" data-floor-btn="1" class="floor-switch-btn"><span class="fl-ic">🌷</span><b>קומה 1</b><span>מטבח וגינה</span></button>
         </div>
-
-        <!-- פעולות מהירות מתחת לדמות: שמירה לאוסף, מגבון, קונפטי (+5 כוכבים) והקראה -->
-        <div class="qa-grid grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-          <button
-            id="btn-save-to-album"
-            type="button"
-            class="qa-btn qa-pink bubbly-btn bg-pink-500 hover:bg-pink-600 text-white font-extrabold py-2.5 px-3 rounded-2xl text-sm flex items-center justify-center gap-1.5"
-          >
-            <span>📸</span>
-            <span>שמור לאוסף</span>
-          </button>
-
-          <button
-            id="btn-use-wipe"
-            type="button"
-            class="qa-btn qa-sky bubbly-btn bg-sky-500 hover:bg-sky-600 text-white font-extrabold py-2.5 px-3 rounded-2xl text-sm flex items-center justify-center gap-1.5"
-          >
-            <span>🧻</span>
-            <span>מגבון ניקוי</span>
-          </button>
-
-          <button
-            id="btn-party-celebrate"
-            type="button"
-            class="qa-btn qa-yellow bubbly-btn bg-amber-400 hover:bg-amber-500 text-amber-950 font-extrabold py-2.5 px-3 rounded-2xl text-sm flex items-center justify-center gap-1.5"
-          >
-            <span>🎉</span>
-            <span>פזר קונפטי</span>
-          </button>
-
-          <button
-            id="btn-speak-char"
-            type="button"
-            class="qa-btn qa-violet bubbly-btn bg-violet-500 hover:bg-violet-600 text-white font-extrabold py-2.5 px-3 rounded-2xl text-sm flex items-center justify-center gap-1.5"
-          >
-            <span>🎤</span>
-            <span>הקרא שם</span>
-          </button>
-        </div>
-
-        <p id="stage-hint" class="text-center text-xs sm:text-sm font-medium text-[#6c5d7c] bg-purple-50/70 rounded-2xl py-2 px-3">
-          בחרי מכחול איפור מ"תיק ובית" ומרחי על הלחיים, השפתיים או העיניים של הדמות!
-        </p>
       </div>
 
-      <!-- פאנל טאבים מתחלף: חנות וריהוט | תיק ובית | אוסף ושמות -->
-      <div class="wcard lg:col-span-6 bg-white rounded-3xl p-4 sm:p-5 border-2 border-pink-100 shadow-lg space-y-4">
-        <div class="tabbar grid grid-cols-3 gap-2 bg-pink-50/80 p-1.5 rounded-2xl border border-pink-100">
-          <button
-            type="button"
-            data-studio-tab="shop"
-            class="studio-tab-btn bubbly-btn py-2.5 px-3 rounded-xl font-extrabold text-sm flex items-center justify-center gap-1.5"
-          >
-            <span>🛍️</span>
-            <span>חנות וריהוט</span>
-          </button>
-          <button
-            type="button"
-            data-studio-tab="bag"
-            class="studio-tab-btn bubbly-btn py-2.5 px-3 rounded-xl font-extrabold text-sm flex items-center justify-center gap-1.5"
-          >
-            <span>💄</span>
-            <span>תיק ובית</span>
-          </button>
-          <button
-            type="button"
-            data-studio-tab="album"
-            class="studio-tab-btn bubbly-btn py-2.5 px-3 rounded-xl font-extrabold text-sm flex items-center justify-center gap-1.5"
-          >
-            <span>📚</span>
-            <span id="album-tab-label">אוסף (0)</span>
-          </button>
+      <div class="panel-col">
+        <div class="mode-bar" role="tablist" aria-label="מה עושים?">
+          <button type="button" role="tab" data-mode="dress" class="mode-btn"><span class="mi">👗</span><span>להתלבש</span></button>
+          <button type="button" role="tab" data-mode="makeup" class="mode-btn"><span class="mi">💄</span><span>איפור</span></button>
+          <button type="button" role="tab" data-mode="decorate" class="mode-btn"><span class="mi">🛋️</span><span>לקשט</span></button>
+          <button type="button" role="tab" data-mode="party" class="mode-btn"><span class="mi">🎉</span><span>מסיבה</span></button>
         </div>
-
-        <div id="studio-panel-content" class="overflow-y-auto custom-scroll pr-0.5 space-y-4"></div>
+        <div id="mode-panel" class="mode-panel" aria-live="polite"></div>
       </div>
     </section>
+
+    <!-- מצב קנייה: חנות נפרדת שנפתחת מעל בית הבובות -->
+    <div id="shop-sheet" class="sheet-wrap hidden" role="dialog" aria-modal="true" aria-labelledby="shop-title">
+      <div class="sheet">
+        <div class="sheet-head">
+          <h2 id="shop-title">🛍️ החנות</h2>
+          <div class="chip chip-star"><span>⭐</span><span id="shop-coins">0</span></div>
+          <button type="button" class="sheet-close" data-close-sheet="shop" aria-label="סגירה">✕</button>
+        </div>
+        <div id="shop-filters" class="shop-filters"></div>
+        <div id="shop-grid" class="shop-grid"></div>
+      </div>
+    </div>
+
+    <!-- האלבום: גלריה אישית של כל דמות -->
+    <div id="album-sheet" class="sheet-wrap hidden" role="dialog" aria-modal="true" aria-labelledby="album-title">
+      <div class="sheet">
+        <div class="sheet-head">
+          <h2 id="album-title">📚 האלבום</h2>
+          <button type="button" class="sheet-close" data-close-sheet="album" aria-label="סגירה">✕</button>
+        </div>
+        <div id="album-body"></div>
+      </div>
+    </div>
 
     <!-- מודאל חידת קריאה בניקוד (פתח, קמץ, חיריק) לקניית ריהוט לבית הבובות -->
     <div
@@ -966,14 +1017,6 @@
 
   </div>
 
-  <!-- ניווט תחתון -->
-  <nav id="bottom-nav" aria-label="ניווט">
-    <button type="button" data-nav="shop"><span class="nv-ic">🎁</span><span>חנות</span></button>
-    <button type="button" data-nav="bag"><span class="nv-ic">🎒</span><span>תיק</span></button>
-    <a href="index.html" class="nav-home" aria-label="חזרה למשחקי הקריאה"><span class="nv-ic">🏠</span><span>בית</span></a>
-    <button type="button" data-nav="album"><span class="nv-ic">📚</span><span>אוסף</span></button>
-    <button type="button" data-nav="top"><span class="nv-ic">✨</span><span>סטודיו</span></button>
-  </nav>
 
   <!-- מסך חגיגה אחרי קנייה -->
   <div id="celebrate" role="dialog" aria-modal="true" aria-labelledby="cel-title">
@@ -990,6 +1033,7 @@
       <div id="cel-title" class="cel-ribbon">כל הכבוד!</div>
       <div id="cel-sub" class="cel-sub"></div>
       <div id="cel-icon" class="cel-icon" aria-hidden="true">⭐</div>
+      <button type="button" id="cel-use" class="cel-btn cel-use hidden">✨ לנסות עכשיו!</button>
       <button type="button" id="cel-ok" class="cel-btn">⭐ מעולה!</button>
     </div>
   </div>
@@ -1248,7 +1292,7 @@
         coins: 65,
         wipes: 5,
         activeChar: 'labubu',
-        activeStudioTab: 'shop',
+        mode: 'dress',
         activeShopFilter: 'all',
         characters: {
           capybara: createDefaultCharacterState('capybara'),
@@ -1424,17 +1468,28 @@
       showToast.t = setTimeout(() => banner.classList.add('hidden'), 3600);
     }
 
-    function celebrate(title, sub, icon) {
+    let celebrateUse = null;
+    function celebrate(title, sub, icon, onUse) {
       const el = document.getElementById('celebrate');
+      celebrateUse = onUse || null;
+      document.getElementById('cel-use').classList.toggle('hidden', !onUse);
+      document.getElementById('cel-ok').textContent = onUse ? 'אחר כך' : '⭐ מעולה!';
       document.getElementById('cel-title').textContent = title;
       document.getElementById('cel-sub').textContent = sub;
       document.getElementById('cel-icon').textContent = icon || '⭐';
       el.classList.add('show');
       ShakedSound.play('success');
-      document.getElementById('cel-ok').focus();
+      document.getElementById(onUse ? 'cel-use' : 'cel-ok').focus();
     }
     document.getElementById('cel-ok').addEventListener('click', () => {
       document.getElementById('celebrate').classList.remove('show');
+      celebrateUse = null;
+    });
+    document.getElementById('cel-use').addEventListener('click', () => {
+      document.getElementById('celebrate').classList.remove('show');
+      const fn = celebrateUse;
+      celebrateUse = null;
+      if (fn) fn();
     });
 
     document.getElementById('toast-close').addEventListener('click', () => {
@@ -1449,31 +1504,42 @@
       if (reason) showToast(`${reason} (+${amount} כוכבים)`, 'success');
     }
 
+    const FLOOR_SHORT = { 3: 'חדר שינה', 2: 'סלון', 1: 'מטבח וגינה' };
+    const FLOOR_ICON = { 3: '🌙', 2: '🛋️', 1: '🌷' };
+    const AREA_HE = { lips: 'השפתיים 💋', cheeks: 'הלחיים 🌸', eyes: 'העיניים 👀' };
+
     function updateTopBar() {
       document.getElementById('global-coins').textContent = getCoins();
-      document.getElementById('global-wipes').textContent = `${appState.wipes}/${WIPE_PACK_COUNT}`;
+      const shopCoins = document.getElementById('shop-coins');
+      if (shopCoins) shopCoins.textContent = getCoins();
       const charObj = appState.characters[appState.activeChar];
-      document.getElementById('album-tab-label').textContent = `אוסף (${charObj.album.length})`;
-      document.getElementById('active-char-badge').textContent = `פעיל: ${charObj.heName}`;
-      document.getElementById('active-floor-pill').textContent = FLOOR_NAMES[charObj.floor] || FLOOR_NAMES[2];
+      document.getElementById('album-count').textContent = charObj.album.length;
+      const f = charObj.floor;
+      document.getElementById('active-floor-pill').textContent = `${FLOOR_ICON[f] || ''} קומה ${f} · ${FLOOR_SHORT[f] || ''}`;
 
-      document.querySelectorAll('.char-switch-btn').forEach((btn) => {
+      const mode = currentMode();
+      let modeText = `${MODES[mode].icon} ${MODES[mode].label}`;
+      if (mode === 'makeup') {
+        modeText = activeMakeupTool ? `🖌️ מורחים על ${AREA_HE[activeMakeupTool.area] || 'הפנים'}` : '💄 בחרי צבע ומרחי על הפנים';
+      } else if (mode === 'decorate') {
+        modeText = `🛋️ מקשטים את קומה ${f}`;
+      }
+      document.getElementById('active-tool-pill').textContent = modeText;
+
+      document.querySelectorAll('.char-pick').forEach((btn) => {
         const isSel = btn.dataset.charSwitch === appState.activeChar;
-        btn.classList.toggle('bg-pink-500', isSel);
-        btn.classList.toggle('text-white', isSel);
-        btn.classList.toggle('bg-white', !isSel);
-        btn.classList.toggle('text-[#2d233a]', !isSel);
+        btn.classList.toggle('is-on', isSel);
+        btn.setAttribute('aria-selected', String(isSel));
       });
-
       document.querySelectorAll('.floor-switch-btn').forEach((btn) => {
-        const fNum = Number(btn.dataset.floorBtn);
-        const isFloor = charObj.floor === fNum;
-        btn.classList.toggle('bg-amber-500', isFloor);
-        btn.classList.toggle('text-white', isFloor);
-        btn.classList.toggle('border-amber-600', isFloor);
-        btn.classList.toggle('bg-white', !isFloor);
-        btn.classList.toggle('text-amber-950', !isFloor);
-        btn.classList.toggle('border-amber-200', !isFloor);
+        const isFloor = Number(btn.dataset.floorBtn) === f;
+        btn.classList.toggle('is-on', isFloor);
+        btn.setAttribute('aria-pressed', String(isFloor));
+      });
+      document.querySelectorAll('.mode-btn').forEach((btn) => {
+        const on = btn.dataset.mode === mode;
+        btn.classList.toggle('is-on', on);
+        btn.setAttribute('aria-selected', String(on));
       });
     }
 
@@ -2494,139 +2560,390 @@
      * 4. חנות, חידות ניקוד (פתח, קמץ, חיריק), תיק ואיפור, אוסף וכתיבת שמות
      * =========================================================================
      */
-    function renderStudioPanel() {
-      const container = document.getElementById('studio-panel-content');
-      document.querySelectorAll('.studio-tab-btn').forEach((btn) => {
-        const active = btn.dataset.studioTab === appState.activeStudioTab;
-        btn.classList.toggle('bg-pink-500', active);
-        btn.classList.toggle('text-white', active);
-        btn.classList.toggle('bg-white', !active);
-        btn.classList.toggle('text-[#2d233a]', !active);
-      });
+    /* ===================== STUDIO: one stage, one mode bar, one contextual panel ===================== */
+    const MODES = {
+      dress: { icon: '👗', label: 'להתלבש', title: 'מה לובשים היום?', cat: 'outfit' },
+      makeup: { icon: '💄', label: 'איפור', title: 'פינת האיפור', cat: 'makeup' },
+      decorate: { icon: '🛋️', label: 'לקשט', title: 'מקשטים את הבית', cat: 'furniture' },
+      party: { icon: '🎉', label: 'מסיבה', title: 'עושים מסיבה!', cat: 'party' }
+    };
+    const MODE_FOR_CAT = { outfit: 'dress', makeup: 'makeup', furniture: 'decorate', party: 'party' };
+    /* clothes that sit in the same place replace each other */
+    const OUTFIT_GROUPS = [
+      ['outfit_crown', 'outfit_cap', 'outfit_beanie', 'outfit_helmet'],
+      ['outfit_glasses', 'outfit_sunglasses', 'outfit_goggles'],
+      ['outfit_dress', 'outfit_hoodie', 'outfit_tee_star', 'outfit_overalls']
+    ];
+    const itemById = (id) => SHOP_ITEMS.find((i) => i.id === id);
+    const shortName = (item) => item.name.replace(/\s*\(קומה \d\)/, '');
+    let shopFilter = 'all';
+    let albumView = null;
+    let lastAppliedId = null;
 
-      if (appState.activeStudioTab === 'shop') {
-        renderShopTab(container);
-      } else if (appState.activeStudioTab === 'bag') {
-        renderBagTab(container);
-      } else {
-        renderAlbumTab(container);
-      }
+    function currentMode() {
+      return MODES[appState.mode] ? appState.mode : 'dress';
     }
 
-    function renderShopTab(container) {
-      const charData = appState.characters[appState.activeChar];
-      container.innerHTML = '';
+    /* older saves stored some clothes/party items by slot name and some furniture with a furn_ prefix */
+    function normalizeCharacterData() {
+      Object.values(appState.characters).forEach((c) => {
+        const fix = (list, cat, field) => [...new Set(list.map((v) => {
+          if (SHOP_ITEMS.some((i) => i.id === v)) return v;
+          const hit = SHOP_ITEMS.find((i) => i.cat === cat && i[field] === v);
+          return hit ? hit.id : null;
+        }).filter(Boolean))];
+        c.equipped = fix(c.equipped, 'outfit', 'slot');
+        c.partyItems = fix(c.partyItems, 'party', 'prop');
+        c.furniture = [...new Set(c.furniture.map((v) => String(v).replace('furn_', '')))];
+        c.furniture.forEach((piece) => {
+          const it = SHOP_ITEMS.find((i) => i.cat === 'furniture' && i.piece === piece);
+          if (it && !c.owned.includes(it.id)) c.owned.push(it.id);
+        });
+        [...c.equipped, ...c.partyItems].forEach((id) => { if (!c.owned.includes(id)) c.owned.push(id); });
+      });
+    }
 
-      const wipeBox = document.createElement('div');
-      wipeBox.className = 'wipe-box bg-sky-50 border-2 border-sky-200 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3';
-      const wipesFull = appState.wipes >= WIPE_PACK_COUNT;
-      wipeBox.innerHTML = `
-        <div>
-          <div class="font-extrabold text-sky-950 text-sm sm:text-base">
-            🧻 חבילת 5 מגבונים לניקוי איפור (נותרו ${appState.wipes}/${WIPE_PACK_COUNT})
-          </div>
-          <div class="text-xs text-sky-800">כל ניגוב במגבון מנקה איפור וצורב 1 מגבון מהחבילה.</div>
+    function isApplied(item, c) {
+      if (item.cat === 'outfit') return c.equipped.includes(item.id);
+      if (item.cat === 'party') return c.partyItems.includes(item.id);
+      if (item.cat === 'furniture') return c.furniture.includes(item.piece);
+      if (item.cat === 'makeup') return !!activeMakeupTool && activeMakeupTool.id === item.id;
+      return false;
+    }
+
+    function flashStage() {
+      const box = document.getElementById('stage-box');
+      box.classList.remove('stage-flash');
+      void box.offsetWidth;
+      box.classList.add('stage-flash');
+    }
+
+    function refreshAll() {
+      saveAppState();
+      updateTopBar();
+      renderStage();
+      renderStudioPanel();
+    }
+
+    /* tap an owned item: put it on / take it off */
+    function applyItem(item, forceOn) {
+      const c = appState.characters[appState.activeChar];
+      const on = isApplied(item, c);
+      if (forceOn && on) return;
+      if (item.cat === 'outfit') {
+        if (on) c.equipped = c.equipped.filter((id) => id !== item.id);
+        else {
+          const group = OUTFIT_GROUPS.find((g) => g.includes(item.id)) || [];
+          c.equipped = c.equipped.filter((id) => !group.includes(id));
+          c.equipped.push(item.id);
+          ShakedSound.speak(shortName(item), 'he-IL', 0.95);
+        }
+      } else if (item.cat === 'party') {
+        if (on) c.partyItems = c.partyItems.filter((id) => id !== item.id);
+        else { c.partyItems.push(item.id); launchConfettiShower(); }
+      } else if (item.cat === 'furniture') {
+        if (on) c.furniture = c.furniture.filter((p) => p !== item.piece);
+        else { c.furniture.push(item.piece); if (item.floor) c.floor = item.floor; }
+      } else if (item.cat === 'makeup') {
+        activeMakeupTool = on ? null : item;
+      }
+      lastAppliedId = on ? null : item.id;
+      ShakedSound.play('click');
+      flashStage();
+      refreshAll();
+    }
+
+    function setMode(mode) {
+      if (!MODES[mode]) return;
+      if (mode !== 'makeup') activeMakeupTool = null;
+      appState.mode = mode;
+      ShakedSound.play('click');
+      refreshAll();
+    }
+
+    /* buy flow: missions / nikud riddles stay exactly as they were */
+    function startPurchase(item) {
+      const c = appState.characters[appState.activeChar];
+      if (c.owned.includes(item.id)) { useNow(item); return; }
+      if (getCoins() < item.price) {
+        const miss = item.price - getCoins();
+        showToast(`חסרים עוד ${miss} כוכבים ל"${shortName(item)}". אוספים אותם במשחקי הקריאה! ⭐`, 'warn');
+        ShakedSound.play('error');
+        return;
+      }
+      if (item.cat === 'furniture') { openNikudFurnitureRiddle(item); return; }
+      if (item.mission) { openShopMission(item); return; }
+      completeItemPurchase(item);
+    }
+
+    /* after buying (or from the shop on an owned item): close the shop and use it on the dollhouse */
+    function useNow(item) {
+      closeSheet('shop');
+      appState.mode = MODE_FOR_CAT[item.cat] || 'dress';
+      if (appState.mode !== 'makeup') activeMakeupTool = null;
+      const c = appState.characters[appState.activeChar];
+      if (item.cat === 'furniture' && item.floor) c.floor = item.floor;
+      applyItem(item, true);
+      if (item.cat === 'makeup') { activeMakeupTool = item; refreshAll(); }
+      document.getElementById('stage-box').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function tileHtml(item, c) {
+      const owned = c.owned.includes(item.id);
+      const on = owned && isApplied(item, c);
+      const state = on ? 'on' : owned ? 'owned' : 'locked';
+      const pop = lastAppliedId === item.id ? ' tile-pop' : '';
+      const label = on ? 'מופעל' : owned ? 'שלך' : `נעול, ${item.price} כוכבים`;
+      return `<button type="button" class="tile tile-${state}${pop}" data-item="${item.id}" aria-pressed="${on}" aria-label="${shortName(item)} – ${label}">
+        <span class="t-ic">${item.icon}</span><span class="t-nm">${shortName(item)}</span>
+        ${state === 'locked' ? `<span class="t-lock">🔒 ⭐${item.price}</span>` : ''}
+      </button>`;
+    }
+
+    function renderModePanel() {
+      const panel = document.getElementById('mode-panel');
+      const mode = currentMode();
+      const m = MODES[mode];
+      const c = appState.characters[appState.activeChar];
+      let items = SHOP_ITEMS.filter((i) => i.cat === m.cat);
+      if (mode === 'decorate') items = items.filter((i) => i.floor === c.floor);
+      const rank = (i) => (c.owned.includes(i.id) ? (isApplied(i, c) ? 0 : 1) : 2);
+      items.sort((a, b) => rank(a) - rank(b) || a.price - b.price);
+
+      let title = m.title;
+      let hint = '';
+      if (mode === 'dress') hint = 'לוחצים על בגד כדי ללבוש או להוריד. 🔒 = אפשר לקנות';
+      if (mode === 'makeup') hint = activeMakeupTool ? `עכשיו מורחים עם האצבע על ${AREA_HE[activeMakeupTool.area]} של ${c.heName}` : 'בוחרים צבע, ואז מורחים עם האצבע על הפנים בבית הבובות';
+      if (mode === 'decorate') { title = `מקשטים את קומה ${c.floor} · ${FLOOR_SHORT[c.floor]}`; hint = 'רוצים לקשט קומה אחרת? בוחרים קומה מתחת לבית או נוגעים בה'; }
+      if (mode === 'party') hint = 'מדליקים קישוטים למסיבה, ואז מפזרים קונפטי!';
+
+      let tools = '';
+      if (mode === 'makeup') {
+        tools = `<div class="mp-tools">
+          ${appState.wipes > 0
+            ? `<button type="button" class="tool-btn" data-tool="wipe">🧻 מגבון לניקוי <small>(${appState.wipes}/${WIPE_PACK_COUNT})</small></button>`
+            : `<button type="button" class="tool-btn" data-tool="buywipes">🧻 נגמרו המגבונים · קני חבילה ⭐${WIPE_PACK_PRICE}</button>`}
+          ${activeMakeupTool ? '<button type="button" class="tool-btn" data-tool="done">✋ סיימתי למרוח</button>' : ''}
+        </div>`;
+      }
+      if (mode === 'party') {
+        tools = '<div class="mp-tools"><button type="button" class="tool-btn big" data-tool="confetti">🎉 לפזר קונפטי!</button></div>';
+      }
+
+      panel.innerHTML = `
+        <div class="mp-head">
+          <h2>${m.icon} ${title}</h2>
+          <button type="button" class="mp-shop" data-tool="shop">🛍️ עוד בחנות</button>
         </div>
-        <button
-          type="button"
-          class="pill-btn bubbly-btn bg-sky-500 hover:bg-sky-600 text-white font-extrabold px-4 py-2 rounded-xl text-sm"
-          ${wipesFull ? 'disabled' : ''}
-        >
-          ${wipesFull ? 'חבילה מלאה (5/5)' : `קנה חבילה (${WIPE_PACK_PRICE} ⭐)`}
-        </button>
+        <p class="mp-hint">${hint}</p>
+        <div class="tiles">${items.map((it) => tileHtml(it, c)).join('')}</div>
+        ${tools}
       `;
-      wipeBox.querySelector('button').addEventListener('click', () => {
-        if (appState.wipes >= WIPE_PACK_COUNT) {
-          showToast('חבילת המגבונים כבר מלאה (5/5)', 'warn');
-          return;
-        }
-        if (getCoins() < WIPE_PACK_PRICE) {
-          showToast('חסרים כוכבים! אוספים אותם במשחקי הקריאה ובמשחקי האנגלית', 'warn');
-          return;
-        }
-        spendStars(WIPE_PACK_PRICE);
-        appState.wipes = WIPE_PACK_COUNT;
-        ShakedSound.play('coin');
+      lastAppliedId = null;
+    }
+
+    /* one click handler for the panel (no listeners piling up on every render) */
+    document.getElementById('mode-panel').addEventListener('click', (e) => {
+      const tile = e.target.closest('[data-item]');
+      if (tile) {
+        const item = itemById(tile.dataset.item);
+        const c = appState.characters[appState.activeChar];
+        if (c.owned.includes(item.id)) applyItem(item);
+        else startPurchase(item);
+        return;
+      }
+      const tool = e.target.closest('[data-tool]');
+      if (!tool) return;
+      const t = tool.dataset.tool;
+      if (t === 'shop') openShop(MODES[currentMode()].cat);
+      else if (t === 'wipe') useWipe();
+      else if (t === 'buywipes') buyWipes();
+      else if (t === 'done') { activeMakeupTool = null; refreshAll(); }
+      else if (t === 'confetti') { launchConfettiShower(); ShakedSound.play('success'); }
+    });
+
+    function useWipe() {
+      if (appState.wipes <= 0) { buyWipes(); return; }
+      const c = appState.characters[appState.activeChar];
+      appState.wipes -= 1;
+      strokeCtx.clearRect(0, 0, LOGICAL_SIZE, LOGICAL_SIZE);
+      c.strokesDataUrl = '';
+      ShakedSound.play('wipe');
+      flashStage();
+      refreshAll();
+      showToast(`ניקינו את האיפור! נשארו ${appState.wipes}/${WIPE_PACK_COUNT} מגבונים`, 'info');
+    }
+
+    function buyWipes() {
+      if (appState.wipes >= WIPE_PACK_COUNT) { showToast('חבילת המגבונים כבר מלאה', 'info'); return; }
+      if (getCoins() < WIPE_PACK_PRICE) {
+        showToast(`חבילת מגבונים עולה ${WIPE_PACK_PRICE} כוכבים. אוספים במשחקי הקריאה! ⭐`, 'warn');
+        ShakedSound.play('error');
+        return;
+      }
+      spendStars(WIPE_PACK_PRICE);
+      appState.wipes = WIPE_PACK_COUNT;
+      ShakedSound.play('coin');
+      refreshAll();
+      showToast('קנית חבילה של 5 מגבונים!', 'success');
+    }
+
+    /* ---------- the shop: a separate mode on top of the dollhouse ---------- */
+    function openSheet(name) {
+      document.getElementById(`${name}-sheet`).classList.remove('hidden');
+      document.body.classList.add('sheet-open');
+    }
+    function closeSheet(name) {
+      document.getElementById(`${name}-sheet`).classList.add('hidden');
+      if (document.querySelectorAll('.sheet-wrap:not(.hidden)').length === 0) document.body.classList.remove('sheet-open');
+    }
+    function openShop(filter) {
+      shopFilter = filter || 'all';
+      openSheet('shop');
+      renderShopSheet();
+    }
+
+    function renderShopSheet() {
+      const c = appState.characters[appState.activeChar];
+      const coins = getCoins();
+      document.getElementById('shop-coins').textContent = coins;
+      document.getElementById('shop-title').textContent = `🛍️ החנות של ${c.heName}`;
+      const filters = [['all', 'הכל'], ['outfit', '👗 בגדים'], ['makeup', '💄 איפור'], ['furniture', '🛋️ לבית'], ['party', '🎉 מסיבה']];
+      document.getElementById('shop-filters').innerHTML = filters.map(([k, l]) =>
+        `<button type="button" class="filter-pill ${shopFilter === k ? 'on' : ''}" data-filter="${k}">${l}</button>`).join('');
+
+      const list = SHOP_ITEMS.filter((i) => shopFilter === 'all' || i.cat === shopFilter);
+      list.sort((a, b) => (c.owned.includes(a.id) - c.owned.includes(b.id)) || a.price - b.price);
+      const cards = list.map((it) => {
+        const owned = c.owned.includes(it.id);
+        const poor = !owned && coins < it.price;
+        const tag = it.cat === 'furniture' && !owned ? '<span class="mission-tag">📖 חידת ניקוד</span>'
+          : it.mission && !owned ? '<span class="mission-tag">🎯 משימה קטנה</span>' : '';
+        const floorTag = it.floor ? `<span class="sc-sub">${FLOOR_ICON[it.floor]} קומה ${it.floor}</span>` : '';
+        let btn;
+        if (owned) btn = `<button type="button" class="buy-pill owned" data-use="${it.id}">✨ להשתמש</button>`;
+        else if (poor) btn = `<button type="button" class="buy-pill poor" data-buy="${it.id}">חסרים ${it.price - coins} ⭐</button>`;
+        else btn = `<button type="button" class="buy-pill" data-buy="${it.id}">קני</button>`;
+        return `<div class="sc cat-${it.cat}${owned ? ' sc-owned' : ''}">
+          <span class="t-ic">${it.icon}</span>
+          <span class="sc-name">${shortName(it)}</span>
+          ${floorTag}${tag}
+          ${owned ? '<span class="sc-sub">✓ כבר שלך</span>' : `<span class="price-tag">⭐ ${it.price}</span>`}
+          ${btn}
+        </div>`;
+      });
+      const wipesCard = (shopFilter === 'all' || shopFilter === 'makeup') ? `<div class="sc cat-makeup">
+          <span class="t-ic">🧻</span><span class="sc-name">חבילת 5 מגבונים</span>
+          <span class="sc-sub">יש עכשיו ${appState.wipes}/${WIPE_PACK_COUNT}</span>
+          <span class="price-tag">⭐ ${WIPE_PACK_PRICE}</span>
+          <button type="button" class="buy-pill ${appState.wipes >= WIPE_PACK_COUNT ? 'owned' : coins < WIPE_PACK_PRICE ? 'poor' : ''}" data-buy="__wipes" ${appState.wipes >= WIPE_PACK_COUNT ? 'disabled' : ''}>${appState.wipes >= WIPE_PACK_COUNT ? '✓ מלאה' : 'קני'}</button>
+        </div>` : '';
+      document.getElementById('shop-grid').innerHTML = cards.join('') + wipesCard;
+    }
+
+    document.getElementById('shop-sheet').addEventListener('click', (e) => {
+      if (e.target.id === 'shop-sheet') { closeSheet('shop'); return; }
+      const f = e.target.closest('[data-filter]');
+      if (f) { shopFilter = f.dataset.filter; ShakedSound.play('click'); renderShopSheet(); return; }
+      const use = e.target.closest('[data-use]');
+      if (use) { useNow(itemById(use.dataset.use)); return; }
+      const buy = e.target.closest('[data-buy]');
+      if (buy) {
+        if (buy.dataset.buy === '__wipes') { buyWipes(); renderShopSheet(); return; }
+        startPurchase(itemById(buy.dataset.buy));
+      }
+    });
+
+    /* ---------- album: a personal gallery per character ---------- */
+    function openAlbum() {
+      albumView = null;
+      openSheet('album');
+      renderAlbumSheet();
+    }
+
+    function renderAlbumSheet() {
+      const c = appState.characters[appState.activeChar];
+      const list = c.album;
+      const body = document.getElementById('album-body');
+      document.getElementById('album-title').textContent = `📚 האלבום של ${c.heName}`;
+      if (!list.length) {
+        albumView = null;
+        body.innerHTML = `<div class="alb-empty">
+          <div class="alb-empty-ic">📸</div>
+          <div class="alb-empty-t">צרי את הזיכרון הראשון!</div>
+          <p>מלבישים, מאפרים או מקשטים, ואז מצלמים תמונה ונותנים לה שם.</p>
+          <button type="button" class="buy-pill" data-alb="shoot">📸 לצלם עכשיו</button>
+        </div>`;
+        return;
+      }
+      if (albumView === null || albumView >= list.length) {
+        albumView = null;
+        body.innerHTML = `<div class="alb-grid">
+          <button type="button" class="alb-card alb-new" data-alb="shoot"><span class="t-ic">📸</span><span>תמונה חדשה</span></button>
+          ${list.map((it, i) => `<button type="button" class="alb-card" data-alb-open="${i}">
+            <img src="${it.imageData}" alt="${it.name || 'תמונה'}" /><span>${it.name || 'בלי שם עדיין'}</span></button>`).join('')}
+        </div>`;
+        return;
+      }
+      const it = list[albumView];
+      body.innerHTML = `<div class="alb-view">
+        <div class="alb-nav">
+          <button type="button" class="tool-btn" data-alb="prev" aria-label="התמונה הקודמת">▶</button>
+          <span class="alb-count">${albumView + 1} / ${list.length}</span>
+          <button type="button" class="tool-btn" data-alb="next" aria-label="התמונה הבאה">◀</button>
+        </div>
+        <img src="${it.imageData}" alt="${it.name || 'תמונה'}" />
+        <div class="alb-name">${it.name || 'עוד אין שם'}</div>
+        <div class="mp-tools alb-actions">
+          <button type="button" class="tool-btn" data-alb="name">✏️ ${it.name ? 'לשנות שם' : 'לתת שם (+⭐)'}</button>
+          <button type="button" class="tool-btn" data-alb="say">🔊 להקריא</button>
+          <button type="button" class="tool-btn" data-alb="del">🗑️ למחוק</button>
+          <button type="button" class="tool-btn" data-alb="grid">🖼️ כל התמונות</button>
+        </div>
+      </div>`;
+    }
+
+    document.getElementById('album-sheet').addEventListener('click', (e) => {
+      if (e.target.id === 'album-sheet') { closeSheet('album'); return; }
+      const open = e.target.closest('[data-alb-open]');
+      if (open) { albumView = Number(open.dataset.albOpen); renderAlbumSheet(); return; }
+      const b = e.target.closest('[data-alb]');
+      if (!b) return;
+      const c = appState.characters[appState.activeChar];
+      const list = c.album;
+      const a = b.dataset.alb;
+      if (a === 'shoot') { closeSheet('album'); saveCurrentLookToAlbum(); }
+      else if (a === 'prev') { albumView = (albumView - 1 + list.length) % list.length; renderAlbumSheet(); }
+      else if (a === 'next') { albumView = (albumView + 1) % list.length; renderAlbumSheet(); }
+      else if (a === 'grid') { albumView = null; renderAlbumSheet(); }
+      else if (a === 'name') openWordNamingModal(albumView);
+      else if (a === 'say') {
+        const it = list[albumView];
+        if (it && it.name) ShakedSound.speak(it.name, 'he-IL', 0.9);
+        else showToast('לתמונה הזאת עוד אין שם. לוחצים על ✏️ ונותנים לה שם!', 'warn');
+      } else if (a === 'del') {
+        b.dataset.alb = 'delyes';
+        b.textContent = '🗑️ בטוח? ללחוץ שוב';
+        b.classList.add('danger');
+      } else if (a === 'delyes') {
+        list.splice(albumView, 1);
+        albumView = list.length ? Math.min(albumView, list.length - 1) : null;
         saveAppState();
         updateTopBar();
-        renderStudioPanel();
-        showToast('קנית חבילת 5 מגבונים חדשה!', 'success');
-      });
-      container.appendChild(wipeBox);
+        renderAlbumSheet();
+        showToast('התמונה נמחקה מהאלבום', 'info');
+      }
+    });
 
-      const filterRow = document.createElement('div');
-      filterRow.className = 'flex flex-wrap gap-1.5';
-      const filters = [
-        { key: 'all', label: 'הכל' },
-        { key: 'furniture', label: '🏠 ריהוט (חידת ניקוד)' },
-        { key: 'makeup', label: '💄 איפור' },
-        { key: 'outfit', label: '👗 לבוש' },
-        { key: 'party', label: '🎉 מסיבה' }
-      ];
-      filters.forEach((f) => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        const isAct = appState.activeShopFilter === f.key;
-        b.className = `filter-pill bubbly-btn px-3 py-1.5 rounded-xl text-xs font-extrabold ${isAct ? 'on' : ''}`;
-        b.textContent = f.label;
-        b.addEventListener('click', () => {
-          appState.activeShopFilter = f.key;
-          renderStudioPanel();
-        });
-        filterRow.appendChild(b);
-      });
-      container.appendChild(filterRow);
+    document.querySelectorAll('[data-close-sheet]').forEach((b) => b.addEventListener('click', () => closeSheet(b.dataset.closeSheet)));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closeSheet('shop'); closeSheet('album'); }
+    });
 
-      const grid = document.createElement('div');
-      grid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-2.5';
-
-      const visibleItems = SHOP_ITEMS.filter(
-        (it) => appState.activeShopFilter === 'all' || it.cat === appState.activeShopFilter
-      );
-
-      visibleItems.forEach((item) => {
-        const owned = charData.owned.includes(item.id);
-        const card = document.createElement('div');
-        card.className = `shop-card cat-${item.cat}`;
-        card.innerHTML = `
-          <div class="flex items-center gap-2.5 min-w-0">
-            <span class="shop-ic">${item.icon}</span>
-            <div class="min-w-0">
-              <div class="shop-name">${item.name}</div>
-              <div class="shop-sub">${CATEGORY_LABELS[item.cat]}${item.mission && !owned ? '<span class="mission-tag">🎯 משימה קטנה</span>' : ''}</div>
-            </div>
-          </div>
-          <div class="buy-col">
-            <button type="button" class="buy-pill ${owned ? 'owned' : ''}" ${owned ? 'disabled' : ''} aria-label="${owned ? 'כבר בתיק' : `קני ב-${item.price} כוכבים`}">
-              ${owned ? '✓ בתיק' : 'קני'}
-            </button>
-            ${owned ? '' : `<span class="price-tag">⭐ ${item.price}</span>`}
-          </div>
-        `;
-
-        if (!owned) {
-          card.querySelector('button').addEventListener('click', () => {
-            if (getCoins() < item.price) {
-              showToast(`צריך ${item.price} כוכבים בשביל "${item.name}"`, 'warn');
-              ShakedSound.play('error');
-              return;
-            }
-            if (item.cat === 'furniture') {
-              openNikudFurnitureRiddle(item);
-              return;
-            }
-            if (item.mission) {
-              openShopMission(item);
-              return;
-            }
-            completeItemPurchase(item);
-          });
-        }
-
-        grid.appendChild(card);
-      });
-
-      container.appendChild(grid);
+    function renderStudioPanel() {
+      renderModePanel();
+      if (!document.getElementById('shop-sheet').classList.contains('hidden')) renderShopSheet();
+      if (!document.getElementById('album-sheet').classList.contains('hidden')) renderAlbumSheet();
     }
 
     function completeItemPurchase(item) {
@@ -2644,7 +2961,7 @@
       renderStage();
       renderStudioPanel();
       const yay = ['מרוצה עד האוזניים', 'עושה ריקוד ניצחון', 'צוחקת מרוב שמחה', 'אומרת: וואו, איזה סטייל!'];
-      celebrate('כל הכבוד!', `קנית ${item.name}! ${charData.heName} ${yay[Math.floor(Math.random() * yay.length)]}`, item.icon);
+      celebrate('כל הכבוד!', `קנית ${shortName(item)}! ${charData.heName} ${yay[Math.floor(Math.random() * yay.length)]}`, item.icon, () => useNow(item));
     }
 
     /* a short, funny one-question task before buying some items; wrong answers just show a hint */
@@ -2786,211 +3103,17 @@
       document.getElementById('nikud-riddle-modal').classList.add('hidden');
     });
 
-    function renderBagTab(container) {
-      const charData = appState.characters[appState.activeChar];
-      const ownedItems = SHOP_ITEMS.filter((it) => charData.owned.includes(it.id));
-
-      container.innerHTML = '';
-
-      const makeupSection = document.createElement('div');
-      makeupSection.className = 'bg-pink-50/70 p-3.5 rounded-2xl border border-pink-100 space-y-2.5';
-      makeupSection.innerHTML = `
-        <div class="flex items-center justify-between">
-          <span class="font-extrabold text-sm text-pink-950">🖌️ כלי איפור למריחה על הפנים</span>
-          <button type="button" id="clear-brush-btn" class="text-xs font-bold underline text-pink-700">
-            בטל בחירת מכחול
-          </button>
-        </div>
-      `;
-      const brushesGrid = document.createElement('div');
-      brushesGrid.className = 'flex flex-wrap gap-2';
-
-      const ownedBrushes = ownedItems.filter((i) => i.cat === 'makeup');
-      if (!ownedBrushes.length) {
-        brushesGrid.innerHTML = '<span class="text-xs text-[#6c5d7c]">אין עדיין איפור בתיק — קני בחנות!</span>';
-      } else {
-        ownedBrushes.forEach((brush) => {
-          const isSelected = activeMakeupTool && activeMakeupTool.id === brush.id;
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = `bubbly-btn px-3 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5 ${
-            isSelected ? 'bg-pink-600 text-white' : 'bg-white text-[#2d233a] border border-pink-200'
-          }`;
-          btn.textContent = `${brush.icon} ${brush.name}`;
-          btn.addEventListener('click', () => {
-            activeMakeupTool = brush;
-            document.getElementById('active-tool-pill').textContent = `מכחול: ${brush.name}`;
-            ShakedSound.play('click');
-            renderStudioPanel();
-          });
-          brushesGrid.appendChild(btn);
-        });
-      }
-      makeupSection.appendChild(brushesGrid);
-      makeupSection.querySelector('#clear-brush-btn').addEventListener('click', () => {
-        activeMakeupTool = null;
-        document.getElementById('active-tool-pill').textContent = 'מצב: צפייה / אקססוריז';
-        renderStudioPanel();
-      });
-      container.appendChild(makeupSection);
-
-      const toggleGroups = [
-        { key: 'furniture', title: '🏠 ריהוט בבית הבובות (לחצי להצבה/הסרה)', listKey: 'furniture', field: 'piece' },
-        { key: 'outfit', title: '👗 לבוש ואביזרים (לחצי להלבשה/הסרה)', listKey: 'equipped', field: 'slot' },
-        { key: 'party', title: '🎉 ציוד מסיבה (לחצי להפעלה/כיבוי)', listKey: 'partyItems', field: 'prop' }
-      ];
-
-      toggleGroups.forEach((grp) => {
-        const itemsInGroup = ownedItems.filter((i) => i.cat === grp.key);
-        const box = document.createElement('div');
-        box.className = 'bg-purple-50/50 p-3.5 rounded-2xl border border-purple-100 space-y-2';
-        box.innerHTML = `<div class="font-extrabold text-sm text-purple-950">${grp.title}</div>`;
-
-        const row = document.createElement('div');
-        row.className = 'flex flex-wrap gap-2';
-
-        if (!itemsInGroup.length) {
-          row.innerHTML = '<span class="text-xs text-[#6c5d7c]">אין פריטים בקטגוריה זו בתיק עדיין.</span>';
-        } else {
-          itemsInGroup.forEach((it) => {
-            const val = it[grp.field];
-            const isOn = charData[grp.listKey].includes(val);
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = `bubbly-btn px-3 py-2 rounded-xl text-xs font-extrabold ${
-              isOn ? 'bg-emerald-500 text-white' : 'bg-white text-[#2d233a] border border-purple-200'
-            }`;
-            btn.textContent = `${it.icon} ${it.name} ${isOn ? '✓' : ''}`;
-            btn.addEventListener('click', () => {
-              const arr = charData[grp.listKey];
-              const idx = arr.indexOf(val);
-              if (idx >= 0) arr.splice(idx, 1);
-              else arr.push(val);
-              if (it.floor && arr.includes(val)) charData.floor = it.floor;
-              if (grp.key === 'party' && arr.includes(val)) launchConfettiShower();
-              ShakedSound.play('click');
-              saveAppState();
-              updateTopBar();
-              renderStage();
-              renderStudioPanel();
-            });
-            row.appendChild(btn);
-          });
-        }
-
-        box.appendChild(row);
-        container.appendChild(box);
-      });
-    }
-
-    let albumCursor = 0;
-
     function saveCurrentLookToAlbum() {
       renderStage();
       const charData = appState.characters[appState.activeChar];
       const dataUrl = stageCanvas.toDataURL('image/png');
-      const newEntry = {
-        id: `img_${Date.now()}`,
-        name: '',
-        imageData: dataUrl
-      };
-      charData.album.unshift(newEntry);
-      albumCursor = 0;
-      appState.activeStudioTab = 'album';
+      charData.album.unshift({ id: `img_${Date.now()}`, name: '', imageData: dataUrl });
+      albumView = 0;
+      ShakedSound.play('success');
+      flashStage();
       saveAppState();
       updateTopBar();
-      renderStudioPanel();
       openWordNamingModal(0);
-    }
-
-    function renderAlbumTab(container) {
-      const charData = appState.characters[appState.activeChar];
-      const list = charData.album;
-
-      if (!list.length) {
-        container.innerHTML = `
-          <div class="text-center py-10 px-4 bg-pink-50/60 rounded-3xl border-2 border-dashed border-pink-200 space-y-3">
-            <div class="text-4xl">📸</div>
-            <div class="font-extrabold text-base text-purple-950">האוסף של ${charData.heName} עוד ריק</div>
-            <p class="text-xs sm:text-sm text-[#6c5d7c]">
-              אפרי, הלבישי או סדרי בית ומסיבה ולחצי <strong>"שמור לאוסף"</strong> כדי ליצור תמונה ולכתוב לה שם!
-            </p>
-          </div>
-        `;
-        return;
-      }
-
-      if (albumCursor >= list.length) albumCursor = 0;
-      const item = list[albumCursor];
-
-      container.innerHTML = `
-        <div class="bg-amber-50/60 rounded-3xl p-4 border-2 border-amber-100 space-y-3">
-          <div class="flex items-center justify-between">
-            <button type="button" id="album-prev-btn" class="bubbly-btn bg-white px-3 py-1.5 rounded-xl text-xs font-extrabold border border-amber-200">
-              ◀ הקודמת
-            </button>
-            <span class="text-xs font-extrabold text-amber-900">
-              תמונה ${albumCursor + 1} מתוך ${list.length} · ${charData.heName}
-            </span>
-            <button type="button" id="album-next-btn" class="bubbly-btn bg-white px-3 py-1.5 rounded-xl text-xs font-extrabold border border-amber-200">
-              הבאה ▶
-            </button>
-          </div>
-
-          <div class="w-56 h-56 mx-auto rounded-2xl overflow-hidden border-4 border-white shadow-md bg-white">
-            <img src="${item.imageData}" alt="${item.name || 'תמונה שמורה'}" class="w-full h-full object-cover" />
-          </div>
-
-          <div class="text-center space-y-1">
-            <div class="text-xs font-bold text-[#6c5d7c]">שם התמונה:</div>
-            <div class="text-xl font-black text-pink-600">${item.name ? item.name : '(עוד אין שם)'}</div>
-          </div>
-
-          <div class="flex flex-wrap justify-center gap-2 pt-1">
-            <button type="button" id="album-name-btn" class="bubbly-btn bg-pink-500 hover:bg-pink-600 text-white font-extrabold px-4 py-2 rounded-xl text-xs sm:text-sm">
-              ✏️ כתבי / שני שם (+1 ⭐)
-            </button>
-            <button type="button" id="album-speak-btn" class="bubbly-btn bg-sky-500 hover:bg-sky-600 text-white font-extrabold px-3.5 py-2 rounded-xl text-xs sm:text-sm">
-              🔊 הקרא שם
-            </button>
-            <button type="button" id="album-delete-btn" class="bubbly-btn bg-rose-100 hover:bg-rose-200 text-rose-800 font-extrabold px-3.5 py-2 rounded-xl text-xs sm:text-sm">
-              🗑️ מחקי
-            </button>
-          </div>
-        </div>
-      `;
-
-      container.querySelector('#album-prev-btn').addEventListener('click', () => {
-        albumCursor = (albumCursor - 1 + list.length) % list.length;
-        renderAlbumTab(container);
-      });
-
-      container.querySelector('#album-next-btn').addEventListener('click', () => {
-        albumCursor = (albumCursor + 1) % list.length;
-        renderAlbumTab(container);
-      });
-
-      container.querySelector('#album-name-btn').addEventListener('click', () => {
-        openWordNamingModal(albumCursor);
-      });
-
-      container.querySelector('#album-speak-btn').addEventListener('click', () => {
-        if (!item.name) {
-          showToast('עדיין לא נכתב שם לתמונה הזו', 'warn');
-          return;
-        }
-        ShakedSound.speak(item.name, 'he-IL', 0.9);
-      });
-
-      container.querySelector('#album-delete-btn').addEventListener('click', () => {
-        const ok = window.confirm('למחוק את התמונה הזו מהאוסף?');
-        if (!ok) return;
-        list.splice(albumCursor, 1);
-        saveAppState();
-        updateTopBar();
-        renderAlbumTab(container);
-        showToast('התמונה נמחקה מהאוסף', 'info');
-      });
     }
 
     function openWordNamingModal(index) {
@@ -3082,80 +3205,56 @@
      * =========================================================================
      */
     function bindStudioControls() {
-      document.querySelectorAll('.char-switch-btn').forEach((btn) => {
+      document.querySelectorAll('[data-char-switch]').forEach((btn) => {
         btn.addEventListener('click', () => {
+          if (appState.activeChar === btn.dataset.charSwitch) {
+            ShakedSound.speak(appState.characters[appState.activeChar].speechName, 'he-IL', 0.95);
+            return;
+          }
           appState.activeChar = btn.dataset.charSwitch;
           activeMakeupTool = null;
-          document.getElementById('active-tool-pill').textContent = 'מצב: צפייה / אקססוריז';
-          albumCursor = 0;
+          albumView = null;
           ShakedSound.play('click');
-          saveAppState();
-          updateTopBar();
           loadCharacterStrokesIntoLayer();
-          renderStage();
-          renderStudioPanel();
+          flashStage();
+          refreshAll();
         });
       });
 
       document.querySelectorAll('.floor-switch-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const charData = appState.characters[appState.activeChar];
-          charData.floor = Number(btn.dataset.floorBtn);
-          ShakedSound.play('click');
-          saveAppState();
-          updateTopBar();
-          renderStage();
-          showToast(`${charData.heName} עברה אל ${FLOOR_NAMES[charData.floor]}`, 'info');
-        });
+        btn.addEventListener('click', () => chooseFloor(Number(btn.dataset.floorBtn)));
       });
 
-      document.getElementById('btn-toggle-dollhouse-view').addEventListener('click', () => {
-        const charData = appState.characters[appState.activeChar];
-        charData.floor = charData.floor === 3 ? 2 : charData.floor === 2 ? 1 : 3;
-        ShakedSound.play('click');
-        saveAppState();
-        updateTopBar();
-        renderStage();
+      document.querySelectorAll('.mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => setMode(btn.dataset.mode));
       });
 
-      document.querySelectorAll('.studio-tab-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          appState.activeStudioTab = btn.dataset.studioTab;
-          ShakedSound.play('click');
-          saveAppState();
-          renderStudioPanel();
-        });
-      });
-
+      document.getElementById('btn-open-shop').addEventListener('click', () => { ShakedSound.play('click'); openShop(MODES[currentMode()].cat); });
+      document.getElementById('btn-open-album').addEventListener('click', () => { ShakedSound.play('click'); openAlbum(); });
       document.getElementById('btn-save-to-album').addEventListener('click', saveCurrentLookToAlbum);
 
-      document.getElementById('btn-use-wipe').addEventListener('click', () => {
-        if (appState.wipes <= 0) {
-          showToast('נגמרו המגבונים! קני חבילת 5 מגבונים בחנות', 'warn');
-          ShakedSound.play('error');
-          appState.activeStudioTab = 'shop';
-          renderStudioPanel();
-          return;
+      const menu = document.getElementById('char-menu');
+      const menuBtn = document.getElementById('btn-char-menu');
+      menuBtn.addEventListener('click', () => {
+        const open = menu.classList.toggle('hidden') === false;
+        menuBtn.setAttribute('aria-expanded', String(open));
+        ShakedSound.play('click');
+      });
+      document.addEventListener('click', (e) => {
+        if (!menu.classList.contains('hidden') && !menu.contains(e.target) && e.target !== menuBtn) {
+          menu.classList.add('hidden');
+          menuBtn.setAttribute('aria-expanded', 'false');
         }
-        const charData = appState.characters[appState.activeChar];
-        appState.wipes -= 1;
-        strokeCtx.clearRect(0, 0, LOGICAL_SIZE, LOGICAL_SIZE);
-        charData.strokesDataUrl = '';
-        activeMakeupTool = null;
-        document.getElementById('active-tool-pill').textContent = 'מצב: צפייה / אקססוריז';
-        ShakedSound.play('wipe');
-        saveAppState();
-        updateTopBar();
-        renderStage();
-        showToast(`ניקית את האיפור במגבון! נשארו ${appState.wipes}/5 מגבונים`, 'info');
       });
 
       document.getElementById('btn-party-celebrate').addEventListener('click', () => {
+        menu.classList.add('hidden');
         launchConfettiShower();
         ShakedSound.play('success');
       });
 
       document.getElementById('btn-speak-char').addEventListener('click', () => {
+        menu.classList.add('hidden');
         const charData = appState.characters[appState.activeChar];
         const jokes = CHAR_JOKES[appState.activeChar] || [];
         const joke = jokes.length ? jokes[Math.floor(Math.random() * jokes.length)] : '';
@@ -3163,21 +3262,35 @@
         if (joke) showToast(`${charData.heName}: "${joke}"`, 'info');
       });
 
-      const freeBtn=document.getElementById('btn-add-test-coins');
-      if (freeBtn) freeBtn.remove();
+      /* touching a storey of the dollhouse chooses it (when not painting makeup) */
+      stageCanvas.addEventListener('click', (e) => {
+        if (activeMakeupTool) return;
+        const pt = getLogicalPointerCoords(e);
+        if (pt.x < 36 || pt.x > 384 || pt.y < 52 || pt.y > 394) return;
+        chooseFloor(pt.y < 166 ? 3 : pt.y < 280 ? 2 : 1);
+      });
 
       document.getElementById('btn-reset-all').addEventListener('click', () => {
-        const ok = window.confirm('לאפס את המגבונים, הקניות והאוסף להתחלה? (הכוכבים נשארים)');
+        const ok = window.confirm('להורים: לאפס את המגבונים, הקניות והאלבום להתחלה? (הכוכבים נשארים)');
         if (!ok) return;
         appState = createDefaultAppState();
+        appState.migratedReadingShop = true;
+        appState.strokesV2 = true;
+        normalizeCharacterData();
         activeMakeupTool = null;
-        saveAppState();
-        updateTopBar();
         loadCharacterStrokesIntoLayer();
-        renderStage();
-        renderStudioPanel();
-        showToast('הנתונים אופסו בהצלחה', 'info');
+        refreshAll();
+        showToast('הנתונים אופסו', 'info');
       });
+    }
+
+    function chooseFloor(f) {
+      const c = appState.characters[appState.activeChar];
+      if (c.floor === f) return;
+      c.floor = f;
+      ShakedSound.play('click');
+      flashStage();
+      refreshAll();
     }
 
     /**
@@ -3737,31 +3850,17 @@
       const h1 = document.querySelector('header h1');
       const sub = h1 && h1.parentElement.querySelector('p');
       if (h1) h1.textContent = eng ? 'English של שקד' : 'עולם של שקד';
+      document.querySelectorAll('.dest-btn, .parent-btn').forEach((b) => { b.style.display = eng ? 'none' : ''; });
       if (sub) sub.textContent = eng ? 'משחקי אותיות A–Z, דפי צביעה ותפזורת מילים באנגלית' : 'סטודיו איפור, לבוש, מסיבה ובית בובות 3 קומות · קפיברה, חד-קרן, לבובו ודמפלינג · חידות ומשימות';
       document.title = eng ? 'English של שקד' : 'עולם של שקד';
     }
     applyZoneMode();
     window.addEventListener('hashchange', () => location.reload());
 
-    document.querySelectorAll('#bottom-nav [data-nav]').forEach((btn) => {
-      if (location.hash === '#english') { btn.style.visibility = 'hidden'; return; }
-      btn.addEventListener('click', () => {
-        const where = btn.dataset.nav;
-        if (where === 'top') {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-          return;
-        }
-        appState.activeStudioTab = where;
-        saveAppState();
-        renderStudioPanel();
-        const panel = document.getElementById('studio-panel-content');
-        if (panel) panel.parentElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        document.querySelectorAll('#bottom-nav [data-nav]').forEach((b) => b.classList.toggle('nv-on', b === btn));
-      });
-    });
-
     window.addEventListener('DOMContentLoaded', () => {
       appState = loadAppState();
+      normalizeCharacterData();
+      if (!MODES[appState.mode]) appState.mode = 'dress';
       updateTopBar();
       bindStudioControls();
       initWordNamingKeypad();
@@ -3770,14 +3869,10 @@
       renderStudioPanel();
       initEnglishSections();
 
-      const tabFromLink = { '#shop': 'shop', '#bag': 'bag', '#dolls': 'bag', '#album': 'album' }[location.hash];
-      if (tabFromLink) {
-        appState.activeStudioTab = tabFromLink;
-        saveAppState();
-        renderStudioPanel();
-        const panel = document.getElementById('studio-panel-content');
-        if (panel) setTimeout(() => panel.parentElement.scrollIntoView({ behavior: 'smooth', block: 'start' }), 300);
-      }
+      const link = location.hash;
+      if (link === '#shop') openShop('all');
+      else if (link === '#album') openAlbum();
+      else if (link === '#dolls' || link === '#bag') { appState.mode = 'dress'; refreshAll(); }
       if (appState.showMigrateNote) {
         appState.showMigrateNote = false;
         saveAppState();
