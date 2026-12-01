@@ -569,6 +569,13 @@
       transition: transform .15s, box-shadow .15s;
     }
     .char-pick .chip-av { width: 46px; height: 46px; margin: 0; }
+    .char-pick { position: relative; }
+    .cp-lock { display: none; font-size: 10.5px; font-weight: 900; color: #7a4b00; background: #fff3c4; border-radius: 999px; padding: 0 6px; }
+    .char-pick.is-locked { background: #f8f5fb; border-style: dashed; color: #8a7a9e; }
+    .char-pick.is-locked .chip-av { filter: grayscale(.8); opacity: .55; }
+    .char-pick.is-locked .cp-lock { display: inline-block; }
+    .sc.cat-doll { --sc: #ffe3f1; --sc-ring: #ffb8db; }
+    .sc-av { width: 72px; height: 72px; object-fit: contain; filter: drop-shadow(0 3px 4px rgba(80, 40, 120, .25)); }
     .char-pick.is-on { background: linear-gradient(180deg, #fff, #ffe3f1); border-color: #ff7ac0; box-shadow: 0 0 0 3px #ffd0e7; transform: translateY(-2px); color: #c0267a; }
 
     .stage-col .stage-box {
@@ -746,10 +753,10 @@
     <section id="studio-zone" class="studio">
       <div class="stage-col">
         <div class="char-row" role="tablist" aria-label="בחירת דמות">
-          <button type="button" role="tab" data-char-switch="capybara" class="char-pick"><img class="chip-av" data-char="capybara" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ctext x='13' y='20' font-size='18' text-anchor='middle'%3E🦫%3C/text%3E%3C/svg%3E" alt=""><span>קפיברה</span></button>
-          <button type="button" role="tab" data-char-switch="unicorn" class="char-pick"><img class="chip-av" data-char="unicorn" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ctext x='13' y='20' font-size='18' text-anchor='middle'%3E🦄%3C/text%3E%3C/svg%3E" alt=""><span>חד-קרן</span></button>
-          <button type="button" role="tab" data-char-switch="labubu" class="char-pick"><img class="chip-av" data-char="labubu" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ctext x='13' y='20' font-size='18' text-anchor='middle'%3E🐰%3C/text%3E%3C/svg%3E" alt=""><span>לבובו</span></button>
-          <button type="button" role="tab" data-char-switch="dumpling" class="char-pick"><img class="chip-av" data-char="dumpling" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ctext x='13' y='20' font-size='18' text-anchor='middle'%3E🥟%3C/text%3E%3C/svg%3E" alt=""><span>דמפלינג</span></button>
+          <button type="button" role="tab" data-char-switch="capybara" class="char-pick"><img class="chip-av" data-char="capybara" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ctext x='13' y='20' font-size='18' text-anchor='middle'%3E🦫%3C/text%3E%3C/svg%3E" alt=""><span>קפיברה</span><span class="cp-lock">🔒 ⭐50</span></button>
+          <button type="button" role="tab" data-char-switch="unicorn" class="char-pick"><img class="chip-av" data-char="unicorn" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ctext x='13' y='20' font-size='18' text-anchor='middle'%3E🦄%3C/text%3E%3C/svg%3E" alt=""><span>חד-קרן</span><span class="cp-lock">🔒 ⭐50</span></button>
+          <button type="button" role="tab" data-char-switch="labubu" class="char-pick"><img class="chip-av" data-char="labubu" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ctext x='13' y='20' font-size='18' text-anchor='middle'%3E🐰%3C/text%3E%3C/svg%3E" alt=""><span>לבובו</span><span class="cp-lock">🔒 ⭐50</span></button>
+          <button type="button" role="tab" data-char-switch="dumpling" class="char-pick"><img class="chip-av" data-char="dumpling" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ctext x='13' y='20' font-size='18' text-anchor='middle'%3E🥟%3C/text%3E%3C/svg%3E" alt=""><span>דמפלינג</span><span class="cp-lock">🔒 ⭐50</span></button>
         </div>
 
         <div class="stage-box" id="stage-box">
@@ -1207,6 +1214,20 @@
       }
     );
 
+    /* the dolls themselves are bought too (capybara is the free starter doll) */
+    const DOLL_PRICE = 50;
+    SHOP_ITEMS.push(
+      { id: 'doll_capybara', cat: 'doll', char: 'capybara', name: 'בובת קפיברה', icon: '🦫', price: DOLL_PRICE,
+        mission: { prompt: 'איך קוראים לבובה הזאת? 🦫', options: ['קָפִּיבָּרָה', 'בַּנָּנָה', 'מְכוֹנִית'], answer: 'קָפִּיבָּרָה', hint: 'היא אוהבת מים חמים ומתחילה באות ק׳' } },
+      { id: 'doll_unicorn', cat: 'doll', char: 'unicorn', name: 'בובת חד-קרן', icon: '🦄', price: DOLL_PRICE,
+        mission: { prompt: 'איך קוראים לבובה הזאת? 🦄', options: ['חַד־קֶרֶן', 'חֲתוּלָה', 'מִטְרִיָּה'], answer: 'חַד־קֶרֶן', hint: 'יש לה קרן אחת על הראש' } },
+      { id: 'doll_labubu', cat: 'doll', char: 'labubu', name: 'בובת לבובו', icon: '🐰', price: DOLL_PRICE,
+        mission: { prompt: 'איך קוראים לבובה הזאת? 🐰', options: ['לַבּוּבּוּ', 'לִימוֹן', 'לֶחֶם'], answer: 'לַבּוּבּוּ', hint: 'מתחיל באות ל׳ ויש לה שיניים מחייכות' } },
+      { id: 'doll_dumpling', cat: 'doll', char: 'dumpling', name: 'בובת דמפלינג', icon: '🥟', price: DOLL_PRICE,
+        mission: { prompt: 'איך קוראים לבובה הזאת? 🥟', options: ['דַּמְפְּלִינְג', 'דְּבוֹרָה', 'דֶּלֶת'], answer: 'דַּמְפְּלִינְג', hint: 'כמו כיסון בצק, ומתחיל באות ד׳' } }
+    );
+    const dollItem = (key) => SHOP_ITEMS.find((i) => i.cat === 'doll' && i.char === key);
+
     /* funny lines a character says when you tap "speak" */
     const CHAR_JOKES = {
       capybara: ['אני קפיברה. אני רגועה כמו גבינה במקרר.', 'קפיברה אוהבת אמבטיה חמה... ובלי ברווזים שצועקים קווא!'],
@@ -1216,6 +1237,7 @@
     };
 
     const CATEGORY_LABELS = {
+      doll: 'בובה',
       makeup: 'איפור למריחה',
       outfit: 'לבוש ואביזרים',
       party: 'ציוד למסיבה',
@@ -1437,6 +1459,16 @@
           } catch (e) { /* nothing to carry over */ }
           merged.migratedReadingShop = true;
         }
+        if (!Array.isArray(merged.ownedDolls)) {
+          const dolls = new Set(['capybara']);
+          try {
+            const v = localStorage.getItem('shaked-own');
+            const old = v ? JSON.parse(v) : null;
+            ((old && old.dolls) || []).forEach((d) => { if (d === 'capy') dolls.add('capybara'); if (d === 'uni') dolls.add('unicorn'); });
+          } catch (e) {}
+          merged.ownedDolls = [...dolls];
+        }
+        if (!merged.ownedDolls.includes(merged.activeChar)) merged.activeChar = merged.ownedDolls[0] || 'capybara';
         if (!merged.strokesV2) {
           Object.values(characters).forEach((c) => { c.strokesDataUrl = ''; });
           merged.strokesV2 = true;
@@ -1528,8 +1560,12 @@
 
       document.querySelectorAll('.char-pick').forEach((btn) => {
         const isSel = btn.dataset.charSwitch === appState.activeChar;
+        const locked = !appState.ownedDolls.includes(btn.dataset.charSwitch);
         btn.classList.toggle('is-on', isSel);
+        btn.classList.toggle('is-locked', locked);
         btn.setAttribute('aria-selected', String(isSel));
+        const lock = btn.querySelector('.cp-lock');
+        if (lock) lock.textContent = `🔒 ⭐${DOLL_PRICE}`;
       });
       document.querySelectorAll('.floor-switch-btn').forEach((btn) => {
         const isFloor = Number(btn.dataset.floorBtn) === f;
@@ -1650,6 +1686,7 @@
         art.ready = true;
         try {
           const url = cv.toDataURL('image/png');
+          art.thumb = url;
           document.querySelectorAll(`img.chip-av[data-char="${key}"]`).forEach((im) => { im.src = url; });
         } catch (e) {}
       });
@@ -2603,6 +2640,11 @@
       });
     }
 
+    function isOwned(item, c) {
+      if (item.cat === 'doll') return appState.ownedDolls.includes(item.char);
+      return c.owned.includes(item.id);
+    }
+
     function isApplied(item, c) {
       if (item.cat === 'outfit') return c.equipped.includes(item.id);
       if (item.cat === 'party') return c.partyItems.includes(item.id);
@@ -2664,7 +2706,7 @@
     /* buy flow: missions / nikud riddles stay exactly as they were */
     function startPurchase(item) {
       const c = appState.characters[appState.activeChar];
-      if (c.owned.includes(item.id)) { useNow(item); return; }
+      if (isOwned(item, c)) { useNow(item); return; }
       if (getCoins() < item.price) {
         const miss = item.price - getCoins();
         showToast(`חסרים עוד ${miss} כוכבים ל"${shortName(item)}". אוספים אותם במשחקי הקריאה! ⭐`, 'warn');
@@ -2679,6 +2721,17 @@
     /* after buying (or from the shop on an owned item): close the shop and use it on the dollhouse */
     function useNow(item) {
       closeSheet('shop');
+      if (item.cat === 'doll') {
+        appState.activeChar = item.char;
+        activeMakeupTool = null;
+        albumView = null;
+        loadCharacterStrokesIntoLayer();
+        flashStage();
+        refreshAll();
+        ShakedSound.speak(appState.characters[item.char].speechName, 'he-IL', 0.95);
+        document.getElementById('stage-box').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
       appState.mode = MODE_FOR_CAT[item.cat] || 'dress';
       if (appState.mode !== 'makeup') activeMakeupTool = null;
       const c = appState.characters[appState.activeChar];
@@ -2808,24 +2861,26 @@
       const coins = getCoins();
       document.getElementById('shop-coins').textContent = coins;
       document.getElementById('shop-title').textContent = `🛍️ החנות של ${c.heName}`;
-      const filters = [['all', 'הכל'], ['outfit', '👗 בגדים'], ['makeup', '💄 איפור'], ['furniture', '🛋️ לבית'], ['party', '🎉 מסיבה']];
+      const filters = [['all', 'הכל'], ['doll', '🧸 בובות'], ['outfit', '👗 בגדים'], ['makeup', '💄 איפור'], ['furniture', '🛋️ לבית'], ['party', '🎉 מסיבה']];
       document.getElementById('shop-filters').innerHTML = filters.map(([k, l]) =>
         `<button type="button" class="filter-pill ${shopFilter === k ? 'on' : ''}" data-filter="${k}">${l}</button>`).join('');
 
       const list = SHOP_ITEMS.filter((i) => shopFilter === 'all' || i.cat === shopFilter);
-      list.sort((a, b) => (c.owned.includes(a.id) - c.owned.includes(b.id)) || a.price - b.price);
+      list.sort((a, b) => (isOwned(a, c) - isOwned(b, c)) || ((b.cat === 'doll') - (a.cat === 'doll')) || a.price - b.price);
       const cards = list.map((it) => {
-        const owned = c.owned.includes(it.id);
+        const owned = isOwned(it, c);
         const poor = !owned && coins < it.price;
         const tag = it.cat === 'furniture' && !owned ? '<span class="mission-tag">📖 חידת ניקוד</span>'
           : it.mission && !owned ? '<span class="mission-tag">🎯 משימה קטנה</span>' : '';
         const floorTag = it.floor ? `<span class="sc-sub">${FLOOR_ICON[it.floor]} קומה ${it.floor}</span>` : '';
         let btn;
-        if (owned) btn = `<button type="button" class="buy-pill owned" data-use="${it.id}">✨ להשתמש</button>`;
+        if (owned) btn = `<button type="button" class="buy-pill owned" data-use="${it.id}">${it.cat === 'doll' ? '🧸 לשחק איתה' : '✨ להשתמש'}</button>`;
         else if (poor) btn = `<button type="button" class="buy-pill poor" data-buy="${it.id}">חסרים ${it.price - coins} ⭐</button>`;
         else btn = `<button type="button" class="buy-pill" data-buy="${it.id}">קני</button>`;
+        const art = it.cat === 'doll' && CHAR_ART[it.char];
+        const pic = art && art.thumb ? `<img class="sc-av" src="${art.thumb}" alt="">` : `<span class="t-ic">${it.icon}</span>`;
         return `<div class="sc cat-${it.cat}${owned ? ' sc-owned' : ''}">
-          <span class="t-ic">${it.icon}</span>
+          ${pic}
           <span class="sc-name">${shortName(it)}</span>
           ${floorTag}${tag}
           ${owned ? '<span class="sc-sub">✓ כבר שלך</span>' : `<span class="price-tag">⭐ ${it.price}</span>`}
@@ -2947,6 +3002,15 @@
     }
 
     function completeItemPurchase(item) {
+      if (item.cat === 'doll') {
+        if (appState.ownedDolls.includes(item.char) || getCoins() < item.price) return;
+        spendStars(item.price);
+        appState.ownedDolls.push(item.char);
+        ShakedSound.play('coin');
+        refreshAll();
+        celebrate('בובה חדשה!', `${appState.characters[item.char].heName} הצטרפה לעולם של שקד! 🎉`, item.icon, () => useNow(item));
+        return;
+      }
       const charData = appState.characters[appState.activeChar];
       if (charData.owned.includes(item.id) || getCoins() < item.price) return;
       spendStars(item.price);
@@ -3207,6 +3271,11 @@
     function bindStudioControls() {
       document.querySelectorAll('[data-char-switch]').forEach((btn) => {
         btn.addEventListener('click', () => {
+          if (!appState.ownedDolls.includes(btn.dataset.charSwitch)) {
+            ShakedSound.play('click');
+            startPurchase(dollItem(btn.dataset.charSwitch));
+            return;
+          }
           if (appState.activeChar === btn.dataset.charSwitch) {
             ShakedSound.speak(appState.characters[appState.activeChar].speechName, 'he-IL', 0.95);
             return;
@@ -3276,6 +3345,8 @@
         appState = createDefaultAppState();
         appState.migratedReadingShop = true;
         appState.strokesV2 = true;
+        appState.ownedDolls = ['capybara'];
+        appState.activeChar = 'capybara';
         normalizeCharacterData();
         activeMakeupTool = null;
         loadCharacterStrokesIntoLayer();
