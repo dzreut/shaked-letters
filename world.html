@@ -574,6 +574,16 @@
     .char-pick.is-locked { background: #f8f5fb; border-style: dashed; color: #8a7a9e; }
     .char-pick.is-locked .chip-av { filter: grayscale(.8); opacity: .55; }
     .char-pick.is-locked .cp-lock { display: inline-block; }
+    #nikud-riddle-modal, #word-naming-modal { position: fixed !important; inset: 0; z-index: 60 !important; }
+    .doll-gate {
+      position: absolute; inset: 0; z-index: 4; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 6px; text-align: center; padding: 20px; background: rgba(253, 244, 255, .86); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+      color: var(--w-plum-soft); font-weight: 700;
+    }
+    .doll-gate.hidden { display: none !important; }
+    .dg-ic { font-size: 56px; }
+    .dg-t { font-size: 24px; font-weight: 900; color: var(--w-plum); }
+    .doll-gate p { margin: 0 0 6px; max-width: 280px; }
     .sc.cat-doll { --sc: #ffe3f1; --sc-ring: #ffb8db; }
     .sc-av { width: 72px; height: 72px; object-fit: contain; filter: drop-shadow(0 3px 4px rgba(80, 40, 120, .25)); }
     .char-pick.is-on { background: linear-gradient(180deg, #fff, #ffe3f1); border-color: #ff7ac0; box-shadow: 0 0 0 3px #ffd0e7; transform: translateY(-2px); color: #c0267a; }
@@ -765,6 +775,12 @@
           <div id="active-tool-pill" class="st-pill st-mode"></div>
           <button type="button" id="btn-save-to-album" class="st-fab st-photo" aria-label="צלמי תמונה לאלבום">📸</button>
           <button type="button" id="btn-char-menu" class="st-fab st-talk" aria-label="לדבר עם הדמות" aria-expanded="false">💬</button>
+          <div id="doll-gate" class="doll-gate hidden">
+            <div class="dg-ic">🧸</div>
+            <div class="dg-t">בוחרים בובה ראשונה!</div>
+            <p>כל בובה עולה ⭐50. לוחצים על בובה למעלה או נכנסים לחנות.</p>
+            <button type="button" class="buy-pill" id="btn-gate-shop">🛍️ לחנות הבובות</button>
+          </div>
           <div id="char-menu" class="char-menu hidden" role="menu">
             <button type="button" id="btn-speak-char" role="menuitem">🔊 מה השם שלי?</button>
             <button type="button" id="btn-party-celebrate" role="menuitem">🎉 קונפטי!</button>
@@ -1460,13 +1476,25 @@
           merged.migratedReadingShop = true;
         }
         if (!Array.isArray(merged.ownedDolls)) {
-          const dolls = new Set(['capybara']);
+          const dolls = new Set();
           try {
             const v = localStorage.getItem('shaked-own');
             const old = v ? JSON.parse(v) : null;
             ((old && old.dolls) || []).forEach((d) => { if (d === 'capy') dolls.add('capybara'); if (d === 'uni') dolls.add('unicorn'); });
           } catch (e) {}
           merged.ownedDolls = [...dolls];
+          merged.dollsV2 = true;
+        }
+        /* the capybara used to be a free starter doll; now every doll is bought (unless it came from the old shop) */
+        if (!merged.dollsV2) {
+          let oldCapy = false;
+          try {
+            const v = localStorage.getItem('shaked-own');
+            const old = v ? JSON.parse(v) : null;
+            oldCapy = !!(old && old.dolls && old.dolls.includes('capy'));
+          } catch (e) {}
+          if (!oldCapy) merged.ownedDolls = merged.ownedDolls.filter((k) => k !== 'capybara');
+          merged.dollsV2 = true;
         }
         if (!merged.ownedDolls.includes(merged.activeChar)) merged.activeChar = merged.ownedDolls[0] || 'capybara';
         if (!merged.strokesV2) {
@@ -1567,6 +1595,7 @@
         const lock = btn.querySelector('.cp-lock');
         if (lock) lock.textContent = `🔒 ⭐${DOLL_PRICE}`;
       });
+      document.getElementById('doll-gate').classList.toggle('hidden', appState.ownedDolls.length > 0);
       document.querySelectorAll('.floor-switch-btn').forEach((btn) => {
         const isFloor = Number(btn.dataset.floorBtn) === f;
         btn.classList.toggle('is-on', isFloor);
@@ -2755,6 +2784,15 @@
 
     function renderModePanel() {
       const panel = document.getElementById('mode-panel');
+      if (!appState.ownedDolls.length) {
+        panel.innerHTML = `<div class="alb-empty">
+          <div class="alb-empty-ic">🧸</div>
+          <div class="alb-empty-t">קודם קונים בובה</div>
+          <p>אחרי שבוחרים בובה אפשר להלביש, לאפר, לקשט ולעשות מסיבה.</p>
+          <button type="button" class="buy-pill" data-tool="dollshop">🛍️ לחנות הבובות</button>
+        </div>`;
+        return;
+      }
       const mode = currentMode();
       const m = MODES[mode];
       const c = appState.characters[appState.activeChar];
@@ -2809,6 +2847,7 @@
       if (!tool) return;
       const t = tool.dataset.tool;
       if (t === 'shop') openShop(MODES[currentMode()].cat);
+      else if (t === 'dollshop') openShop('doll');
       else if (t === 'wipe') useWipe();
       else if (t === 'buywipes') buyWipes();
       else if (t === 'done') { activeMakeupTool = null; refreshAll(); }
@@ -3298,7 +3337,8 @@
         btn.addEventListener('click', () => setMode(btn.dataset.mode));
       });
 
-      document.getElementById('btn-open-shop').addEventListener('click', () => { ShakedSound.play('click'); openShop(MODES[currentMode()].cat); });
+      document.getElementById('btn-open-shop').addEventListener('click', () => { ShakedSound.play('click'); openShop(appState.ownedDolls.length ? MODES[currentMode()].cat : 'doll'); });
+      document.getElementById('btn-gate-shop').addEventListener('click', () => { ShakedSound.play('click'); openShop('doll'); });
       document.getElementById('btn-open-album').addEventListener('click', () => { ShakedSound.play('click'); openAlbum(); });
       document.getElementById('btn-save-to-album').addEventListener('click', saveCurrentLookToAlbum);
 
@@ -3333,7 +3373,7 @@
 
       /* touching a storey of the dollhouse chooses it (when not painting makeup) */
       stageCanvas.addEventListener('click', (e) => {
-        if (activeMakeupTool) return;
+        if (activeMakeupTool || !appState.ownedDolls.length) return;
         const pt = getLogicalPointerCoords(e);
         if (pt.x < 36 || pt.x > 384 || pt.y < 52 || pt.y > 394) return;
         chooseFloor(pt.y < 166 ? 3 : pt.y < 280 ? 2 : 1);
@@ -3345,7 +3385,8 @@
         appState = createDefaultAppState();
         appState.migratedReadingShop = true;
         appState.strokesV2 = true;
-        appState.ownedDolls = ['capybara'];
+        appState.ownedDolls = [];
+        appState.dollsV2 = true;
         appState.activeChar = 'capybara';
         normalizeCharacterData();
         activeMakeupTool = null;
@@ -3932,6 +3973,7 @@
       appState = loadAppState();
       normalizeCharacterData();
       if (!MODES[appState.mode]) appState.mode = 'dress';
+      saveAppState();
       updateTopBar();
       bindStudioControls();
       initWordNamingKeypad();
