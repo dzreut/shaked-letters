@@ -575,6 +575,20 @@
     .char-pick.is-locked .chip-av { filter: grayscale(.8); opacity: .55; }
     .char-pick.is-locked .cp-lock { display: inline-block; }
     #nikud-riddle-modal, #word-naming-modal { position: fixed !important; inset: 0; z-index: 60 !important; }
+    .party-h { font-size: 14px; font-weight: 900; color: #6b21a8; margin: 12px 0 6px; }
+    .party-live { background: linear-gradient(90deg, #fde68a, #fbcfe8, #bae6fd); border-radius: 16px; padding: 10px 14px; font-weight: 900; color: #6b21a8; text-align: center; animation: partyGlow 1.2s ease-in-out infinite alternate; }
+    .party-live b { font-size: 20px; font-variant-numeric: tabular-nums; }
+    @keyframes partyGlow { from { box-shadow: 0 0 0 rgba(236, 72, 153, .0); } to { box-shadow: 0 0 18px rgba(236, 72, 153, .55); } }
+    .tile .t-av { width: 46px; height: 46px; object-fit: contain; }
+    .tile .t-ok { font-size: 11px; font-weight: 900; color: #15803d; }
+    .pairs-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; max-width: 420px; margin: 8px auto; }
+    .pair-tile { font-size: 34px; font-weight: 900; padding: 12px 0; border-radius: 18px; background: #fff; color: #2d233a; border: 3px solid #bae6fd; transition: transform .12s; }
+    .pair-big { border-color: #c4b5fd; }
+    .pair-small { border-color: #fbcfe8; font-family: 'Fredoka', 'Comic Sans MS', sans-serif; }
+    .pair-sel { background: #ede9fe; border-color: #8b5cf6; transform: translateY(-3px); box-shadow: 0 4px 0 #8b5cf6; }
+    .pair-ok { background: #dcfce7; border-color: #22c55e; color: #166534; opacity: .75; }
+    .pair-bad { animation: pairShake .4s; background: #ffe4e6; }
+    @keyframes pairShake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
     .doll-gate {
       position: absolute; inset: 0; z-index: 4; display: flex; flex-direction: column; align-items: center; justify-content: center;
       gap: 6px; text-align: center; padding: 20px; background: rgba(253, 244, 255, .86); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
@@ -956,13 +970,13 @@
       <div id="eng-section-four" class="space-y-4">
         <div class="flex flex-wrap gap-2">
           <button type="button" data-four-mode="spotter" class="four-mode-btn bubbly-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold">
-            1. זיהוי אות (Spotter)
+            1. גדולה ↔ קטנה (Big & Small)
           </button>
           <button type="button" data-four-mode="listen" class="four-mode-btn bubbly-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold">
             2. שמיעה ובחירה (Listen)
           </button>
           <button type="button" data-four-mode="caseMatch" class="four-mode-btn bubbly-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold">
-            3. גדולה וקטנה (Big & Small)
+            3. זוגות a–A (Pairs)
           </button>
           <button type="button" data-four-mode="abcOrder" class="four-mode-btn bubbly-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold">
             4. סדר האלפבית (ABC Order)
@@ -1101,12 +1115,17 @@
       { id: 'outfit_cape', cat: 'outfit', slot: 'cape', name: 'גלימת גיבורים סגולה', icon: '🦸', price: 30 , mission: { prompt: 'הגלימה מתעופפת ברוח! מה עוד עף?', options: ['צִפּוֹר', 'סַפָּה', 'אֶבֶן'], answer: 'צִפּוֹר', hint: 'יש לה כנפיים והיא אומרת ציוץ' } },
 
       // ציוד מסיבה
-      { id: 'party_balloons', cat: 'party', prop: 'balloons', name: 'בלונים חגיגיים', icon: '🎈', price: 20 },
-      { id: 'party_bunting', cat: 'party', prop: 'bunting', name: 'שרשרת דגלים ואורות', icon: '🎪', price: 25 },
-      { id: 'party_cake', cat: 'party', prop: 'cake', name: 'עוגת יום הולדת', icon: '🎂', price: 30 },
-      { id: 'party_hat', cat: 'party', prop: 'hat', name: 'כובע מסיבה שמח', icon: '🥳', price: 15 },
-      { id: 'party_rocket', cat: 'party', prop: 'rocket', name: 'רקטה מקרטון מהחצר', icon: '🚀', price: 25, mission: { prompt: 'לאן טסה הרקטה?', options: ['לַיָּרֵחַ', 'לַמְּקָרֵר', 'לַגַּן שֶׁל סַבְתָא'], answer: 'לַיָּרֵחַ', hint: 'הוא מאיר בלילה ולפעמים הוא כמו בננה 🌙' } },
-      { id: 'party_bubbles', cat: 'party', prop: 'bubbles', name: 'מכונת בועות מטורפת', icon: '🫧', price: 20 },
+      { id: 'party_cake', cat: 'party', prop: 'cake', name: 'עוגת יום הולדת', icon: '🎂', price: 5, food: true },
+      { id: 'party_cake_straw', cat: 'party', prop: 'cake2', name: 'עוגת תותים', icon: '🍰', price: 5, food: true },
+      { id: 'party_cupcakes', cat: 'party', prop: 'cupcakes', name: 'קאפקייקס', icon: '🧁', price: 5, food: true },
+      { id: 'party_donuts', cat: 'party', prop: 'donuts', name: 'סופגניות', icon: '🍩', price: 5, food: true },
+      { id: 'party_pizza', cat: 'party', prop: 'pizza', name: 'פיצה', icon: '🍕', price: 5, food: true },
+      { id: 'party_candy', cat: 'party', prop: 'candy', name: 'סוכריות', icon: '🍭', price: 5, food: true },
+      { id: 'party_balloons', cat: 'party', prop: 'balloons', name: 'בלונים חגיגיים', icon: '🎈', price: 5 },
+      { id: 'party_bunting', cat: 'party', prop: 'bunting', name: 'שרשרת דגלים', icon: '🎪', price: 5 },
+      { id: 'party_hat', cat: 'party', prop: 'hat', name: 'כובע מסיבה', icon: '🎉', price: 5 },
+      { id: 'party_rocket', cat: 'party', prop: 'rocket', name: 'רקטה מקרטון', icon: '🚀', price: 5 },
+      { id: 'party_bubbles', cat: 'party', prop: 'bubbles', name: 'מכונת בועות', icon: '🫧', price: 5 },
 
       // ריהוט לבית הבובות של 3 קומות (כל פריט דורש פתרון חידת קריאה בניקוד)
       {
@@ -1367,15 +1386,45 @@
         return audioCtx;
       }
 
+      /* pick a real voice for the language: without one many phones stay silent */
+      let voices = [];
+      function loadVoices() { try { voices = window.speechSynthesis.getVoices() || []; } catch (_) { voices = []; } }
+      if ('speechSynthesis' in window) {
+        loadVoices();
+        try { window.speechSynthesis.addEventListener('voiceschanged', loadVoices); } catch (_) {}
+      }
+      function voiceFor(lang) {
+        if (!voices.length) loadVoices();
+        const want = lang.toLowerCase();
+        const norm = (v) => String(v.lang || '').replace('_', '-').toLowerCase();
+        const base = want.slice(0, 2);
+        const alt = base === 'he' ? 'iw' : base;
+        return voices.find((v) => norm(v) === want)
+          || voices.find((v) => norm(v).startsWith(base) || norm(v).startsWith(alt))
+          || (base === 'he' ? voices.find((v) => /hebrew|carmit|עברית/i.test(v.name)) : null)
+          || null;
+      }
+      let speakTimer = null;
       function speak(text, lang = 'he-IL', rate = 0.92) {
         if (!('speechSynthesis' in window) || !text) return;
+        const ss = window.speechSynthesis;
+        const go = () => {
+          try {
+            const utter = new SpeechSynthesisUtterance(String(text));
+            utter.lang = lang;
+            utter.rate = rate;
+            const v = voiceFor(lang);
+            if (v) utter.voice = v;
+            ss.speak(utter);
+            try { ss.resume(); } catch (_) {}
+          } catch (_) {}
+        };
+        clearTimeout(speakTimer);
         try {
-          window.speechSynthesis.cancel();
-          const utter = new SpeechSynthesisUtterance(text);
-          utter.lang = lang;
-          utter.rate = rate;
-          window.speechSynthesis.speak(utter);
-        } catch (_) {}
+          /* Chrome drops a sentence that starts right after cancel(), so wait a moment */
+          if (ss.speaking || ss.pending) { ss.cancel(); speakTimer = setTimeout(go, 80); }
+          else go();
+        } catch (_) { go(); }
       }
 
       function play(kind = 'click') {
@@ -1949,6 +1998,71 @@
     let confettiParticles = [];
     let confettiAnimId = null;
 
+    /* ---------- party: guests (10⭐ each), goodies (5⭐ each), 3-minute party (25⭐) ---------- */
+    const GUEST_PRICE = 10;
+    const PARTY_START_PRICE = 25;
+    const PARTY_MS = 3 * 60 * 1000;
+    let fireworkParticles = [];
+
+    function partyActive(c) { return !!(c && c.partyEndsAt && c.partyEndsAt > Date.now()); }
+
+    function drawOneCharacter(ctx, key) {
+      const art = CHAR_ART[key];
+      if (art && art.ready) ctx.drawImage(art.img, art.box[0], art.box[1], art.box[2], art.box[3]);
+      else if (key === 'unicorn') drawUnicorn(ctx);
+      else if (key === 'labubu') drawLabubuDoll(ctx);
+      else if (key === 'dumpling') drawDumpling(ctx);
+      else drawCapybara(ctx);
+    }
+
+    function drawPartyGuests(ctx, c, floorY) {
+      const guests = (c.partyGuests || []).filter((g) => g !== appState.activeChar && appState.characters[g]);
+      if (!guests.length) return;
+      const gs = CHAR_SCALE * 0.66;
+      const spots = [72, 348, 128];
+      guests.forEach((g, k) => {
+        const gx = spots[k % spots.length];
+        const gy = floorY + (400 - 250) * CHAR_SCALE - (400 - 250) * gs;
+        ctx.save();
+        ctx.translate(gx, gy);
+        ctx.scale(gs, gs);
+        ctx.translate(-210, -250);
+        drawOneCharacter(ctx, g);
+        if (c.partyItems.includes('party_hat')) {
+          const hp = HAT_POS[g] || HAT_POS.capybara;
+          drawPartyHat(ctx, hp[0], hp[1], hp[2], hp[3]);
+        }
+        ctx.restore();
+      });
+    }
+
+    function launchFireworkBurst() {
+      const palette = ['#ff5d9e', '#fde047', '#38bdf8', '#4ade80', '#c084fc', '#fb923c', '#ffffff'];
+      const cx = 60 + Math.random() * (LOGICAL_SIZE - 120);
+      const cy = 40 + Math.random() * 130;
+      const col = palette[Math.floor(Math.random() * palette.length)];
+      const col2 = palette[Math.floor(Math.random() * palette.length)];
+      for (let i = 0; i < 34; i++) {
+        const a = (i / 34) * Math.PI * 2;
+        const sp = 1.6 + Math.random() * 2.2;
+        fireworkParticles.push({ x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, color: i % 2 ? col : col2 });
+      }
+      ShakedSound.play('pop');
+      startStageAnimation();
+    }
+
+    function drawFireworks(ctx) {
+      ctx.save();
+      fireworkParticles.forEach((p) => {
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2.6 + p.life * 1.6, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.restore();
+    }
+
     function launchConfettiShower() {
       const palette = ['#ff5d9e', '#fbbf24', '#38bdf8', '#34d399', '#c084fc', '#fb7185', '#f97316'];
       for (let i = 0; i < 65; i++) {
@@ -1965,8 +2079,20 @@
         });
       }
 
+      startStageAnimation();
+    }
+
+    function startStageAnimation() {
       if (!confettiAnimId) {
         const stepConfetti = () => {
+          fireworkParticles.forEach((p) => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.05;
+            p.vx *= 0.985;
+            p.life -= 0.018;
+          });
+          fireworkParticles = fireworkParticles.filter((p) => p.life > 0);
           confettiParticles.forEach((p) => {
             p.x += p.vx;
             p.y += p.vy;
@@ -1975,7 +2101,7 @@
           });
           confettiParticles = confettiParticles.filter((p) => p.y < LOGICAL_SIZE + 20);
           renderStage();
-          if (confettiParticles.length > 0) {
+          if (confettiParticles.length > 0 || fireworkParticles.length > 0) {
             confettiAnimId = requestAnimationFrame(stepConfetti);
           } else {
             confettiAnimId = null;
@@ -2004,7 +2130,7 @@
       ctx.restore();
     }
 
-    function drawPartyBackLayer(ctx, partyItems) {
+    function drawPartyBackLayer(ctx, partyItems, floor) {
       ctx.save();
       if (partyItems.includes('party_bunting')) {
         ctx.strokeStyle = '#ec4899';
@@ -2034,9 +2160,13 @@
         ctx.fillText('🎈', 362, 235);
       }
 
-      if (partyItems.includes('party_cake')) {
-        ctx.font = '32px sans-serif';
-        ctx.fillText('🎂', 355, 378);
+      const foods = SHOP_ITEMS.filter((it) => it.food && partyItems.includes(it.id));
+      if (foods.length) {
+        const fy = getFloorCenterY(floor) + 44;
+        const slots = [355, 70, 385, 40, 325, 100];
+        ctx.font = '26px sans-serif';
+        ctx.textAlign = 'center';
+        foods.forEach((it, k) => ctx.fillText(it.icon, slots[k % slots.length], fy));
       }
 
       if (partyItems.includes('party_rocket')) {
@@ -2312,6 +2442,65 @@
       ctx.restore();
     }
 
+    /* party hat on top of each character's head: [x, y of the hat's base, size, tilt] in character space */
+    const HAT_POS = {
+      dumpling: [212, 184, 92, -0.12],
+      unicorn: [205, 160, 84, -0.3],
+      capybara: [180, 132, 80, -0.18],
+      labubu: [222, 176, 78, 0.08]
+    };
+    function drawPartyHat(ctx, x, y, size, tilt) {
+      const w = size * 0.62;
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(tilt);
+      ctx.beginPath();
+      ctx.moveTo(-w / 2, 0);
+      ctx.lineTo(0, -size);
+      ctx.lineTo(w / 2, 0);
+      ctx.closePath();
+      const g = ctx.createLinearGradient(-w / 2, 0, w / 2, 0);
+      g.addColorStop(0, '#f472b6');
+      g.addColorStop(1, '#a855f7');
+      ctx.fillStyle = g;
+      ctx.fill();
+      ctx.save();
+      ctx.clip();
+      ctx.strokeStyle = '#fde047';
+      ctx.lineWidth = size * 0.09;
+      for (let k = 1; k <= 4; k++) {
+        const yy = -size * k * 0.22;
+        ctx.beginPath();
+        ctx.moveTo(-w, yy + size * 0.12);
+        ctx.lineTo(w, yy - size * 0.12);
+        ctx.stroke();
+      }
+      ctx.fillStyle = '#22d3ee';
+      [[-0.14, -0.3], [0.12, -0.55], [-0.05, -0.75]].forEach(([dx, dy]) => {
+        ctx.beginPath();
+        ctx.arc(dx * size, dy * size, size * 0.045, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.restore();
+      ctx.strokeStyle = '#6b21a8';
+      ctx.lineWidth = 3;
+      ctx.lineJoin = 'round';
+      ctx.stroke();
+      // rim
+      ctx.fillStyle = '#fde047';
+      ctx.beginPath();
+      ctx.ellipse(0, 0, w / 2 + 4, size * 0.07, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      // pompom
+      ctx.fillStyle = '#fef08a';
+      ctx.beginPath();
+      ctx.arc(0, -size, size * 0.12, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+
     function drawOutfitAndPartyFront(ctx, equipped, partyItems) {
       ctx.save();
       ctx.textAlign = 'center';
@@ -2541,10 +2730,6 @@
         ctx.fillText('👑', 210, 108);
       }
 
-      if (partyItems.includes('party_hat')) {
-        ctx.font = '44px sans-serif';
-        ctx.fillText('🥳', 268, 126);
-      }
 
       ctx.restore();
     }
@@ -2552,7 +2737,7 @@
     function renderStage() {
       const charType = appState.activeChar;
       const charData = appState.characters[charType];
-      const hasParty = charData.partyItems.length > 0;
+      const hasParty = charData.partyItems.length > 0 || partyActive(charData) || (charData.partyGuests || []).length > 0;
 
       const tempCanvas = document.createElement('canvas');
       tempCanvas.width = LOGICAL_SIZE;
@@ -2573,9 +2758,10 @@
       ctx.fillRect(0, 0, LOGICAL_SIZE, LOGICAL_SIZE);
 
       drawThreeStoryDollhouse(ctx, charData.furniture.map((f) => String(f).replace('furn_', '')), charType, charData.floor);
-      drawPartyBackLayer(ctx, charData.partyItems);
+      drawPartyBackLayer(ctx, charData.partyItems, charData.floor);
 
       const charCenterY = getFloorCenterY(charData.floor);
+      drawPartyGuests(ctx, charData, charCenterY);
       ctx.save();
       ctx.translate(210, charCenterY);
       ctx.scale(CHAR_SCALE, CHAR_SCALE);
@@ -2600,6 +2786,10 @@
       }
 
       ctx.drawImage(strokeLayer, 0, 0);
+      if (charData.partyItems.includes('party_hat')) {
+        const hp = HAT_POS[charType] || HAT_POS.capybara;
+        drawPartyHat(ctx, hp[0], hp[1], hp[2], hp[3]);
+      }
       if (art && art.ready && art.fit) {
         // clothes were designed for the drawn bodies: move/scale them onto the picture (eyes -> eyes, neck -> neck)
         ctx.save();
@@ -2616,6 +2806,7 @@
       if (confettiParticles.length > 0) {
         drawConfettiLayer(ctx);
       }
+      if (fireworkParticles.length > 0) drawFireworks(ctx);
 
       stageCtx.clearRect(0, 0, stageCanvas.width, stageCanvas.height);
       stageCtx.drawImage(tempCanvas, 0, 0, stageCanvas.width, stageCanvas.height);
@@ -2660,17 +2851,20 @@
         }).filter(Boolean))];
         c.equipped = fix(c.equipped, 'outfit', 'slot');
         c.partyItems = fix(c.partyItems, 'party', 'prop');
+        if (!Array.isArray(c.partyGuests)) c.partyGuests = [];
+        if (typeof c.partyEndsAt !== 'number') c.partyEndsAt = 0;
         c.furniture = [...new Set(c.furniture.map((v) => String(v).replace('furn_', '')))];
         c.furniture.forEach((piece) => {
           const it = SHOP_ITEMS.find((i) => i.cat === 'furniture' && i.piece === piece);
           if (it && !c.owned.includes(it.id)) c.owned.push(it.id);
         });
-        [...c.equipped, ...c.partyItems].forEach((id) => { if (!c.owned.includes(id)) c.owned.push(id); });
+        c.equipped.forEach((id) => { if (!c.owned.includes(id)) c.owned.push(id); });
       });
     }
 
     function isOwned(item, c) {
       if (item.cat === 'doll') return appState.ownedDolls.includes(item.char);
+      if (item.cat === 'party') return c.partyItems.includes(item.id);
       return c.owned.includes(item.id);
     }
 
@@ -2817,9 +3011,7 @@
           ${activeMakeupTool ? '<button type="button" class="tool-btn" data-tool="done">✋ סיימתי למרוח</button>' : ''}
         </div>`;
       }
-      if (mode === 'party') {
-        tools = '<div class="mp-tools"><button type="button" class="tool-btn big" data-tool="confetti">🎉 לפזר קונפטי!</button></div>';
-      }
+      if (mode === 'party') { panel.innerHTML = partyPanelHtml(c); lastAppliedId = null; return; }
 
       panel.innerHTML = `
         <div class="mp-head">
@@ -2833,8 +3025,127 @@
       lastAppliedId = null;
     }
 
+    function partyLeft(c) {
+      const ms = Math.max(0, (c.partyEndsAt || 0) - Date.now());
+      const sec = Math.ceil(ms / 1000);
+      return `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
+    }
+
+    function partyPanelHtml(c) {
+      const active = partyActive(c);
+      const friends = Object.keys(appState.characters).filter((k) => k !== appState.activeChar);
+      const guestTiles = friends.map((k) => {
+        const f = appState.characters[k];
+        const on = c.partyGuests.includes(k);
+        const art = CHAR_ART[k];
+        const pic = art && art.thumb ? `<img class="t-av" src="${art.thumb}" alt="">` : '<span class="t-ic">🧸</span>';
+        return `<button type="button" class="tile ${on ? 'tile-on' : 'tile-locked'}" data-guest="${k}" aria-pressed="${on}" aria-label="${f.heName} – ${on ? 'מוזמנת' : `הזמנה ${GUEST_PRICE} כוכבים`}">
+          ${pic}<span class="t-nm">${f.heName}</span>${on ? '<span class="t-ok">✓ באה!</span>' : `<span class="t-lock">💌 ⭐${GUEST_PRICE}</span>`}</button>`;
+      }).join('');
+      const goods = SHOP_ITEMS.filter((i) => i.cat === 'party');
+      const goodTiles = goods.map((it) => {
+        const on = c.partyItems.includes(it.id);
+        return `<button type="button" class="tile ${on ? 'tile-on' : 'tile-locked'}" data-party-item="${it.id}" aria-pressed="${on}" aria-label="${it.name} – ${on ? 'במסיבה' : `${it.price} כוכבים`}">
+          <span class="t-ic">${it.icon}</span><span class="t-nm">${it.name}</span>${on ? '<span class="t-ok">✓</span>' : `<span class="t-lock">⭐${it.price}</span>`}</button>`;
+      }).join('');
+      const status = active
+        ? `<div class="party-live">🎊 המסיבה בעיצומה! נגמרת בעוד <b id="party-timer">${partyLeft(c)}</b></div>`
+        : `<p class="mp-hint">מזמינים חברים (⭐${GUEST_PRICE} לחבר), קונים כיבוד וקישוטים (⭐5 לפריט) ומפעילים מסיבה של 3 דקות (⭐${PARTY_START_PRICE}). בסוף המסיבה הכל נגמר, החברים הולכים הביתה והאוכל נאכל 😋</p>`;
+      const btn = active
+        ? '<button type="button" class="tool-btn big" data-tool="fireworks">🎆 עוד זיקוקים!</button>'
+        : `<button type="button" class="tool-btn big" data-tool="startparty">🎉 הפעלת מסיבה · ⭐${PARTY_START_PRICE}</button>`;
+      return `
+        <div class="mp-head"><h2>🎉 המסיבה של ${c.heName}</h2></div>
+        ${status}
+        <h3 class="party-h">💌 מזמינים חברים</h3>
+        <div class="tiles">${guestTiles}</div>
+        <h3 class="party-h">🎂 כיבוד וקישוטים</h3>
+        <div class="tiles">${goodTiles}</div>
+        <div class="mp-tools">${btn}</div>`;
+    }
+
+    function payFor(price, what) {
+      if (getCoins() < price) {
+        showToast(`${what} עולה ${price} כוכבים, חסרים עוד ${price - getCoins()}. אוספים במשחקי הקריאה! ⭐`, 'warn');
+        ShakedSound.play('error');
+        return false;
+      }
+      spendStars(price);
+      ShakedSound.play('coin');
+      return true;
+    }
+
+    function inviteGuest(k) {
+      const c = appState.characters[appState.activeChar];
+      const f = appState.characters[k];
+      if (c.partyGuests.includes(k)) { showToast(`${f.heName} כבר במסיבה! 🎉`, 'info'); return; }
+      if (!payFor(GUEST_PRICE, `הזמנה של ${f.heName}`)) return;
+      c.partyGuests.push(k);
+      flashStage();
+      refreshAll();
+      ShakedSound.speak(`${f.speechName} באה למסיבה!`, 'he-IL', 0.95);
+      showToast(`💌 ${f.heName} הגיעה למסיבה של ${c.heName}!`, 'success');
+    }
+
+    function buyPartyItem(item) {
+      const c = appState.characters[appState.activeChar];
+      if (c.partyItems.includes(item.id)) { showToast(`${item.icon} כבר במסיבה!`, 'info'); return; }
+      if (!payFor(item.price, item.name)) return;
+      c.partyItems.push(item.id);
+      lastAppliedId = item.id;
+      flashStage();
+      refreshAll();
+      ShakedSound.speak(item.name, 'he-IL', 0.95);
+    }
+
+    function startParty() {
+      const c = appState.characters[appState.activeChar];
+      if (partyActive(c)) { launchFireworkBurst(); return; }
+      if (!payFor(PARTY_START_PRICE, 'הפעלת מסיבה')) return;
+      c.partyEndsAt = Date.now() + PARTY_MS;
+      refreshAll();
+      launchConfettiShower();
+      [0, 350, 800, 1300].forEach((t) => setTimeout(launchFireworkBurst, t));
+      ShakedSound.play('success');
+      ShakedSound.speak(`מסיבה! ${c.speechName} חוגגת!`, 'he-IL', 0.95);
+      showToast('🎉 המסיבה התחילה! 3 דקות של כיף', 'success');
+    }
+
+    function endParty(c, key) {
+      c.partyEndsAt = 0;
+      c.partyItems = [];
+      c.partyGuests = [];
+      saveAppState();
+      if (key === appState.activeChar) {
+        renderStage();
+        renderStudioPanel();
+        showToast(`👋 המסיבה של ${c.heName} נגמרה! החברים הלכו הביתה והאוכל נאכל עד הפירור האחרון`, 'info');
+      }
+    }
+
+    /* every second: countdown, fireworks during the party, and ending parties whose 3 minutes are over */
+    let partyTick = 0;
+    setInterval(() => {
+      if (typeof appState === 'undefined' || !appState || !appState.characters) return;
+      partyTick += 1;
+      Object.entries(appState.characters).forEach(([k, c]) => {
+        if (c.partyEndsAt && c.partyEndsAt <= Date.now()) endParty(c, k);
+      });
+      const c = appState.characters[appState.activeChar];
+      if (partyActive(c)) {
+        const t = document.getElementById('party-timer');
+        if (t) t.textContent = partyLeft(c);
+        if (partyTick % 2 === 0 && !document.hidden) launchFireworkBurst();
+        if (partyTick % 15 === 0 && !document.hidden) launchConfettiShower();
+      }
+    }, 1000);
+
     /* one click handler for the panel (no listeners piling up on every render) */
     document.getElementById('mode-panel').addEventListener('click', (e) => {
+      const guest = e.target.closest('[data-guest]');
+      if (guest) { inviteGuest(guest.dataset.guest); return; }
+      const pItem = e.target.closest('[data-party-item]');
+      if (pItem) { buyPartyItem(itemById(pItem.dataset.partyItem)); return; }
       const tile = e.target.closest('[data-item]');
       if (tile) {
         const item = itemById(tile.dataset.item);
@@ -2852,6 +3163,8 @@
       else if (t === 'buywipes') buyWipes();
       else if (t === 'done') { activeMakeupTool = null; refreshAll(); }
       else if (t === 'confetti') { launchConfettiShower(); ShakedSound.play('success'); }
+      else if (t === 'startparty') startParty();
+      else if (t === 'fireworks') { launchFireworkBurst(); setTimeout(launchFireworkBurst, 300); }
     });
 
     function useWipe() {
@@ -2900,11 +3213,12 @@
       const coins = getCoins();
       document.getElementById('shop-coins').textContent = coins;
       document.getElementById('shop-title').textContent = `🛍️ החנות של ${c.heName}`;
-      const filters = [['all', 'הכל'], ['doll', '🧸 בובות'], ['outfit', '👗 בגדים'], ['makeup', '💄 איפור'], ['furniture', '🛋️ לבית'], ['party', '🎉 מסיבה']];
+      const filters = [['all', 'הכל'], ['doll', '🧸 בובות'], ['outfit', '👗 בגדים'], ['makeup', '💄 איפור'], ['furniture', '🛋️ לבית']];
       document.getElementById('shop-filters').innerHTML = filters.map(([k, l]) =>
         `<button type="button" class="filter-pill ${shopFilter === k ? 'on' : ''}" data-filter="${k}">${l}</button>`).join('');
 
-      const list = SHOP_ITEMS.filter((i) => shopFilter === 'all' || i.cat === shopFilter);
+      if (shopFilter === 'party') shopFilter = 'all';
+      const list = SHOP_ITEMS.filter((i) => i.cat !== 'party' && (shopFilter === 'all' || i.cat === shopFilter));
       list.sort((a, b) => (isOwned(a, c) - isOwned(b, c)) || ((b.cat === 'doll') - (a.cat === 'doll')) || a.price - b.price);
       const cards = list.map((it) => {
         const owned = isOwned(it, c);
@@ -3422,6 +3736,17 @@
       return copy.slice(0, count);
     }
 
+    /* lowercase letters that look alike: distractors come from here so the game is not too easy */
+    const LOOKALIKE = [['b', 'd', 'p', 'q', 'g'], ['m', 'n', 'h', 'u', 'r'], ['i', 'j', 'l', 't', 'f'], ['a', 'e', 'o', 'c', 's'], ['v', 'w', 'y', 'x', 'k']];
+    function trickyLower(target, count) {
+      const near = [...new Set(LOOKALIKE.filter((g) => g.includes(target)).flat())].filter((x) => x !== target);
+      const picked = pickRandomDistinct(near, Math.min(count, near.length));
+      const rest = pickRandomDistinct(ALPHABET.map((x) => x.toLowerCase()).filter((x) => x !== target && !picked.includes(x)), count - picked.length);
+      return [...picked, ...rest];
+    }
+    /* uppercase letters that are written differently from their lowercase are better practice */
+    const DIFFERENT_CASE = 'ABDEFGHLMNQRT'.split('');
+
     let fourFirstTry = true;
     function fourWrong(btn,msg){fourFirstTry=false;btn.disabled=true;btn.style.opacity='.35';ShakedSound.play('error');showToast(msg+' (בלי כוכב הפעם)', 'warn');}
     function fourRight(n,msg){ShakedSound.play('success');if(fourFirstTry){addCoins(n,msg);}else{showToast('נכון! כוכב מקבלים רק כשעונים נכון בפעם הראשונה','info');}}
@@ -3439,43 +3764,49 @@
       stage.innerHTML = '';
 
       if (currentFourMode === 'spotter') {
-        const target = ALPHABET[Math.floor(Math.random() * ALPHABET.length)];
-        const choices = pickRandomDistinct([target, ...pickRandomDistinct(ALPHABET.filter((x) => x !== target), 3)], 4);
-        ShakedSound.speak(target, 'en-US', 0.9);
+        const pool = Math.random() < 0.7 ? DIFFERENT_CASE : ALPHABET;
+        const targetUpper = pool[Math.floor(Math.random() * pool.length)];
+        const targetLower = targetUpper.toLowerCase();
+        const showSmall = Math.random() < 0.5;
+        const shown = showSmall ? targetLower : targetUpper;
+        const answers = [targetLower, ...trickyLower(targetLower, 3)];
+        const choices = pickRandomDistinct(showSmall ? answers.map((x) => x.toUpperCase()) : answers, 4);
+        const correct = showSmall ? targetUpper : targetLower;
+        ShakedSound.speak(targetUpper, 'en-US', 0.9);
 
         stage.innerHTML = `
-          <div class="text-sm font-extrabold text-sky-900">מצאי את האות הזו:</div>
+          <div class="text-sm font-extrabold text-sky-900">${showSmall ? 'איזו אות <b>גדולה</b> מתאימה לאות הקטנה?' : 'איזו אות <b>קטנה</b> מתאימה לאות הגדולה?'}</div>
           <div class="flex items-center justify-center gap-3">
-            <div class="text-6xl font-black text-pink-600 bg-white w-24 h-24 rounded-3xl flex items-center justify-center border-4 border-pink-200 shadow" dir="ltr">${target}</div>
+            <div class="text-6xl font-black text-pink-600 bg-white w-24 h-24 rounded-3xl flex items-center justify-center border-4 border-pink-200 shadow" dir="ltr">${shown}</div>
             <button type="button" id="spotter-speak-btn" class="bubbly-btn bg-sky-500 text-white font-extrabold px-4 py-3 rounded-2xl text-sm">🔊 השמע</button>
           </div>
           <div id="four-choices" class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-md mx-auto pt-2" dir="ltr"></div>
         `;
-        stage.querySelector('#spotter-speak-btn').addEventListener('click', () => ShakedSound.speak(target, 'en-US', 0.9));
+        stage.querySelector('#spotter-speak-btn').addEventListener('click', () => ShakedSound.speak(targetUpper, 'en-US', 0.9));
 
         const grid = stage.querySelector('#four-choices');
         choices.forEach((ltr) => {
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'bubbly-btn bg-white hover:bg-pink-50 text-[#2d233a] font-black text-3xl py-4 rounded-2xl border-2 border-sky-200';
+          btn.className = 'bubbly-btn bg-white hover:bg-pink-50 text-[#2d233a] font-black text-4xl py-4 rounded-2xl border-2 border-sky-200';
           btn.textContent = ltr;
           btn.addEventListener('click', () => {
-            if (ltr === target) {
-              fourRight(1, `כל הכבוד! זיהית את האות ${target}`);
+            if (ltr === correct) {
+              fourRight(1, `כל הכבוד! ${targetUpper} גדולה ו-${targetLower} קטנה`);
               setTimeout(renderFourEnglishGames, 750);
             } else {
-              fourWrong(btn, 'נסי שוב למצוא את האות המתאימה');
+              fourWrong(btn, `זו האות ${ltr.toUpperCase()}, לא ${targetUpper}. נסי שוב`);
             }
           });
           grid.appendChild(btn);
         });
       } else if (currentFourMode === 'listen') {
         const target = ALPHABET[Math.floor(Math.random() * ALPHABET.length)];
-        const choices = pickRandomDistinct([target, ...pickRandomDistinct(ALPHABET.filter((x) => x !== target), 3)], 4);
+        const choices = pickRandomDistinct([target, ...trickyLower(target.toLowerCase(), 3).map((x) => x.toUpperCase())], 4);
         ShakedSound.speak(target, 'en-US', 0.85);
 
         stage.innerHTML = `
-          <div class="text-sm font-extrabold text-sky-900">הקשיבי לאות באנגלית ובחרי אותה:</div>
+          <div class="text-sm font-extrabold text-sky-900">הקשיבי לאות ובחרי אותה (באות קטנה!):</div>
           <button type="button" id="listen-again-btn" class="bubbly-btn bg-sky-500 hover:bg-sky-600 text-white font-extrabold px-6 py-3 rounded-2xl text-base">
             🔊 Listen Again
           </button>
@@ -3488,7 +3819,7 @@
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'bubbly-btn bg-white hover:bg-sky-50 text-[#2d233a] font-black text-2xl py-4 rounded-2xl border-2 border-sky-200';
-          btn.textContent = `${ltr}  ${ltr.toLowerCase()}`;
+          btn.textContent = ltr.toLowerCase();
           btn.addEventListener('click', () => {
             if (ltr === target) {
               fourRight(1, `מצוין! שמעת את האות ${target}`);
@@ -3500,34 +3831,63 @@
           grid.appendChild(btn);
         });
       } else if (currentFourMode === 'caseMatch') {
-        const targetUpper = ALPHABET[Math.floor(Math.random() * ALPHABET.length)];
-        const targetLower = targetUpper.toLowerCase();
-        const distractors = pickRandomDistinct(ALPHABET.filter((x) => x !== targetUpper).map((x) => x.toLowerCase()), 3);
-        const choices = pickRandomDistinct([targetLower, ...distractors], 4);
-        ShakedSound.speak(targetUpper, 'en-US', 0.9);
+        const group = LOOKALIKE[Math.floor(Math.random() * LOOKALIKE.length)];
+        const fromGroup = pickRandomDistinct(group, 2);
+        const others = pickRandomDistinct(ALPHABET.map((x) => x.toLowerCase()).filter((x) => !fromGroup.includes(x)), 2);
+        const letters = pickRandomDistinct([...fromGroup, ...others], 4);
+        const bigRow = pickRandomDistinct(letters, 4).map((x) => x.toUpperCase());
+        const smallRow = pickRandomDistinct(letters, 4);
+        let picked = null;
+        let mistakes = 0;
+        let done = 0;
 
         stage.innerHTML = `
-          <div class="text-sm font-extrabold text-sky-900">התאימי את האות הקטנה לאות הגדולה:</div>
-          <div class="text-6xl font-black text-purple-600 bg-white w-24 h-24 mx-auto rounded-3xl flex items-center justify-center border-4 border-purple-200 shadow" dir="ltr">${targetUpper}</div>
-          <div id="four-choices" class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-md mx-auto pt-2" dir="ltr"></div>
+          <div class="text-sm font-extrabold text-sky-900">מחברים זוגות: לוחצים על אות גדולה ואז על האות הקטנה שלה</div>
+          <div class="pairs-row" id="pairs-big" dir="ltr"></div>
+          <div class="pairs-row" id="pairs-small" dir="ltr"></div>
+          <div id="pairs-status" class="text-xs font-bold text-sky-800">טעויות: 0 · זוג בלי טעות = כוכב</div>
         `;
-
-        const grid = stage.querySelector('#four-choices');
-        choices.forEach((low) => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'bubbly-btn bg-white hover:bg-purple-50 text-[#2d233a] font-black text-3xl py-4 rounded-2xl border-2 border-purple-200';
-          btn.textContent = low;
-          btn.addEventListener('click', () => {
-            if (low === targetLower) {
-              fourRight(1, `התאמה מושלמת! ${targetUpper} ו-${targetLower}`);
-              setTimeout(renderFourEnglishGames, 750);
-            } else {
-              fourWrong(btn, 'זו לא האות הקטנה המתאימה');
+        const status = stage.querySelector('#pairs-status');
+        const mk = (row, ltr, big) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = `pair-tile ${big ? 'pair-big' : 'pair-small'}`;
+          b.textContent = ltr;
+          b.dataset.l = ltr.toLowerCase();
+          row.appendChild(b);
+          return b;
+        };
+        const bigs = bigRow.map((l) => mk(stage.querySelector('#pairs-big'), l, true));
+        const smalls = smallRow.map((l) => mk(stage.querySelector('#pairs-small'), l, false));
+        bigs.forEach((b) => b.addEventListener('click', () => {
+          if (b.disabled) return;
+          bigs.forEach((x) => x.classList.remove('pair-sel'));
+          picked = b;
+          b.classList.add('pair-sel');
+          ShakedSound.speak(b.textContent, 'en-US', 0.9);
+        }));
+        smalls.forEach((sm) => sm.addEventListener('click', () => {
+          if (sm.disabled) return;
+          if (!picked) { showToast('קודם בוחרים אות גדולה 👆', 'info'); return; }
+          if (sm.dataset.l === picked.dataset.l) {
+            [picked, sm].forEach((x) => { x.disabled = true; x.classList.remove('pair-sel'); x.classList.add('pair-ok'); });
+            ShakedSound.play('success');
+            picked = null;
+            done += 1;
+            if (done === 4) {
+              if (mistakes === 0) { addCoins(2, 'כל הזוגות בלי אף טעות! +2 כוכבים'); }
+              else showToast(`סיימת את כל הזוגות! (${mistakes} טעויות, כוכבים מקבלים רק בלי טעויות)`, 'info');
+              setTimeout(renderFourEnglishGames, 1200);
             }
-          });
-          grid.appendChild(btn);
-        });
+          } else {
+            mistakes += 1;
+            fourFirstTry = false;
+            ShakedSound.play('error');
+            sm.classList.add('pair-bad');
+            setTimeout(() => sm.classList.remove('pair-bad'), 450);
+            status.textContent = `טעויות: ${mistakes} · ${sm.textContent} קטנה שייכת ל-${sm.textContent.toUpperCase()} גדולה`;
+          }
+        }));
       } else {
         const idx = Math.floor(Math.random() * (ALPHABET.length - 2));
         const a = ALPHABET[idx];
@@ -3874,6 +4234,7 @@
       document.querySelectorAll('.eng-sec-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           const sec = btn.dataset.engSection;
+          if (sec === 'coloring') { location.href = 'index.html#en-color'; return; }
           document.getElementById('eng-section-four').classList.toggle('hidden', sec !== 'four');
           document.getElementById('eng-section-coloring').classList.toggle('hidden', sec !== 'coloring');
           document.getElementById('eng-section-wordsearch').classList.toggle('hidden', sec !== 'wordsearch');
