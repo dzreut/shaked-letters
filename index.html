@@ -1004,12 +1004,13 @@ var MILE_WHO=[['unicorn','🦄','חַד־קֶרֶן'],['labubu','🐰','לַבּ
 function checkMilestone(){
   if(S.screen==='game'||S.mileOpen)return;
   var n=Math.floor(S.total/100);
-  if(n>load('mile',0)){save('mile',n);showMilestone(n*100);}
+  if(n>load('mile',0))showMilestone(n*100,n);
 }
-function showMilestone(stars){
+function showMilestone(stars,mark){
   if(S.mileOpen)return;
   S.mileOpen=true;
   loadDolls(function(){
+    if(mark)save('mile',mark);
     var colors=['var(--blue)','var(--orange)','var(--green)','var(--purple)','var(--star)'],conf='';
     for(var i=0;i<40;i++)conf+='<span style="left:'+(Math.random()*100).toFixed(1)+'%;background:'+pick(colors)+';animation-duration:'+(2.2+Math.random()*1.6).toFixed(2)+'s;animation-delay:'+(Math.random()*.8).toFixed(2)+'s"></span>';
     var dn=MILE_WHO.map(function(d,i){
@@ -2034,7 +2035,7 @@ function renderSettings(){
     '<section class="panel"><h3>שפת הקול</h3>'+
     '<p>אין קול בעברית? בוחרים <b>אנגלית</b>. המשחק יקריא את האותיות, ההברות והמילים בקול האנגלי של המכשיר, כך שיישמעו כמו בעברית (למשל בָּ יישמע "bah").</p>'+
     '<div class="seg">'+vb+'</div>'+
-    '<div class="row"><button class="small" data-act="test">בדיקת קול: בַּנָּנָה</button></div></section>'+
+    '<div class="row"><button class="small" data-act="test">בדיקת קול: בַּנָּנָה</button><button class="small" data-act="milepreview">🎉 הצגת חגיגת 100 הכוכבים</button></div></section>'+
     '<section class="panel"><h3>אתגר</h3>'+
     '<p>אורך סבב במשחקים:</p><div class="seg">'+rb+'</div>'+
     '<p>הקראה אוטומטית של השאלה כשהיא מופיעה. כבוי = שקד קוראת לבד (אתגר גדול יותר), ואפשר תמיד ללחוץ על הרמקול.</p>'+
@@ -2112,6 +2113,7 @@ $app.addEventListener('click',function(e){
   else if(a==='lab-say'){speak(soundOf(L[S.labI],S.labV));}
   else if(a==='roundlen'){ROUND=+b.dataset.v;save('round',ROUND);render();}
   else if(a==='autoread'){S.autoread=b.dataset.v==='true';save('autoread',S.autoread);render();}
+  else if(a==='milepreview'){showMilestone(Math.max(100,Math.floor(S.total/100)*100));}
   else if(a==='refresh'){weeklyRefresh(true);render();var x=document.querySelector('[data-act="refresh"]');if(x){x.insertAdjacentHTML('afterend','<span class="heb" style="margin-inline-start:8px">🧹 בוצע! הכול חוזר לסיבוב חדש</span>');}tone(GOOD);}
 });
 if(location.hash==='#en-color'){S.en=true;S.screen='gallery';}
