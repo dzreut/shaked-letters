@@ -12,6 +12,7 @@ A playful web app that teaches a young child to read Hebrew: letters, nikud (vow
 - **Stories:** interactive stories where Shaked fills in the missing word. There is the school trip and adventures with her brother Nadav: living-room knights, a dragon with a cold, a backyard invention and a bathtub submarine.
 - **Words, sentences and missing syllables:** read and match words and sentences to pictures.
 - **Build a word, letters, word search** (all words hidden) and **coloring by syllables** (3 letter-coloring pages).
+- **Memory** (match a picture to its word), **twin letters** (ט/ת, כ/ק/ח, א/ע...), **final letters** (ם ן ץ ף ך) and **rhymes**.
 - Stars are earned only for a correct answer on the first try. A wrong guess gets a funny hint, but no star.
 - **Weekly refresh:** every 7 days finished stories and pictures come back for a new round. Parents can also refresh by hand.
 - **Parent settings:** round length, automatic read-aloud on or off, and voice.

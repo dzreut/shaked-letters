@@ -115,6 +115,19 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .piece.used{opacity:.2;box-shadow:none}
 .piece.no{animation:shake .4s;border-color:var(--orange)}
 .opt.picopt{font-size:62px;line-height:1.1}
+.opts.c1{grid-template-columns:minmax(0,1fr)}
+.opt.rhopt{flex-direction:row;gap:18px;min-height:88px}
+.rhopt .rp{font-size:46px;line-height:1}
+.rhopt .rw{font-size:34px;font-weight:800}
+.mgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.mcard{aspect-ratio:3/4;min-height:96px;border-radius:20px;border:3px solid var(--line);background:var(--teal-t);box-shadow:0 5px 0 var(--shadow);display:flex;align-items:center;justify-content:center;font-weight:800;padding:2px;color:var(--ink,inherit)}
+.mcard:active{transform:translateY(4px);box-shadow:0 1px 0 var(--shadow)}
+.mcard .mq{font-size:34px;opacity:.55}
+.mcard.up{background:var(--card)}
+.mcard .mp{font-size:44px;line-height:1}
+.mcard .mw{font-size:26px;line-height:1.1}
+.mcard.done{border-color:var(--green);background:var(--green-t);box-shadow:0 5px 0 var(--green);opacity:1}
+.mcard:disabled{opacity:1}
 .opt .w{font-size:20px;font-weight:700}
 .opt.mark{min-height:150px}
 .opt.mark svg{width:84px;height:84px;color:var(--orange)}
@@ -414,7 +427,11 @@ var MODES={
   build:{c:'orange',title:'בּוֹנִים מִלָּה'},
   sent:{c:'purple',title:'קוֹרְאִים מִשְׁפָּט'},
   search:{c:'green',title:'חִפּוּשׂ מִלִּים'},
-  color:{c:'pink',title:'צוֹבְעִים לְפִי הֲבָרוֹת'}
+  color:{c:'pink',title:'צוֹבְעִים לְפִי הֲבָרוֹת'},
+  memory:{c:'teal',title:'זִכָּרוֹן'},
+  twins:{c:'blue',title:'אוֹתִיּוֹת תְּאוֹמוֹת'},
+  finals:{c:'orange',title:'אוֹתִיּוֹת סוֹפִיּוֹת'},
+  rhyme:{c:'pink',title:'חֲרוּזִים'}
 };
 
 function syl(t,v){return t.l+(t.s?'ׁ':'')+(t.d?'ּ':'')+(v||'');}
@@ -686,14 +703,129 @@ function startMode(m){
   if(m==='world'){location.href='world.html';return;}
   if(m==='english'){location.href='world.html#english';return;}
   if(m==='color'){go('gallery');return;}
+  if(m==='memory'){startMemory();return;}
   S.mode=m;S.q=0;S.stars=0;
-  var p=m==='words'?wpool(false):m==='missing'?wpool(true):m==='build'?bpool():m==='sent'?SENT:pool(),r=[];
+  var p=m==='words'?wpool(false):m==='missing'?wpool(true):m==='build'?bpool():m==='sent'?SENT:m==='twins'?twpool():m==='finals'?FWQ:m==='rhyme'?RHW:pool(),r=[];
   while(r.length<ROUND){
     shuffle(p).forEach(function(x){if(r.length<ROUND&&r[r.length-1]!==x)r.push(x);});
   }
   S.round=r;makeQ();S.screen='game';render();autoSay();
   try{if(location.hash!=='#play')location.hash='play';}catch(e){}
 }
+/* ---------- new games: twin letters, final letters, rhymes, memory ---------- */
+/* groups of letters that kids mix up (by sound or by shape) */
+var TWG=[['ט','ת'],['כ','ק','ח'],['ה','ח'],['א','ע'],['ס','שׁ'],['ב','פ'],['ד','ר'],['ז','צ'],['ג','נ']];
+/* [first letter, word, picture]. A ׁ after שׁ is the shin dot */
+var TWQ=[
+ ['ט','טַוָּס','🦚'],['ט','טֵלֵפוֹן','📞'],['ט','טְרַקְטוֹר','🚜'],['ט','טַבַּעַת','💍'],
+ ['ת','תַּפּוּחַ','🍎'],['ת','תּוּת','🍓'],['ת','תַּרְנְגוֹל','🐓'],['ת','תִּיק','🎒'],
+ ['כ','כַּדּוּר','⚽'],['כ','כֶּלֶב','🐶'],['כ','כִּסֵּא','🪑'],['כ','כּוֹבַע','🧢'],
+ ['ק','קוֹף','🐵'],['ק','קַקְטוּס','🌵'],['ק','קֶשֶׁת','🏹'],['ק','קִפּוֹד','🦔'],
+ ['ח','חָתוּל','🐱'],['ח','חַלּוֹן','🪟'],['ח','חֲמוֹר','🫏'],['ח','חַמָּנִיָּה','🌻'],
+ ['ה','הַר','⛰️'],['ה','הֶלִיקוֹפְּטֶר','🚁'],['ה','הִפּוֹפּוֹטָם','🦛'],['ה','הַמְבּוּרְגֶר','🍔'],
+ ['א','אַרְיֵה','🦁'],['א','אוֹטוֹבּוּס','🚌'],['א','אַבַּטִּיחַ','🍉'],['א','אַפְרוֹחַ','🐥'],
+ ['ע','עַכְבָּר','🐭'],['ע','עָנָן','☁️'],['ע','עֵץ','🌳'],['ע','עוּגָה','🍰'],
+ ['ס','סַל','🧺'],['ס','סוּס','🐴'],['ס','סֵפֶר','📖'],['ס','סַבּוֹן','🧼'],
+ ['שׁ','שָׁעוֹן','⌚'],['שׁ','שֶׁמֶשׁ','☀️'],['שׁ','שׁוֹקוֹלָד','🍫'],['שׁ','שִׁנַּיִם','🦷'],
+ ['ב','בַּנָּנָה','🍌'],['ב','בַּיִת','🏠'],['ב','בַּלּוֹן','🎈'],['ב','בַּקְבּוּק','🍼'],
+ ['פ','פַּרְפַּר','🦋'],['פ','פִּיל','🐘'],['פ','פֶּרַח','🌸'],['פ','פִּיצָה','🍕'],
+ ['ד','דָּג','🐟'],['ד','דֹּב','🐻'],['ד','דֶּלֶת','🚪'],['ד','דְּבַשׁ','🍯'],
+ ['ר','רַכֶּבֶת','🚂'],['ר','רוֹבּוֹט','🤖'],['ר','רַדְיוֹ','📻'],['ר','רָקֵטָה','🚀'],
+ ['ז','זַיִת','🫒'],['ז','זֶבְּרָה','🦓'],['ז','זְבוּב','🪰'],
+ ['צ','צַב','🐢'],['צ','צִפּוֹר','🐦'],['צ','צְפַרְדֵּעַ','🐸'],['צ','צַלַּחַת','🍽️'],
+ ['ג','גָּמָל','🐫'],['ג','גֶּזֶר','🥕'],['ג','גְּלִידָה','🍦'],['ג','גִּיטָרָה','🎸'],
+ ['נ','נָחָשׁ','🐍'],['נ','נֵר','🕯️'],['נ','נַעַל','👟'],['נ','נָמֵר','🐆']
+].map(function(a){return {l:a[0],w:a[1],pic:a[2]};});
+function twGroups(l){
+  var gs=TWG.filter(function(g){return g.indexOf(l)>-1;});
+  var ok=gs.filter(function(g){return g.every(function(x){return S.enabled.indexOf(x)>-1;});});
+  return ok.length?ok:gs;
+}
+function twpool(){
+  var p=TWQ.filter(function(x){return TWG.some(function(g){return g.indexOf(x.l)>-1&&g.every(function(l){return S.enabled.indexOf(l)>-1;});});});
+  return p.length>=8?p:TWQ;
+}
+/* words that end in a final letter: [word, picture] */
+var FREG={'ם':'מ','ן':'נ','ץ':'צ','ף':'פ','ך':'כ'};
+var FWQ=[
+ ['לֶחֶם','🍞'],['יָם','🌊'],['גֶּשֶׁם','🌧️'],['שָׁלוֹם','👋'],['מַיִם','💧'],['שִׁנַּיִם','🦷'],
+ ['חַלּוֹן','🪟'],['בַּלּוֹן','🎈'],['פַּעֲמוֹן','🔔'],['דְּרָקוֹן','🐉'],['שָׁעוֹן','⌚'],
+ ['עֵץ','🌳'],['אֶרֶץ','🌍'],['חֵץ','🏹'],['קוֹץ','🌵'],['מָרוֹץ','🏃'],
+ ['קוֹף','🐵'],['עוֹף','🍗'],['כַּף','🥄'],['אַף','👃'],['דַּף','📄'],
+ ['מֶלֶךְ','👑'],['דֶּרֶךְ','🛣️'],['חֹשֶׁךְ','🌑']
+].map(function(a){return {w:a[0],pic:a[1]};});
+function finalSplit(w){
+  var i=w.length-1;
+  while(i>0&&/[֑-ׇ]/.test(w.charAt(i)))i--;
+  return {pre:w.slice(0,i),fin:w.charAt(i)};
+}
+/* rhyme sets: words that end with the same sound */
+var RHS=[
+ [['בַּלּוֹן','🎈'],['חַלּוֹן','🪟'],['שָׁעוֹן','⌚'],['דְּרָקוֹן','🐉'],['פַּעֲמוֹן','🔔']],
+ [['כּוֹכָב','⭐'],['חָלָב','🥛'],['אַרְנָב','🐰']],
+ [['מַיִם','💧'],['שָׁמַיִם','🌤️'],['שִׁנַּיִם','🦷'],['מִשְׁקָפַיִם','👓'],['רַגְלַיִם','🦶']],
+ [['בַּיִת','🏠'],['זַיִת','🫒']],
+ [['חֲמוֹר','🫏'],['צִפּוֹר','🐦'],['שׁוֹר','🐂']],
+ [['שִׁיר','🎤'],['עִיר','🏙️'],['סִיר','🍲']],
+ [['גָּמָל','🐫'],['מִגְדָּל','🗼'],['שׁוּעָל','🦊'],['סַל','🧺']],
+ [['קוֹף','🐵'],['עוֹף','🍗']],
+ [['עֵץ','🌳'],['חֵץ','🏹']],
+ [['פִּיל','🐘'],['טִיל','🚀']],
+ [['יָם','🌊'],['דָּם','🩸']],
+ [['דָּג','🐟'],['חָג','🎉']],
+ [['לֶחֶם','🍞'],['גֶּשֶׁם','🌧️']],
+ [['נָחָשׁ','🐍'],['דְּבַשׁ','🍯']]
+];
+var RHW=[];
+RHS.forEach(function(set,i){set.forEach(function(a){RHW.push({w:a[0],pic:a[1],s:i});});});
+/* memory: find the pairs, a picture and its word */
+var MEM_PAIRS=4;
+function startMemory(){
+  var seen={},all=[];
+  WORDS.map(function(w){return {w:w.w,pic:w.pic};}).concat(L.map(function(t){return {w:t.word,pic:t.pic};})).forEach(function(x){
+    if(!seen[x.w]&&!seen[x.pic]&&lettersOf(x.w).length<=4){seen[x.w]=seen[x.pic]=1;all.push(x);}
+  });
+  var ch=shuffle(all).slice(0,MEM_PAIRS),cards=[];
+  ch.forEach(function(x,i){cards.push({p:i,k:'pic',x:x,open:false,done:false},{p:i,k:'word',x:x,open:false,done:false});});
+  S.mode='memory';S.q=0;S.stars=0;
+  S.cur={cards:shuffle(cards),pairs:ch.length,a:-1,lock:false,miss:0,found:0};
+  S.screen='game';render();
+  try{if(location.hash!=='#play')location.hash='play';}catch(e){}
+}
+function tapMem(i){
+  var c=S.cur,d=c.cards[i];
+  if(!c||c.lock||d.open||d.done)return;
+  d.open=true;speak(d.x.w);
+  if(c.a<0){c.a=i;render();return;}
+  var e=c.cards[c.a];c.a=-1;
+  if(e.p===d.p&&e.k!==d.k){
+    d.done=e.done=true;d.open=e.open=false;c.found++;
+    /* a star for a pair found with at most two wrong flips since the last pair */
+    if(c.miss<=2){S.stars++;S.total++;save('total',S.total);}
+    c.miss=0;tone(GOOD);render();
+    var fb=document.getElementById('fb');if(fb){fb.className='fb heb';fb.textContent=pick(PRAISE);}
+    if(c.found>=c.pairs)setTimeout(function(){if(S.screen==='game'&&S.mode==='memory'&&S.cur===c){S.screen='end';render();tone(WIN);}},1500);
+  }else{
+    c.miss++;c.lock=true;tone(BAD);render();
+    var fb2=document.getElementById('fb');if(fb2){fb2.className='fb heb try';fb2.textContent=pick(OOPS);}
+    setTimeout(function(){e.open=d.open=false;c.lock=false;if(S.screen==='game'&&S.mode==='memory'&&S.cur===c)render();},1100);
+  }
+}
+function renderMemory(){
+  var c=S.cur;
+  var cards=c.cards.map(function(d,i){
+    var face=d.open||d.done;
+    var inner=face?(d.k==='pic'?'<span class="mp" aria-hidden="true">'+d.x.pic+'</span>':'<span class="mw heb">'+d.x.w+'</span>'):'<span class="mq" aria-hidden="true">⭐</span>';
+    return '<button class="mcard'+(face?' up':'')+(d.done?' done':'')+'" data-act="mcard" data-i="'+i+'" aria-label="'+(face?(d.k==='pic'?'תמונה':d.x.w):'קלף הפוך')+'"'+(d.done?' disabled':'')+'>'+inner+'</button>';
+  }).join('');
+  return '<div class="bar t-teal"><button class="round" data-act="home" aria-label="לדף הבית">'+HOME+'</button>'+
+    '<div class="dots" aria-label="נמצאו '+c.found+' זוגות מתוך '+c.pairs+'"><span dir="ltr">'+c.found+' / '+c.pairs+'</span></div>'+
+    '<div class="pill" aria-label="כוכבים בסיבוב">'+STAR+'<b>'+S.stars+'</b></div></div>'+
+    '<h2 class="q heb">מוֹצְאִים זוּגוֹת: תְּמוּנָה וּמִלָּה</h2>'+
+    '<div class="mgrid">'+cards+'</div>'+
+    '<p class="fb heb" id="fb" aria-live="polite"></p>';
+}
+
 /* ---------- stories: read a sentence, pick the missing word.
    To add a story: copy a block in STORIES. t = the sentence, {} marks the blank (a prefix like לַ or הַ goes right before it),
    a = the right word, w = two wrong words, f = how the filled word is written when the prefix changes its niqqud. */
@@ -837,6 +969,15 @@ function makeQ(){
     c={s:x,ans:x[1],opts:shuffle([x[1],x[2],x[3]])};
   }else if(m==='words'){
     c={w:x,opts:shuffle([x].concat(wordDistractors(x)))};
+  }else if(m==='twins'){
+    c={t:x,ans:byL[x.l],opts:shuffle(pick(twGroups(x.l)).map(function(l){return byL[l];}))};
+  }else if(m==='finals'){
+    var sp=finalSplit(x.w),oth=pick(Object.keys(FREG).filter(function(k){return k!==sp.fin;}));
+    c={w:x,pre:sp.pre,ans:sp.fin,opts:shuffle([sp.fin,FREG[sp.fin],oth])};
+  }else if(m==='rhyme'){
+    var ansW=pick(RHW.filter(function(y){return y.s===x.s&&y!==x;})),dd=[];
+    shuffle(RHW.filter(function(y){return y.s!==x.s;})).forEach(function(y){if(dd.length<2&&!dd.some(function(z){return z.s===y.s;}))dd.push(y);});
+    c={t:x,ans:ansW,opts:shuffle([ansW].concat(dd))};
   }else if(m==='missing'){
     var first=byL[x.f],ans={t:first,v:x.v},alt=x.v===SHVA?pick([PAT,KAM]):SHVA;
     c={w:x,t:first,v:x.v,ans:ans,opts:shuffle([ans,{t:first,v:alt}].concat(distractors(first,2).map(function(d){return {t:d,v:x.v};})))};
@@ -849,11 +990,14 @@ function autoSay(){
   if(!S.autoread)return;
   if(S.mode==='story')setTimeout(function(){speak(S.cur.sc.t.replace('{}',' ... '));},350);
   if(S.mode==='letters')setTimeout(function(){speak(S.cur.t.word);},250);
+  if(S.mode==='twins'||S.mode==='rhyme')setTimeout(function(){speak(S.cur.t.w);},250);
+  if(S.mode==='finals')setTimeout(function(){speak(S.cur.w.w);},250);
 }
 function sayPrompt(){
   var c=S.cur,m=S.mode;
   if(m==='letters')speak(c.t.word);
-  else if(m==='words'||m==='missing'||m==='build')speak(c.w.w);
+  else if(m==='words'||m==='missing'||m==='build'||m==='finals')speak(c.w.w);
+  else if(m==='twins'||m==='rhyme')speak(c.t.w);
   else if(m==='sent')speak(c.s[0]);
   else if(m==='story')speak(S.lock?storyFull(c.sc):c.sc.t.replace('{}',' ... '));
   else if(m==='niqqud')speak(VNAME[c.v]);
@@ -863,7 +1007,7 @@ function isRight(i){
   var c=S.cur,o=c.opts[i],m=S.mode;
   if(m==='niqqud')return o.v===c.v;
   if(m==='words')return o===c.w;
-  if(m==='missing'||m==='sent'||m==='story')return o===c.ans;
+  if(m==='missing'||m==='sent'||m==='story'||m==='twins'||m==='finals'||m==='rhyme')return o===c.ans;
   return o===c.t;
 }
 function answer(i,btn){
@@ -881,8 +1025,11 @@ function answer(i,btn){
     else if(S.mode==='sent'){speak(c.s[0]);}
     else if(S.mode==='story'){var se=document.getElementById('stsent');if(se)se.textContent=storyFull(c.sc);speak(storyFull(c.sc));}
     else if(S.mode==='missing'){var bl=document.querySelector('.blank');if(bl){bl.textContent=syl(c.t,c.v);bl.style.borderBottomColor='transparent';}speak(c.w.w);}
+    else if(S.mode==='twins'){btn.insertAdjacentHTML('beforeend','<span class="w heb">'+c.t.w+'</span>');speak(c.t.w);}
+    else if(S.mode==='finals'){var wd=document.querySelector('.prompt .word');if(wd)wd.textContent=c.w.w;speak(c.w.w);}
+    else if(S.mode==='rhyme'){speak(c.t.w+'. '+c.ans.w);}
     else{speak(c.t.name);}
-    setTimeout(next,S.mode==='story'?2600:1500);
+    setTimeout(next,S.mode==='story'?2600:S.mode==='rhyme'?2300:1500);
   }else{
     S.first=false;btn.classList.add('no');btn.disabled=true;
     tone(BAD);
@@ -1559,6 +1706,10 @@ function renderHome(){
       tile2('words','pink','a_capycrown.png','דָּג','קוֹרְאִים מִלִּים','קוראים ובוחרים מילה לתמונה')+
       tile2('missing','teal','','?קֵד','הֲבָרָה חֲסֵרָה','איזו הברה חסרה במילה?','<img class="stk stk-r" src="a_capysun.png" alt="">')+
       tile2('sent','purple','a_book.png','','קוֹרְאִים מִשְׁפָּט','קוראים משפט ובוחרים תמונה')+
+      tile2('memory','teal','','🃏','זִכָּרוֹן','מוצאים זוגות: תמונה ומילה','<span class="newtag">✨ חָדָשׁ</span>')+
+      tile2('twins','blue','','ט/ת','אוֹתִיּוֹת תְּאוֹמוֹת','ט או ת? כ או ק? שומעים ובוחרים','<span class="newtag">✨ חָדָשׁ</span>')+
+      tile2('finals','orange','','ם','אוֹתִיּוֹת סוֹפִיּוֹת','איזו אות באה בסוף המילה?','<span class="newtag">✨ חָדָשׁ</span>')+
+      tile2('rhyme','pink','','🎵','חֲרוּזִים','איזו מילה מתחרזת?','<span class="newtag">✨ חָדָשׁ</span>')+
       tile2('search','green','a_magnifier.png','','חִפּוּשׂ מִלִּים','מוצאים מילים בתוך לוח האותיות','<img class="stk stk-r stk-round" src="a_unimag.jpg" alt="">')+
       tile2('letters','blue','','שׁ','אוֹתִיּוֹת','באיזו אות מתחילה התמונה?','<img class="stk stk-l" src="a_capylie.png" alt="">')+
       tile2('color','pink','a_palette.png','','צוֹבְעִים לְפִי הֲבָרוֹת','צובעים ציורים ומתרגלים קריאה','<img class="stk stk-l stk-big" src="a_capyheart.png" alt="">',true)+
@@ -1569,6 +1720,7 @@ function renderHome(){
 }
 function renderGame(){
   if(S.mode==='search')return renderSearch();
+  if(S.mode==='memory')return renderMemory();
   if(S.mode==='story')return renderStory();
   if(S.mode==='color')return renderColor();
   var c=S.cur,m=MODES[S.mode],prompt,q,opts,cols,tip='';
@@ -1597,6 +1749,19 @@ function renderGame(){
     prompt='<div class="pic" aria-hidden="true">'+c.w.pic+'</div>';
     q='אֵיזוֹ מִלָּה מַתְאִימָה לַתְּמוּנָה?';cols=2;
     opts=c.opts.map(function(o,i){return '<button class="opt wordopt heb" data-act="ans" data-i="'+i+'">'+o.w+'</button>';}).join('');
+  }else if(S.mode==='twins'){
+    prompt='<div class="pic" role="img" aria-label="תמונה">'+c.t.pic+'</div>';
+    q='בְּאֵיזוֹ אוֹת מַתְחִילָה הַמִּלָּה?';cols=c.opts.length;
+    opts=c.opts.map(function(o,i){return '<button class="opt letter heb" data-act="ans" data-i="'+i+'" aria-label="'+o.name+'">'+syl(o,'')+'</button>';}).join('');
+  }else if(S.mode==='finals'){
+    prompt='<div class="pic" aria-hidden="true">'+c.w.pic+'</div><div class="word heb">'+c.pre+'<span class="blank">?</span></div>';
+    q='אֵיזוֹ אוֹת בָּאָה בְּסוֹף הַמִּלָּה?';cols=3;
+    opts=c.opts.map(function(o,i){return '<button class="opt letter heb" data-act="ans" data-i="'+i+'">'+o+'</button>';}).join('');
+    tip='<p class="tip heb">בְּסוֹף מִלָּה יֵשׁ אוֹתִיּוֹת מְיֻחָדוֹת: ם ן ץ ף ך</p>';
+  }else if(S.mode==='rhyme'){
+    prompt='<div class="pic" aria-hidden="true">'+c.t.pic+'</div><div class="word heb">'+c.t.w+'</div>';
+    q='אֵיזוֹ מִלָּה מִתְחָרֶזֶת עִם '+c.t.w+'?';cols=1;
+    opts=c.opts.map(function(o,i){return '<button class="opt rhopt" data-act="ans" data-i="'+i+'"><span class="rp" aria-hidden="true">'+o.pic+'</span><span class="rw heb">'+o.w+'</span></button>';}).join('');
   }else if(S.mode==='missing'){
     prompt='<div class="pic" aria-hidden="true">'+c.w.pic+'</div><div class="word heb"><span class="blank">?</span>'+c.w.rest+'</div>';
     q='אֵיזוֹ הֲבָרָה חֲסֵרָה?';cols=2;
@@ -1620,7 +1785,7 @@ function renderEnd(){
   for(var i=0;i<40;i++){
     conf+='<span style="left:'+(Math.random()*100).toFixed(1)+'%;background:'+pick(colors)+';animation-duration:'+(2.2+Math.random()*1.6).toFixed(2)+'s;animation-delay:'+(Math.random()*.8).toFixed(2)+'s"></span>';
   }
-  var NN=S.mode==='search'?S.cur.words.length:S.mode==='color'?S.cur.pal.length:S.mode==='story'?S.round.length:ROUND;var st='';for(var j=0;j<NN;j++)st+=j<S.stars?STAR:STAR_EMPTY;
+  var NN=S.mode==='memory'?S.cur.pairs:S.mode==='search'?S.cur.words.length:S.mode==='color'?S.cur.pal.length:S.mode==='story'?S.round.length:ROUND;var st='';for(var j=0;j<NN;j++)st+=j<S.stars?STAR:STAR_EMPTY;
   return '<div class="confetti" aria-hidden="true">'+conf+'</div>'+
     '<section class="end"><h1 class="heb">כָּל הַכָּבוֹד, שָׁקֵד!</h1><p class="shopnote heb">'+pick(CHEER)+'</p>'+
     '<div class="stars" aria-label="'+S.stars+' כוכבים מתוך '+NN+'">'+st+'</div>'+
@@ -1694,6 +1859,7 @@ $app.addEventListener('click',function(e){
   else if(a==='leave'){leaveGame();}
   else if(a==='ans'){if(document.getElementById('exitModal'))return;answer(+b.dataset.i,b);}
   else if(a==='piece'){if(document.getElementById('exitModal'))return;tapPiece(+b.dataset.i,b);}
+  else if(a==='mcard'){if(document.getElementById('exitModal'))return;tapMem(+b.dataset.i);}
   else if(a==='say'){sayPrompt();}
   else if(a==='pickc'){pickColor(+b.dataset.k);}
   else if(a==='pickstory'){startStory(b.dataset.id);}
