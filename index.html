@@ -376,6 +376,40 @@ body{overflow-x:clip}
 .spstep{width:54px;height:54px;border-radius:27px;display:flex;align-items:center;justify-content:center;font-size:28px;background:var(--card);border:3px solid var(--line);opacity:.5}
 .spstep.now{opacity:1;border-color:var(--purple);box-shadow:0 0 0 3px var(--purple-t)}
 .spstep.ok{opacity:1;background:#d7f3cf;border-color:#69db7c}
+.mile{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#ffd6ea,#e3d6fd 50%,#cdeff3);overflow:auto;padding:16px}
+.mbox{width:min(920px,100%);text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.mile h1{font-size:40px;margin:0;color:#4a2c7a}
+.dancers{display:flex;justify-content:center;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.dn{position:relative;width:min(21vw,170px);min-width:96px;display:flex;flex-direction:column;align-items:center;gap:4px;transform-origin:50% 100%;border-radius:24px;padding:6px}
+.dn img{width:100%;height:auto;max-height:34vh;object-fit:contain;filter:drop-shadow(0 6px 6px rgba(0,0,0,.18))}
+.dn .emo{font-size:84px;line-height:1.1}
+.dn .nm{font-size:18px;font-weight:800;color:#4a2c7a}
+.dn.talk{background:rgba(255,255,255,.7);box-shadow:0 0 0 4px #ffd23f}
+.dn.d0{animation:dance1 1.1s ease-in-out infinite}
+.dn.d1{animation:dance2 .9s ease-in-out infinite}
+.dn.d2{animation:dance3 1.3s ease-in-out infinite}
+.dn.d3{animation:dance1 1s ease-in-out infinite reverse}
+@keyframes dance1{0%,100%{transform:translateY(0) rotate(-7deg)}50%{transform:translateY(-26px) rotate(7deg)}}
+@keyframes dance2{0%,100%{transform:scale(1,1) rotate(5deg)}50%{transform:scale(1.08,.92) rotate(-5deg) translateY(-10px)}}
+@keyframes dance3{0%,100%{transform:translateX(-10px) rotate(-5deg)}50%{transform:translateX(10px) translateY(-18px) rotate(5deg)}}
+.mline{margin:0;min-height:2.6em;font-size:30px;font-weight:800;color:#4a2c7a;text-wrap:balance}
+@media (prefers-reduced-motion: reduce){.dn{animation:none!important}}
+/* tablets lying down: use the width, keep everything on one screen */
+@media (orientation:landscape) and (min-width:700px){
+  .app:has(.tiles2){max-width:1040px}
+  .app:has(.tiles2) .cover{max-width:620px;margin:-16px auto 0}
+  .tiles2{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .app:has(>.prompt){max-width:1040px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:28px;row-gap:14px;align-content:start}
+  .app:has(>.prompt)>.bar{grid-column:1/-1}
+  .app:has(>.prompt)>.prompt{grid-column:1;grid-row:2/7;align-self:stretch}
+  .app:has(>.prompt)>:not(.bar):not(.prompt){grid-column:2}
+  .app:has(.mgrid){max-width:760px}
+  .app:has(.gallery){max-width:900px}
+  .gallery{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (orientation:landscape) and (max-height:620px){
+  .mile h1{font-size:30px}.mline{font-size:24px}.dn img{max-height:30vh}
+}
 @media (prefers-reduced-motion: reduce){
   .sheet{animation:none}
   .opt.no,.ok{animation:none}
@@ -718,15 +752,20 @@ if('speechSynthesis' in window){
   try{window.speechSynthesis.onvoiceschanged=loadVoices;}catch(e){}
 }
 function useEnglish(){return S.voice==='en'||(S.voice==='auto'&&voicesKnown&&!heVoice);}
+var speakTimer=null;
 function speak(text){
-  if(!S.sound||!('speechSynthesis' in window))return;
+  if(!S.sound||!('speechSynthesis' in window)||!text)return;
   try{
-    window.speechSynthesis.cancel();
+    var ss=window.speechSynthesis;
     var en=useEnglish()&&EN[text];
     var u=new SpeechSynthesisUtterance(en||text);
     if(en){u.lang='en-US';u.rate=0.8;if(enVoice)u.voice=enVoice;}
     else{u.lang='he-IL';u.rate=0.75;if(heVoice)u.voice=heVoice;}
-    window.speechSynthesis.speak(u);
+    var go=function(){try{ss.speak(u);try{ss.resume();}catch(_){}}catch(_){}};
+    clearTimeout(speakTimer);
+    /* Chrome drops a sentence that starts right after cancel(), so wait a moment */
+    if(ss.speaking||ss.pending||ss.paused){ss.cancel();speakTimer=setTimeout(go,120);}
+    else go();
   }catch(e){}
 }
 
@@ -890,6 +929,119 @@ function renderMemory(){
     '<p class="fb heb" id="fb" aria-live="polite"></p>';
 }
 
+/* ---------- milestone: every 100 stars the four friends dance for Shaked ---------- */
+var DOLL_ART={unicorn:{crop:[218,6,462,570]},capybara:{crop:[824,0,384,557]},dumpling:{crop:[266,594,451,414]},labubu:{crop:[964,507,364,517]}};
+var dollsReady=false,dollsLoading=false,dollsCb=null;
+function cutCharacters(sheet) {
+      Object.entries(DOLL_ART).forEach(([key, art]) => {
+        const [cx, cy, cw, ch] = art.crop;
+        const cv = document.createElement('canvas');
+        cv.width = cw;
+        cv.height = ch;
+        const c = cv.getContext('2d');
+        c.drawImage(sheet, cx, cy, cw, ch, 0, 0, cw, ch);
+        if (key === 'capybara' || key === 'labubu') {
+          try {
+            const data = c.getImageData(0, 0, cw, ch);
+            const d = data.data;
+            // seam where they touch (x 1030-1309, y 485-564): 1 = capybara, 0 = labubu, run-length coded
+            const SEAM = [0,170,110,169,111,169,111,168,112,167,113,167,113,166,114,166,114,166,114,165,115,165,115,164,116,163,117,162,118,162,118,161,119,161,119,160,120,159,121,158,122,157,123,157,123,156,124,155,125,155,125,154,126,153,127,87,27,37,129,87,31,31,131,87,34,27,132,87,34,27,132,82,39,26,133,82,43,21,134,79,46,19,136,79,46,18,137,78,53,11,138,75,56,10,139,74,57,9,140,74,57,6,143,73,58,5,144,70,210,70,210,70,210,70,210,70,210,67,213,67,213,66,214,65,215,65,215,64,216,64,216,64,216,64,216,62,220,59,223,57,224,56,225,55,228,48,234,46,235,45,236,44,237,43,238,41,241,39,242,38,244,33,249,30,253,25,258,20,266,12,2474];
+            const seamBits = new Uint8Array(280 * 80);
+            let pos = 0;
+            SEAM.forEach((run, i) => { if (i % 2) seamBits.fill(1, pos, pos + run); pos += run; });
+            for (let y = 0; y < ch; y++) {
+              const gy = y + cy;
+              if (gy < 485 || gy > 564) continue;
+              for (let x = 0; x < cw; x++) {
+                const gx = x + cx;
+                if (gx < 1030 || gx > 1309) continue;
+                const isCapy = seamBits[(gy - 485) * 280 + (gx - 1030)] === 1;
+                if (key === 'capybara' ? !isCapy : isCapy) d[(y * cw + x) * 4 + 3] = 0;
+              }
+            }
+            // keep only the piece connected to the middle of the character (drops bits of the neighbour)
+            const keep = new Uint8Array(cw * ch);
+            const stack = [((ch >> 1) * cw) + (cw >> 1)];
+            keep[stack[0]] = 1;
+            while (stack.length) {
+              const p = stack.pop();
+              const px = p % cw;
+              const py = (p - px) / cw;
+              const nb = [px > 0 ? p - 1 : -1, px < cw - 1 ? p + 1 : -1, py > 0 ? p - cw : -1, py < ch - 1 ? p + cw : -1];
+              for (const q of nb) {
+                if (q >= 0 && !keep[q] && d[q * 4 + 3] > 20) { keep[q] = 1; stack.push(q); }
+              }
+            }
+            for (let p = 0; p < cw * ch; p++) if (!keep[p]) d[p * 4 + 3] = 0;
+            c.putImageData(data, 0, 0);
+          } catch (e) { /* drawing still works without the fix */ }
+        }
+        art.img = cv;
+        art.ready = true;
+        try {
+          const url = cv.toDataURL('image/png');
+          art.thumb = url;
+          document.querySelectorAll(`img.chip-av[data-char="${key}"]`).forEach((im) => { im.src = url; });
+        } catch (e) {}
+      });
+      dollsReady = true;
+      if (dollsCb) { const f = dollsCb; dollsCb = null; f(); }
+    }
+function loadDolls(cb){
+  if(dollsReady){cb();return;}
+  dollsCb=cb;
+  if(dollsLoading)return;
+  dollsLoading=true;
+  var im=new Image();
+  im.onload=function(){try{cutCharacters(im);}catch(e){dollsReady=true;if(dollsCb){var f=dollsCb;dollsCb=null;f();}}};
+  im.onerror=function(){dollsReady=true;if(dollsCb){var f=dollsCb;dollsCb=null;f();}};
+  im.src='1000128515.png';
+}
+var MILE_LINES=['שָׁקֵד, אַתְּ הַיַּלְדָּה הַנִּפְלָאָה בְּיוֹתֵר!','כֵּן כֵּן! הַיַּלְדָּה הַנִּפְלָאָה בְּיוֹתֵר!','וְגַם הַכִּי מְתוּקָה! שָׁקֵד הַנִּפְלָאָה!','אֲנִי רוֹקֶדֶת בִּשְׁבִילֵךְ, הַיַּלְדָּה הַנִּפְלָאָה בְּיוֹתֵר!'];
+var MILE_EN=['Sha-ked, at ha-yal-dah ha-nif-la-ah beh-yo-ter!','Ken ken! Ha-yal-dah ha-nif-la-ah beh-yo-ter!','Ve-gam ha-kee meh-too-kah! Sha-ked ha-nif-la-ah!','Ah-nee ro-keh-det bish-vee-lech, ha-yal-dah ha-nif-la-ah beh-yo-ter!'];
+MILE_LINES.forEach(function(t,i){EN[t]=MILE_EN[i];});
+var MILE_WHO=[['unicorn','🦄','חַד־קֶרֶן'],['labubu','🐰','לַבּוּבּוּ'],['dumpling','🥟','דַּמְפְּלִינְג'],['capybara','🐹','קָפִּיבָּרָה']];
+function checkMilestone(){
+  if(S.screen==='game'||S.mileOpen)return;
+  var n=Math.floor(S.total/100);
+  if(n>load('mile',0)){save('mile',n);showMilestone(n*100);}
+}
+function showMilestone(stars){
+  if(S.mileOpen)return;
+  S.mileOpen=true;
+  loadDolls(function(){
+    var colors=['var(--blue)','var(--orange)','var(--green)','var(--purple)','var(--star)'],conf='';
+    for(var i=0;i<40;i++)conf+='<span style="left:'+(Math.random()*100).toFixed(1)+'%;background:'+pick(colors)+';animation-duration:'+(2.2+Math.random()*1.6).toFixed(2)+'s;animation-delay:'+(Math.random()*.8).toFixed(2)+'s"></span>';
+    var dn=MILE_WHO.map(function(d,i){
+      var art=DOLL_ART[d[0]];
+      var pic=art&&art.thumb?'<img src="'+art.thumb+'" alt="'+d[2]+'">':'<span class="emo" aria-hidden="true">'+d[1]+'</span>';
+      return '<div class="dn d'+i+'" data-i="'+i+'">'+pic+'<span class="nm heb">'+d[2]+'</span></div>';
+    }).join('');
+    var el=document.createElement('div');
+    el.className='mile';el.id='mile';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');
+    el.innerHTML='<div class="confetti" aria-hidden="true">'+conf+'</div><div class="mbox"><h1 class="heb">'+stars+' כּוֹכָבִים! 🎉</h1>'+
+      '<div class="dancers">'+dn+'</div><p class="mline heb" id="mline" aria-live="polite">'+MILE_LINES[0]+'</p>'+
+      '<div class="row"><button class="round" id="milesay" aria-label="להקשיב שוב">'+SPK+'</button><button class="btn primary heb" id="mileclose">תּוֹדָה! 💖</button></div></div>';
+    document.body.appendChild(el);
+    var run=0;
+    function line(i){
+      if(!S.mileOpen||run!==el._run)return;
+      var all=el.querySelectorAll('.dn');for(var k=0;k<all.length;k++)all[k].classList.toggle('talk',k===i);
+      var ml=document.getElementById('mline');if(ml)ml.textContent=MILE_LINES[i];
+      speakJoin([MILE_LINES[i]]);
+      if(i+1<MILE_LINES.length)whenQuiet(function(){line(i+1);},1500);
+      else whenQuiet(function(){var a2=el.querySelectorAll('.dn');for(var k2=0;k2<a2.length;k2++)a2[k2].classList.remove('talk');},1500);
+    }
+    function start(){run++;el._run=run;setTimeout(function(){line(0);},700);}
+    el._run=0;
+    document.getElementById('milesay').addEventListener('click',start);
+    document.getElementById('mileclose').addEventListener('click',function(){
+      S.mileOpen=false;el._run=-1;try{window.speechSynthesis&&window.speechSynthesis.cancel();}catch(e){}
+      el.remove();
+    });
+    tone(WIN);start();
+  });
+}
 /* ---------- stories: read a sentence, pick the missing word.
    To add a story: copy a block in STORIES. t = the sentence, {} marks the blank (a prefix like לַ or הַ goes right before it),
    a = the right word, w = two wrong words, f = how the filled word is written when the prefix changes its niqqud. */
@@ -1052,10 +1204,8 @@ function makeQ(){
 }
 function autoSay(){
   if(!S.autoread)return;
-  if(S.mode==='story')setTimeout(function(){speak(S.cur.sc.t.replace('{}',' ... '));},350);
-  if(S.mode==='letters')setTimeout(function(){speak(S.cur.t.word);},250);
-  if(S.mode==='twins'||S.mode==='rhyme')setTimeout(function(){speak(S.cur.t.w);},250);
-  if(S.mode==='finals')setTimeout(function(){speak(S.cur.w.w);},250);
+  var m=S.mode,q=S.q;
+  setTimeout(function(){if(S.screen==='game'&&S.mode===m&&S.q===q&&!S.lock&&!document.getElementById('exitModal'))sayPrompt();},500);
 }
 function sayPrompt(){
   var c=S.cur,m=S.mode;
@@ -1909,6 +2059,7 @@ function render(){
   if(S.screen==='game'&&S.mode==='color')drawColor();
   if(S.screen==='gallery')drawThumbs();
   if(S.screen==='spa')hookSpa();
+  checkMilestone();
 }
 /* a speaker button next to the praise or hint, to hear it again */
 function addFbSpeaker(){
