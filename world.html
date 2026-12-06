@@ -1589,6 +1589,25 @@
       el.classList.add('show');
       ShakedSound.play('success');
       document.getElementById(onUse ? 'cel-use' : 'cel-ok').focus();
+      readCelebration(`${title} ${sub}`);
+    }
+    /* read the celebration text aloud, after the word that was just read finishes */
+    let celebrateReadTimer = null;
+    function readCelebration(text) {
+      const clean = String(text).replace(/[\p{Extended_Pictographic}‍️]/gu, '').replace(/\s+/g, ' ').trim();
+      if (!clean) return;
+      clearTimeout(celebrateReadTimer);
+      const started = Date.now();
+      const tryRead = () => {
+        if (!document.getElementById('celebrate').classList.contains('show')) return;
+        const ss = window.speechSynthesis;
+        if (ss && (ss.speaking || ss.pending) && Date.now() - started < 2500) {
+          celebrateReadTimer = setTimeout(tryRead, 150);
+          return;
+        }
+        ShakedSound.speak(clean, 'he-IL', 0.92);
+      };
+      celebrateReadTimer = setTimeout(tryRead, 400);
     }
     document.getElementById('cel-ok').addEventListener('click', () => {
       document.getElementById('celebrate').classList.remove('show');

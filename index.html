@@ -1421,11 +1421,11 @@ function paintComp(k){
   if(c.selC===null){tone(BAD);fb.className='fb heb try';fb.textContent='קֹדֶם בּוֹחֲרִים צֶבַע לְמַטָּה';return;}
   if(o.k!==c.selC){c.miss=c.miss||{};c.miss[c.selC]=true;tone(BAD);fb.className='fb heb try';fb.textContent='לֹא מַתְאִים, נְנַסֶּה שׁוּב';return;}
   o.filled=true;tone([[880,0,.06]]);saveColorProg();
-  if(colorDone(c.selC)){if(!(c.miss&&c.miss[c.selC])){S.stars++;S.total++;save('total',S.total);}tone(GOOD);c.selC=null;render();var f2=document.getElementById('fb');f2.className='fb heb';f2.textContent=pick(PRAISE);}
+  if(colorDone(c.selC)){if(!(c.miss&&c.miss[c.selC])){S.stars++;S.total++;save('total',S.total);}tone(GOOD);c.selC=null;render();var f2=document.getElementById('fb');f2.className='fb heb';f2.textContent=pick(PRAISE);speak(f2.textContent);}
   else{drawColor();var cnt=colorCount(),dl=document.querySelector('.bar .dots');if(dl)dl.textContent=cnt[0]+' / '+cnt[1];fb.textContent='';}
   if(c.reg.comps.every(function(q){return q.filled;})){
     var dn=load('cdone',[]);if(dn.indexOf(c.idx)<0){dn.push(c.idx);save('cdone',dn);}save('cp'+c.idx,null);save('cpct'+c.idx,0);
-    tone(WIN);var f3=document.getElementById('fb');f3.className='fb heb';f3.textContent='אֵיזוֹ תְּמוּנָה יָפָה! '+c.pic.name;
+    tone(WIN);var f3=document.getElementById('fb');f3.className='fb heb';f3.textContent='אֵיזוֹ תְּמוּנָה יָפָה! '+c.pic.name;speak(f3.textContent);
     setTimeout(function(){if(S.screen==='game'&&S.mode==='color'){S.screen='end';render();}},2600);
   }
 }
