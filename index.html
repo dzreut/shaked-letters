@@ -137,6 +137,8 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .tip{margin:0;text-align:center;font-size:17px;color:var(--muted);line-height:1.5}
 .fb{margin:0;min-height:40px;text-align:center;font-size:28px;font-weight:800;color:var(--green)}
 .fb.try{color:var(--orange)}
+.fb .fbsay{display:inline-flex;width:40px;height:40px;border-radius:20px;margin-inline-start:10px;vertical-align:middle;background:var(--card);border:2px solid var(--line);align-items:center;justify-content:center}
+.fb .fbsay svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 @keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
 .ok{animation:pop .35s}
@@ -635,7 +637,7 @@ function tapPiece(i,btn){
       var pill=document.querySelector('.bar .pill b');if(pill)pill.textContent=S.stars;
       tone(GOOD);fb.className='fb heb';fb.textContent=pick(PRAISE);
       speakWin(c.w.w);
-      advance(1400);
+      advance(2600);
     }else{tone([[880,0,.09]]);fb.textContent='';}
   }else{
     S.first=false;
@@ -870,7 +872,7 @@ function tapMem(i){
   }else{
     c.miss++;c.lock=true;tone(BAD);render();
     var fb2=document.getElementById('fb');if(fb2){fb2.className='fb heb try';fb2.textContent=pick(OOPS);speakWin(d.x.w);}
-    setTimeout(function(){e.open=d.open=false;c.lock=false;if(S.screen==='game'&&S.mode==='memory'&&S.cur===c)render();},1100);
+    setTimeout(function(){e.open=d.open=false;c.lock=false;if(S.screen==='game'&&S.mode==='memory'&&S.cur===c)render();},1900);
   }
 }
 function renderMemory(){
@@ -1091,7 +1093,7 @@ function answer(i,btn){
     else if(S.mode==='finals'){var wd=document.querySelector('.prompt .word');if(wd)wd.textContent=c.w.w;speakWin(c.w.w);}
     else if(S.mode==='rhyme'){speakJoin([c.t.w,c.ans.w,fbText()]);}
     else{speakWin(c.t.name);}
-    advance(S.mode==='story'?2200:S.mode==='rhyme'?1800:1300);
+    advance(S.mode==='story'?3500:S.mode==='rhyme'?3000:2600);
   }else{
     S.first=false;btn.classList.add('no');btn.disabled=true;
     tone(BAD);
@@ -1908,6 +1910,15 @@ function render(){
   if(S.screen==='gallery')drawThumbs();
   if(S.screen==='spa')hookSpa();
 }
+/* a speaker button next to the praise or hint, to hear it again */
+function addFbSpeaker(){
+  var f=document.getElementById('fb');if(!f)return;
+  var has=Array.prototype.some.call(f.childNodes,function(n){return n.nodeType===3&&n.textContent.trim();});
+  var b=f.querySelector('.fbsay');
+  if(has&&!b)f.insertAdjacentHTML('beforeend','<button class="fbsay" data-act="fbsay" aria-label="להקשיב שוב">'+SPK+'</button>');
+  else if(!has&&b)b.remove();
+}
+try{new MutationObserver(addFbSpeaker).observe($app,{childList:true,subtree:true,characterData:true});}catch(e){}
 function go(screen){if(S.en&&screen==='home'){location.href='world.html#english';return;}S.screen=screen;render();window.scrollTo(0,0);}
 
 $app.addEventListener('click',function(e){
@@ -1924,6 +1935,7 @@ $app.addEventListener('click',function(e){
   else if(a==='ans'){if(document.getElementById('exitModal'))return;answer(+b.dataset.i,b);}
   else if(a==='piece'){if(document.getElementById('exitModal'))return;tapPiece(+b.dataset.i,b);}
   else if(a==='mcard'){if(document.getElementById('exitModal'))return;tapMem(+b.dataset.i);}
+  else if(a==='fbsay'){var ft=fbText();if(ft)speak(ft);}
   else if(a==='say'){sayPrompt();}
   else if(a==='pickc'){pickColor(+b.dataset.k);}
   else if(a==='pickstory'){startStory(b.dataset.id);}
