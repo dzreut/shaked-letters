@@ -414,10 +414,46 @@ var L=[
  {l:'ת',d:1,name:'תָּו',word:'תַּפּוּחַ',pic:'🍎'}
 ];
 var ROUND=10;
-var PRAISE=['כָּל הַכָּבוֹד!','יוֹפִי!','מְצֻיָּן!','נֶהְדָּר!','וָאוּ!','מְעֻלֶּה!',
- 'בּוּל! 🎯','אַלּוּפָה! 🏆','הַקָּפִּיבָּרָה רוֹקֶדֶת מֵרֹב שִׂמְחָה! 💃','חַד-הַקֶּרֶן מוֹחֵא כַּפַּיִם! 👏','נָכוֹן! אֲפִלּוּ הַדְּרָקוֹן מְחַיֵּךְ 🐉'];
-var OOPS=['אוּפְּס! נְנַסֶּה שׁוּב','כִּמְעַט! הַקָּפִּיבָּרָה מְגָרֶדֶת בָּרֹאשׁ 🤔','לֹא נוֹרָא, גַּם אַבִּירִים מְפַסְפְסִים 🗡️','הִמְ... עוֹד נִסָּיוֹן אֶחָד!','הֶחָתוּל אוֹמֵר: מְיָאוּ, נַסִּי שׁוּב 🐱'];
+var PRAISE=['כָּל הַכָּבוֹד!','יוֹפִי!','מְצֻיָּן!','נֶהְדָּר!','וָאוּ!','מְעֻלֶּה!','בּוּל! 🎯','אַלּוּפָה! 🏆',
+ 'הַקָּפִּיבָּרָה רוֹקֶדֶת סַמְבָּה! 💃',
+ 'חַד־הַקֶּרֶן מוֹחֵא כַּפַּיִם וְנִתְקָע בַּתִּקְרָה! 🦄',
+ 'הַדְּרָקוֹן הִתְעַטֵּשׁ וְהִדְלִיק אֶת כָּל הַנֵּרוֹת! 🐉',
+ 'נָדָב בְּהֶלֵּם! אֵיךְ אַתְּ יוֹדַעַת הַכֹּל? 😲',
+ 'הַלַּבּוּבּוּ צוֹחֵק כָּל כָּךְ שֶׁנָּפַל מֵהַכִּסֵּא! 🤣',
+ 'הַקָּפִּיבָּרָה מִלְּאָה אֶת הַכִּיס בְּכוֹכָבִים! ⭐',
+ 'אַתְּ גְּאוֹנָה! אֲפִלּוּ הֶחָתוּל מְחַיֵּךְ! 😸',
+ 'הַקּוֹף קָפַץ מִשִּׂמְחָה וְתָפַס בָּנָנָה! 🐵',
+ 'בּוּם! הָיָה פִּיצּוּץ שֶׁל גְּאוֹנוּת! 💥',
+ 'הַפִּיל אוֹמֵר: זֶה פִּילְאִי! 🐘',
+ 'הַצָּב רָץ מֵהִתְרַגְּשׁוּת, בְּעֶצֶם מִתְגַּלְגֵּל! 🐢',
+ 'הַדַּמְפְּלִינְג מִתְגַּלְגֵּל מִשִּׂמְחָה! 🥟',
+ 'הַדֹּב עָשָׂה סַלְטָה בַּיַּעַר! 🐻',
+ 'הַמִּטְרִיָּה נִפְתְּחָה מֵרֹב שִׂמְחָה! ☂️'];
+var OOPS=['אוּפְּס! נְנַסֶּה שׁוּב','כִּמְעַט! הַקָּפִּיבָּרָה מְגָרֶדֶת בָּרֹאשׁ 🤔','לֹא נוֹרָא, גַּם אַבִּירִים מְפַסְפְסִים 🗡️',
+ 'הֶחָתוּל אוֹמֵר: מְיָאוּ, נַסִּי שׁוּב 🐱',
+ 'הַדְּרָקוֹן עָשָׂה אַטְשִׁי! נַסִּי עוֹד פַּעַם 🤧',
+ 'חַד־הַקֶּרֶן הִתְבַּלְבֵּל וְהָלַךְ אָחוֹרָה 🦄',
+ 'הַקּוֹף גֵּרֵד בָּרֹאשׁ וְנָפְלָה לוֹ בָּנָנָה 🐵',
+ 'הַלַּבּוּבּוּ אוֹמֵר: לֹא זֶה, אֲבָל כִּמְעַט! 😜',
+ 'הַצָּב אוֹמֵר: לְאַט לְאַט, אֶפְשָׁר עוֹד פַּעַם 🐢',
+ 'נָדָב אוֹמֵר: גַּם אֲנִי טָעִיתִי פַּעַם! 😅',
+ 'הַקָּפִּיבָּרָה נִרְדְּמָה לֶרֶגַע. נַסִּי שׁוּב! 😴',
+ 'אוֹי אוֹי אוֹי! הַמִּלָּה הִסְתַּתְּרָה, נַסִּי לִמְצֹא 🙈'];
 var CHEER=['אַתְּ אַלּוּפָה שֶׁל קְרִיאָה!','הַדְּרָקוֹן הִתְעַטֵּשׁ מֵרֹב הִתְרַגְּשׁוּת!','נָדָב אוֹמֵר: וָאוּ, אֵיזוֹ אַחוֹת!','הַקָּפִּיבָּרָה עָשְׂתָה גַּלְגַּל מִשִּׂמְחָה!'];
+/* read the feedback sentence aloud: the word first, then the praise or the funny hint */
+function plainSay(t){return String(t).replace(/[\u{1F000}-\u{1FFFF}\u2600-\u27BF\uFE0F\u200D]/gu,'').replace(/\s+/g,' ').trim();}
+function fbText(){var f=document.getElementById('fb');return f&&!useEnglish()?plainSay(f.textContent):'';}
+function speakWin(t){var m=fbText();speak(m?t+'. '+m:t);}
+function speakFb(){var m=fbText();if(m)speak(m);}
+/* go on only after the voice has finished, so the next question does not cut it off */
+function whenQuiet(fn,min){
+  var t0=Date.now();
+  (function chk(){
+    var ss=window.speechSynthesis,busy=S.sound&&ss&&(ss.speaking||ss.pending),el=Date.now()-t0;
+    if(el>=min&&(!busy||el>8000))fn();else setTimeout(chk,150);
+  })();
+}
+function advance(min){var q0=S.q,m0=S.mode;whenQuiet(function(){if(S.screen==='game'&&S.q===q0&&S.mode===m0)next();},min);}
 var MODES={
   letters:{c:'blue',title:'אוֹתִיּוֹת'},
   niqqud:{c:'orange',title:'פַּתָּח וְקָמָץ'},
@@ -575,13 +611,13 @@ function tapPiece(i,btn){
       if(S.first){S.stars++;S.total++;save('total',S.total);}
       var pill=document.querySelector('.bar .pill b');if(pill)pill.textContent=S.stars;
       tone(GOOD);fb.className='fb heb';fb.textContent=pick(PRAISE);
-      speak(c.w.w);
-      setTimeout(next,1800);
+      speakWin(c.w.w);
+      advance(1400);
     }else{tone([[880,0,.09]]);fb.textContent='';}
   }else{
     S.first=false;
     btn.classList.remove('no');void btn.offsetWidth;btn.classList.add('no');
-    tone(BAD);fb.className='fb heb try';fb.textContent=pick(OOPS);
+    tone(BAD);fb.className='fb heb try';fb.textContent=pick(OOPS);speakFb();
   }
 }
 function lettersOf(s){return s.replace(/[^א-ת]/g,'').replace(/ך/g,'כ').replace(/ם/g,'מ').replace(/ן/g,'נ').replace(/ף/g,'פ').replace(/ץ/g,'צ');}
@@ -795,19 +831,19 @@ function startMemory(){
 function tapMem(i){
   var c=S.cur,d=c.cards[i];
   if(!c||c.lock||d.open||d.done)return;
-  d.open=true;speak(d.x.w);
-  if(c.a<0){c.a=i;render();return;}
+  d.open=true;
+  if(c.a<0){c.a=i;speak(d.x.w);render();return;}
   var e=c.cards[c.a];c.a=-1;
   if(e.p===d.p&&e.k!==d.k){
     d.done=e.done=true;d.open=e.open=false;c.found++;
     /* a star for a pair found with at most two wrong flips since the last pair */
     if(c.miss<=2){S.stars++;S.total++;save('total',S.total);}
     c.miss=0;tone(GOOD);render();
-    var fb=document.getElementById('fb');if(fb){fb.className='fb heb';fb.textContent=pick(PRAISE);}
+    var fb=document.getElementById('fb');if(fb){fb.className='fb heb';fb.textContent=pick(PRAISE);speakWin(d.x.w);}
     if(c.found>=c.pairs)setTimeout(function(){if(S.screen==='game'&&S.mode==='memory'&&S.cur===c){S.screen='end';render();tone(WIN);}},1500);
   }else{
     c.miss++;c.lock=true;tone(BAD);render();
-    var fb2=document.getElementById('fb');if(fb2){fb2.className='fb heb try';fb2.textContent=pick(OOPS);}
+    var fb2=document.getElementById('fb');if(fb2){fb2.className='fb heb try';fb2.textContent=pick(OOPS);speakWin(d.x.w);}
     setTimeout(function(){e.open=d.open=false;c.lock=false;if(S.screen==='game'&&S.mode==='memory'&&S.cur===c)render();},1100);
   }
 }
@@ -1019,21 +1055,21 @@ function answer(i,btn){
     var pill=document.querySelector('.bar .pill b');if(pill)pill.textContent=S.stars;
     tone(GOOD);
     fb.className='fb heb';fb.textContent=pick(PRAISE);
-    if(S.mode==='syll'){btn.insertAdjacentHTML('beforeend','<span class="w heb">'+c.t.word+'</span>');speak(c.t.word);}
-    else if(S.mode==='niqqud'){speak(soundOf(c.t,c.v));}
-    else if(S.mode==='words'){speak(c.w.w);}
-    else if(S.mode==='sent'){speak(c.s[0]);}
-    else if(S.mode==='story'){var se=document.getElementById('stsent');if(se)se.textContent=storyFull(c.sc);speak(storyFull(c.sc));}
-    else if(S.mode==='missing'){var bl=document.querySelector('.blank');if(bl){bl.textContent=syl(c.t,c.v);bl.style.borderBottomColor='transparent';}speak(c.w.w);}
-    else if(S.mode==='twins'){btn.insertAdjacentHTML('beforeend','<span class="w heb">'+c.t.w+'</span>');speak(c.t.w);}
-    else if(S.mode==='finals'){var wd=document.querySelector('.prompt .word');if(wd)wd.textContent=c.w.w;speak(c.w.w);}
-    else if(S.mode==='rhyme'){speak(c.t.w+'. '+c.ans.w);}
-    else{speak(c.t.name);}
-    setTimeout(next,S.mode==='story'?2600:S.mode==='rhyme'?2300:1500);
+    if(S.mode==='syll'){btn.insertAdjacentHTML('beforeend','<span class="w heb">'+c.t.word+'</span>');speakWin(c.t.word);}
+    else if(S.mode==='niqqud'){speakWin(soundOf(c.t,c.v));}
+    else if(S.mode==='words'){speakWin(c.w.w);}
+    else if(S.mode==='sent'){speakWin(c.s[0]);}
+    else if(S.mode==='story'){var se=document.getElementById('stsent');if(se)se.textContent=storyFull(c.sc);speakWin(storyFull(c.sc));}
+    else if(S.mode==='missing'){var bl=document.querySelector('.blank');if(bl){bl.textContent=syl(c.t,c.v);bl.style.borderBottomColor='transparent';}speakWin(c.w.w);}
+    else if(S.mode==='twins'){btn.insertAdjacentHTML('beforeend','<span class="w heb">'+c.t.w+'</span>');speakWin(c.t.w);}
+    else if(S.mode==='finals'){var wd=document.querySelector('.prompt .word');if(wd)wd.textContent=c.w.w;speakWin(c.w.w);}
+    else if(S.mode==='rhyme'){speakWin(c.t.w+'. '+c.ans.w);}
+    else{speakWin(c.t.name);}
+    advance(S.mode==='story'?2200:S.mode==='rhyme'?1800:1300);
   }else{
     S.first=false;btn.classList.add('no');btn.disabled=true;
     tone(BAD);
-    fb.className='fb heb try';fb.textContent=pick(OOPS);
+    fb.className='fb heb try';fb.textContent=pick(OOPS);speakFb();
   }
 }
 function next(){
@@ -1565,10 +1601,10 @@ function pickColor(k){S.cur.selC=k;render();}
 function paintComp(k){
   var c=S.cur,o=c.reg.comps[k],fb=document.getElementById('fb');
   if(o.filled)return;
-  if(c.selC===null){tone(BAD);fb.className='fb heb try';fb.textContent='קֹדֶם בּוֹחֲרִים צֶבַע לְמַטָּה';return;}
-  if(o.k!==c.selC){c.miss=c.miss||{};c.miss[c.selC]=true;tone(BAD);fb.className='fb heb try';fb.textContent='לֹא מַתְאִים, נְנַסֶּה שׁוּב';return;}
+  if(c.selC===null){tone(BAD);fb.className='fb heb try';fb.textContent='קֹדֶם בּוֹחֲרִים צֶבַע לְמַטָּה';speakFb();return;}
+  if(o.k!==c.selC){c.miss=c.miss||{};c.miss[c.selC]=true;tone(BAD);fb.className='fb heb try';fb.textContent=pick(OOPS);speakFb();return;}
   o.filled=true;tone([[880,0,.06]]);saveColorProg();
-  if(colorDone(c.selC)){if(!(c.miss&&c.miss[c.selC])){S.stars++;S.total++;save('total',S.total);}tone(GOOD);c.selC=null;render();var f2=document.getElementById('fb');f2.className='fb heb';f2.textContent=pick(PRAISE);speak(f2.textContent);}
+  if(colorDone(c.selC)){if(!(c.miss&&c.miss[c.selC])){S.stars++;S.total++;save('total',S.total);}tone(GOOD);c.selC=null;render();var f2=document.getElementById('fb');f2.className='fb heb';f2.textContent=pick(PRAISE);speakFb();}
   else{drawColor();var cnt=colorCount(),dl=document.querySelector('.bar .dots');if(dl)dl.textContent=cnt[0]+' / '+cnt[1];fb.textContent='';}
   if(c.reg.comps.every(function(q){return q.filled;})){
     var dn=load('cdone',[]);if(dn.indexOf(c.idx)<0){dn.push(c.idx);save('cdone',dn);}save('cp'+c.idx,null);save('cpct'+c.idx,0);
@@ -1656,11 +1692,11 @@ function wsTry(a,b){
     hit.found=true;if(!hit.peeked){S.stars++;S.total++;save('total',S.total);}
     tone(GOOD);render();
     var fb=document.getElementById('fb');fb.className='fb heb';fb.textContent=pick(PRAISE)+' '+hit.pic;
-    speak(hit.w);
+    speakWin(hit.w);
     if(c.words.every(function(w){return w.found;}))setTimeout(function(){if(S.screen==='game'&&S.mode==='search'){S.screen='end';render();tone(WIN);}},1600);
   }else{
     tone(BAD);render();
-    var fb2=document.getElementById('fb');fb2.className='fb heb try';fb2.textContent='נְנַסֶּה שׁוּב';
+    var fb2=document.getElementById('fb');fb2.className='fb heb try';fb2.textContent=pick(OOPS);speakFb();
     [a,b].forEach(function(x){var el=document.querySelector('.cell[data-r="'+x[0]+'"][data-c="'+x[1]+'"]');if(el)el.classList.add('no');});
   }
 }
@@ -1786,8 +1822,10 @@ function renderEnd(){
     conf+='<span style="left:'+(Math.random()*100).toFixed(1)+'%;background:'+pick(colors)+';animation-duration:'+(2.2+Math.random()*1.6).toFixed(2)+'s;animation-delay:'+(Math.random()*.8).toFixed(2)+'s"></span>';
   }
   var NN=S.mode==='memory'?S.cur.pairs:S.mode==='search'?S.cur.words.length:S.mode==='color'?S.cur.pal.length:S.mode==='story'?S.round.length:ROUND;var st='';for(var j=0;j<NN;j++)st+=j<S.stars?STAR:STAR_EMPTY;
+  var cheer=pick(CHEER);
+  setTimeout(function(){if(S.screen==='end'&&!useEnglish())speak('כָּל הַכָּבוֹד, שָׁקֵד! '+cheer);},600);
   return '<div class="confetti" aria-hidden="true">'+conf+'</div>'+
-    '<section class="end"><h1 class="heb">כָּל הַכָּבוֹד, שָׁקֵד!</h1><p class="shopnote heb">'+pick(CHEER)+'</p>'+
+    '<section class="end"><h1 class="heb">כָּל הַכָּבוֹד, שָׁקֵד!</h1><p class="shopnote heb">'+cheer+'</p>'+
     '<div class="stars" aria-label="'+S.stars+' כוכבים מתוך '+NN+'">'+st+'</div>'+
     '<p class="score heb">'+S.stars+' כּוֹכָבִים מִתּוֹךְ '+NN+'</p>'+
     '<p class="shopnote heb">'+shopHint()+'</p>'+
