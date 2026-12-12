@@ -14,6 +14,9 @@ A playful web app that teaches a young child to read Hebrew: letters, nikud (vow
 - **Build a word, letters, word search** (all words hidden) and **coloring by syllables** (3 letter-coloring pages).
 - **Memory** (match a picture to its word), **twin letters** (ט/ת, כ/ק/ח, א/ע...), **final letters** (ם ן ץ ף ך) and **rhymes**.
 - Stars are earned only for a correct answer on the first try. A wrong guess gets a funny hint, but no star.
+- **Reading map (מפת הקריאה):** 11 stations from letters to reading alone. A round with 80% right on the first try earns a medal 🏅, and 2 medals open the next station. Parents can open all stations in settings.
+- **Level up:** long words (3–5 syllables), long sentences, short stories with comprehension questions ("why did...?"), and **reading alone**: no read-aloud, the speaker becomes a 💡 hint that costs the star, and a +2 star bonus for a story read alone.
+- **Record yourself reading:** after a story, Shaked can record herself reading it aloud and listen back.
 - **Weekly refresh:** every 7 days finished stories and pictures come back for a new round. Parents can also refresh by hand.
 - **Parent settings:** round length, automatic read-aloud on or off, and voice.
 
