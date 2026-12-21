@@ -446,6 +446,43 @@ body{overflow-x:clip}
 .btn.rec{background:var(--pink);color:var(--on-accent);border-color:var(--pink)}
 .btn.rec.on{animation:glowrec 1.2s infinite}
 @keyframes glowrec{50%{box-shadow:0 0 0 6px var(--pink-t)}}
+/* thinking games */
+.thsay{margin:6px 0 0;padding:0 44px;text-align:center;font-size:16px;color:var(--muted);line-height:1.45;text-wrap:balance}
+.mtx{display:grid;gap:10px;padding:12px;border-radius:24px;background:var(--card);border:3px solid var(--line)}
+.mtx.m2{grid-template-columns:repeat(2,96px)}.mtx.m3{grid-template-columns:repeat(3,82px)}
+.mcell{aspect-ratio:1;border-radius:18px;background:#fff;border:2px solid #dfe5f2;display:flex;align-items:center;justify-content:center;padding:4px}
+.mcell.qcell,.ana .qcell,.sbox.q{background:#fff3c4;border:4px dashed #f0b400;color:#b07d00;font-size:42px;font-weight:800;font-family:var(--display)}
+.mseq{display:flex;justify-content:center;gap:6px;padding-top:44px}
+.mseq .mcell{width:min(13vw,62px)}
+.shp{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px;width:100%;height:100%}
+.shp svg{width:78%;height:78%}
+.shp.n2 svg{width:46%;height:46%}.shp.n3 svg,.shp.n4 svg{width:44%;height:44%}
+.opt.shopt{background:#fff;min-height:116px;padding:10px}
+.opt.shopt .shp{width:84px;height:84px}
+.opt.shopt.ok{background:var(--green-t)}
+.ana{display:flex;flex-direction:column;align-items:center;gap:8px}
+.anr{display:flex;align-items:center;gap:14px;padding:8px 20px;border-radius:24px;background:var(--card);border:3px solid var(--line);font-size:56px;line-height:1.1}
+.anr i{font-style:normal;font-size:28px}
+.ana .qcell{display:inline-flex;width:66px;height:66px;border-radius:16px;align-items:center;justify-content:center}
+.ank{font-size:22px;font-weight:800;color:var(--muted)}
+.opt.numopt{flex-direction:row;gap:10px;font-family:var(--display)}
+.opt.numopt b{font-size:52px;line-height:1}.opt.numopt .ni{font-size:40px;line-height:1}
+.scale{width:100%;max-width:330px;display:flex;flex-direction:column;align-items:center;padding-top:40px}
+.beamw{width:100%;display:flex;flex-direction:column;align-items:center;transform:rotate(6deg)}
+.pans{width:100%;display:flex;justify-content:space-between;gap:16px}
+.pan{flex:1;min-height:58px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1px;padding:6px;border-radius:18px;background:var(--card);border:3px solid var(--line);font-size:19px;line-height:1.1;border-bottom-width:6px}
+.pan .qm{white-space:nowrap;font-weight:800;color:#b07d00;font-family:var(--display);margin-inline-start:4px}
+.beam{width:90%;height:12px;border-radius:6px;background:linear-gradient(90deg,#f59e0b,#fde047,#f59e0b);margin-top:4px}
+.stand{width:0;height:0;border-left:22px solid transparent;border-right:22px solid transparent;border-bottom:34px solid var(--muted);margin-top:-2px}
+.seqrow{display:flex;align-items:center;justify-content:center;gap:5px;padding-top:44px}
+.sbox{min-width:54px;min-height:68px;border-radius:18px;background:var(--card);border:3px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 6px;font-family:var(--display)}
+.sbox b{font-size:36px;line-height:1}.sbox small{font-size:11px;color:var(--muted);max-width:64px;word-break:break-all;line-height:1.1}
+.sarr{font-size:16px}
+.eqs{display:flex;flex-direction:column;gap:10px;align-items:center}
+.eq{padding:8px 22px;border-radius:22px;background:var(--card);border:3px solid var(--line);font-size:40px;line-height:1.2;font-weight:800;font-family:var(--display)}
+.eq .qm{color:#b07d00}
+.fb .why{display:block;font-size:18px;font-weight:600;color:var(--muted);line-height:1.45;margin-top:4px}
+@media (max-width:420px){.mtx.m2{grid-template-columns:repeat(2,84px)}.mtx.m3{grid-template-columns:repeat(3,62px);margin-top:36px}.anr{font-size:46px}.pan{font-size:16px}}
 </style>
 
 <div class="app" id="app" dir="rtl"></div>
@@ -543,7 +580,11 @@ var MODES={
   rhyme:{c:'pink',title:'חֲרוּזִים'},
   longw:{c:'orange',title:'מִלִּים אֲרֻכּוֹת'},
   longs:{c:'purple',title:'מִשְׁפָּטִים אֲרֻכִּים'},
-  comp:{c:'teal',title:'סִפּוּר וּשְׁאֵלוֹת'}
+  comp:{c:'teal',title:'סִפּוּר וּשְׁאֵלוֹת'},
+  matrix:{c:'purple',title:'מַטְרִיצוֹת'},
+  analogy:{c:'pink',title:'אֲנָלוֹגְיוֹת'},
+  odd:{c:'teal',title:'יוֹצֵא דֹּפֶן'},
+  scale:{c:'orange',title:'מֹאזְנַיִם'}
 };
 
 function syl(t,v){return t.l+(t.s?'ׁ':'')+(t.d?'ּ':'')+(v||'');}
@@ -838,11 +879,13 @@ function startMode(m){
   if(m==='color'){go('gallery');return;}
   if(m==='memory'){startMemory();return;}
   if(m==='map'){go('map');return;}
+  if(m==='think'){go('think');return;}
   recReset();
   if(m==='comp'){startComp();return;}
   S.mode=m;S.q=0;S.stars=0;
   var p=m==='words'?wpool(false):m==='missing'?wpool(true):m==='build'?bpool():m==='sent'?SENT:m==='twins'?twpool():m==='finals'?FWQ:m==='rhyme'?RHW:m==='longw'?LONGW:m==='longs'?LONGS:pool(),r=[];
-  while(r.length<ROUND){
+  if(isThink(m))r=thinkRound(m);
+  else while(r.length<ROUND){
     shuffle(p).forEach(function(x){if(r.length<ROUND&&r[r.length-1]!==x)r.push(x);});
   }
   S.round=r;makeQ();S.screen='game';render();autoSay();
@@ -1201,7 +1244,7 @@ function hideConfirm(){var m=document.getElementById('exitModal');if(m)m.remove(
 function leaveGame(){
   hideConfirm();
   try{window.speechSynthesis&&window.speechSynthesis.cancel();}catch(err){}
-  recReset();go(S.screen==='game'&&S.mode==='color'?'gallery':S.mode==='story'&&(S.screen==='game'||S.screen==='end')?'stories':(S.mode==='comp'||S.mode==='longw'||S.mode==='longs')&&(S.screen==='game'||S.screen==='end')?'map':'home');
+  recReset();go(S.screen==='game'&&S.mode==='color'?'gallery':S.mode==='story'&&(S.screen==='game'||S.screen==='end')?'stories':(S.mode==='comp'||S.mode==='longw'||S.mode==='longs')&&(S.screen==='game'||S.screen==='end')?'map':isThink(S.mode)&&(S.screen==='game'||S.screen==='end')?'think':'home');
   try{if(location.hash==='#play')history.back();}catch(e){}
 }
 window.addEventListener('hashchange',function(){
@@ -1222,6 +1265,8 @@ function makeQ(){
     c={sc:x,ans:x.a,opts:shuffle([x.a].concat(x.w))};
   }else if(m==='sent'||m==='longs'||m==='comp'){
     c={s:x,ans:x[1],opts:shuffle([x[1],x[2],x[3]])};
+  }else if(isThink(m)){
+    c={x:x,opts:shuffle(x.opts.map(function(_,k){return k;}))};
   }else if(m==='longw'){
     c={w:x,opts:shuffle([x].concat(longDistractors(x)))};
   }else if(m==='words'){
@@ -1251,7 +1296,8 @@ function autoSay(){
 function sayPrompt(){
   var c=S.cur,m=S.mode;
   if(aloneHere()&&!S.lock){S.first=false;var hf=document.getElementById('fb');if(hf){hf.className='fb heb try';hf.textContent='💡 עֶזְרָה! הַפַּעַם בְּלִי כּוֹכָב';}if(m==='comp'){speak(S.comp.text+'. '+c.s[0]);return;}}
-  if(m==='longw')speak(c.w.w);
+  if(isThink(m))speak(c.x.say);
+  else if(m==='longw')speak(c.w.w);
   else if(m==='longs'||m==='comp')speak(c.s[0]);
   else   if(m==='letters')speak(c.t.word);
   else if(m==='words'||m==='missing'||m==='build'||m==='finals')speak(c.w.w);
@@ -1263,6 +1309,7 @@ function sayPrompt(){
 }
 function isRight(i){
   var c=S.cur,o=c.opts[i],m=S.mode;
+  if(isThink(m))return o===c.x.ok;
   if(m==='niqqud')return o.v===c.v;
   if(m==='words'||m==='longw')return o===c.w;
   if(m==='longs'||m==='comp')return o===c.ans;
@@ -1278,7 +1325,8 @@ function answer(i,btn){
     var pill=document.querySelector('.bar .pill b');if(pill)pill.textContent=S.stars;
     tone(GOOD);
     fb.className='fb heb';fb.textContent=pick(PRAISE);
-    if(S.mode==='syll'){btn.insertAdjacentHTML('beforeend','<span class="w heb">'+c.t.word+'</span>');speakWin(c.t.word);}
+    if(isThink(S.mode)){fb.insertAdjacentHTML('beforeend','<span class="why">'+S.cur.x.why+'</span>');speakFb();}
+    else if(S.mode==='syll'){btn.insertAdjacentHTML('beforeend','<span class="w heb">'+c.t.word+'</span>');speakWin(c.t.word);}
     else if(S.mode==='niqqud'){speakWin(soundOf(c.t,c.v));}
     else if(S.mode==='words'){speakWin(c.w.w);}
     else if(S.mode==='sent'||S.mode==='longs'){speakWin(c.s[0]);}
@@ -1290,7 +1338,7 @@ function answer(i,btn){
     else if(S.mode==='finals'){var wd=document.querySelector('.prompt .word');if(wd)wd.textContent=c.w.w;speakWin(c.w.w);}
     else if(S.mode==='rhyme'){speakJoin([c.t.w,c.ans.w,fbText()]);}
     else{speakWin(c.t.name);}
-    advance(S.mode==='story'||S.mode==='comp'?3500:S.mode==='rhyme'?3000:2600);
+    advance(isThink(S.mode)?4500:S.mode==='story'||S.mode==='comp'?3500:S.mode==='rhyme'?3000:2600);
   }else{
     S.first=false;btn.classList.add('no');btn.disabled=true;
     tone(BAD);
@@ -1312,7 +1360,7 @@ function next(){
     if(S.q>=S.round.length){var cd=load('compdone',[]);if(cd.indexOf(S.comp.id)<0){cd.push(S.comp.id);save('compdone',cd);}finishRound();S.screen='end';render();tone(WIN);return;}
     makeQ();render();window.scrollTo(0,0);autoSay();return;
   }
-  if(S.q>=ROUND){finishRound();S.screen='end';render();tone(WIN);return;}
+  if(S.q>=rlen()){finishRound();S.screen='end';render();tone(WIN);return;}
   makeQ();render();autoSay();
 }
 
@@ -2103,6 +2151,150 @@ document.addEventListener('pointerup',function(e){
   if(p&&(p[0]!==d[0]||p[1]!==d[1]))wsTry(d,p);
 });
 
+/* ---------- thinking games: matrices, analogies, odd one out, balance scale ---------- */
+/* a shape drawn in SVG: type, color, how many (1-4), rotation in degrees, empty (outline only) */
+var SHC={b:'#3b82f6',p:'#ec4899',g:'#10b981',a:'#f59e0b',u:'#8b5cf6'};
+function shp(type,col,n,rot,empty){
+  var c=SHC[col]||col,f=empty?'#ffffff':c,w=empty?6:3,a='fill="'+f+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round"',in_='';
+  if(type==='circle')in_='<circle cx="50" cy="50" r="34" '+a+'/>';
+  else if(type==='square')in_='<rect x="18" y="18" width="64" height="64" rx="10" '+a+'/>';
+  else if(type==='triangle')in_='<polygon points="50,14 86,82 14,82" '+a+'/>';
+  else if(type==='diamond')in_='<polygon points="50,12 86,50 50,88 14,50" '+a+'/>';
+  else if(type==='star')in_='<polygon points="50,10 61,38 92,38 67,56 76,86 50,68 24,86 33,56 8,38 39,38" '+a+'/>';
+  else if(type==='arrow')in_='<path d="M50 12 L84 48 L63 48 L63 86 L37 86 L37 48 L16 48 Z" '+a+'/>';
+  else if(type==='heart')in_='<path d="M50 84 C50 84 14 60 14 34 C14 20 26 12 37 12 C44 12 50 18 50 18 C50 18 56 12 63 12 C74 12 86 20 86 34 C86 60 50 84 50 84 Z" '+a+'/>';
+  var one='<svg viewBox="0 0 100 100" aria-hidden="true" style="transform:rotate('+(rot||0)+'deg)">'+in_+'</svg>',s='';
+  n=n||1;for(var i=0;i<n;i++)s+=one;
+  return '<span class="shp n'+n+'">'+s+'</span>';
+}
+var MTX=[
+ {say:'הסתכלי על הצורות למעלה ולמטה. איזו צורה חסרה במקום סימן השאלה?',cols:2,
+  cells:[shp('circle','b'),shp('circle','p'),shp('square','b'),'?'],
+  opts:[shp('square','p'),shp('circle','p'),shp('square','b'),shp('triangle','p')],ok:0,
+  why:'הצורה נשארת אותו דבר בכל שורה, והצבע משתנה מכחול לוורוד!'},
+ {say:'איך כיוון החץ משתנה? בחרי את החץ החסר.',cols:2,
+  cells:[shp('arrow','g',1,0),shp('arrow','g',1,90),shp('arrow','u',1,180),'?'],
+  opts:[shp('arrow','u',1,270),shp('arrow','u',1,0),shp('arrow','g',1,270),shp('arrow','u',1,90)],ok:0,
+  why:'בכל שורה החץ מסתובב רבע סיבוב עם כיוון השעון!'},
+ {say:'שימי לב למספר הצורות בכל ריבוע. מה חסר?',cols:3,
+  cells:[shp('circle','b',1),shp('circle','b',2),shp('circle','b',3),shp('triangle','a',1),shp('triangle','a',2),shp('triangle','a',3),shp('square','p',1),shp('square','p',2),'?'],
+  opts:[shp('square','p',3),shp('square','p',4),shp('circle','p',3),shp('square','b',3)],ok:0,
+  why:'בכל שורה יש צורה אחת, אחר כך שתיים, ובסוף שלוש מאותה צורה!'},
+ {say:'מלא או ריק? גלי את החוק ומצאי מה חסר.',cols:2,
+  cells:[shp('star','a'),shp('star','a',1,0,true),shp('heart','p'),'?'],
+  opts:[shp('heart','p',1,0,true),shp('heart','p'),shp('star','p',1,0,true),shp('heart','a',1,0,true)],ok:0,
+  why:'הצורה הופכת ממלאה לריקה, אבל שומרת על הצבע שלה!'},
+ {say:'שימי לב גם לצורה וגם לצבע בכל שורה ועמודה.',cols:3,
+  cells:[shp('circle','b'),shp('triangle','p'),shp('square','g'),shp('triangle','g'),shp('square','b'),shp('circle','p'),shp('square','p'),shp('circle','g'),'?'],
+  opts:[shp('triangle','b'),shp('circle','b'),shp('triangle','g'),shp('square','b')],ok:0,
+  why:'בכל שורה מופיעים פעם אחת עיגול, משולש וריבוע, ופעם אחת כל צבע!'},
+ {say:'הסתכלי על מספר היהלומים. כל פעם נוסף עוד יהלום.',cols:2,
+  cells:[shp('diamond','u',1),shp('diamond','u',2),shp('diamond','b',2),'?'],
+  opts:[shp('diamond','b',3),shp('diamond','b',4),shp('diamond','u',3),shp('diamond','b',1)],ok:0,
+  why:'בכל שורה מוסיפים יהלום אחד! 1 הפך ל־2, ו־2 הופך ל־3.'},
+ {say:'סדרה ארוכה! מה הצורה הבאה שחסרה?',seq:1,
+  cells:[shp('circle','b'),shp('circle','b'),shp('triangle','a'),shp('circle','b'),shp('circle','b'),'?'],
+  opts:[shp('triangle','a'),shp('circle','b'),shp('square','a'),shp('triangle','b')],ok:0,
+  why:'הדפוס חוזר על עצמו: שני עיגולים כחולים ואז משולש כתום!'},
+ {say:'חידה מאתגרת! שימי לב לכיוון החץ וגם אם הוא מלא או ריק.',cols:2,
+  cells:[shp('arrow','b',1,0),shp('arrow','b',1,180,true),shp('arrow','p',1,90),'?'],
+  opts:[shp('arrow','p',1,270,true),shp('arrow','p',1,90,true),shp('arrow','b',1,270,true),shp('arrow','p',1,270)],ok:0,
+  why:'החץ מתהפך לכיוון הנגדי וגם הופך ממלא לריק!'},
+ {say:'מה קורה לצורה בכל שורה? מצאי מה חסר.',cols:2,
+  cells:[shp('triangle','g',1,0),shp('triangle','g',1,180),shp('heart','p',1,0),'?'],
+  opts:[shp('heart','p',1,180),shp('heart','p',1,0),shp('triangle','p',1,180),shp('heart','b',1,180)],ok:0,
+  why:'בכל שורה הצורה מתהפכת והופכת להיות הפוכה!'},
+ {say:'עוד סדרה! איזו צורה באה עכשיו?',seq:1,
+  cells:[shp('star','a'),shp('heart','p'),shp('circle','b'),shp('star','a'),shp('heart','p'),'?'],
+  opts:[shp('circle','b'),shp('star','a'),shp('heart','p'),shp('circle','p')],ok:0,
+  why:'כוכב, לב, עיגול, וחוזר חלילה! אחרי הלב בא עיגול כחול.'}
+];
+var ANA=[
+ {a:'🌧️',b:'☂️',c:'☀️',say:'גשם מתאים למטרייה, כמו ששמש מתאימה ל...',opts:['😎','🧤','☃️','🛏️'],ok:0,why:'כשיש גשם לוקחים מטרייה, וכשיש שמש שמים משקפי שמש!'},
+ {a:'🐦',b:'🪺',c:'🐝',say:'ציפור בונה קן, כמו שדבורה מכינה...',opts:['🍯','🌊','🍎','🚗'],ok:0,why:'ציפור קשורה לקן שלה, ודבורה קשורה לדבש!'},
+ {a:'🧊',b:'💧',c:'🌱',say:'קוביית קרח הופכת למים, כמו ששתיל קטן הופך ל...',opts:['🌳','🪨','🔥','🎈'],ok:0,why:'קרח שנמס הופך למים, ושתיל שגדל הופך לעץ!'},
+ {a:'🌙',b:'🦉',c:'☀️',say:'בלילה ער הינשוף, כמו שבבוקר ער ה...',opts:['🐓','🦇','🛌','🕯️'],ok:0,why:'ינשוף פעיל בלילה, ותרנגול קורא בבוקר!'},
+ {a:'✂️',b:'📄',c:'🔑',say:'מספריים גוזרים דף, כמו שמפתח פותח...',opts:['🔒','⚽','🍌','📚'],ok:0,why:'מספריים משמשים לדף, ומפתח משמש למנעול!'},
+ {a:'🐑',b:'🧶',c:'🌳',say:'מכבשה מקבלים צמר, כמו שמעץ מקבלים...',opts:['🪑','🐟','🥛','☂️'],ok:0,why:'מהצמר של הכבשה סורגים, ומהעץ בונים כיסא!'},
+ {a:'🎨',b:'🖼️',c:'🎸',say:'עם צבעים מציירים ציור, כמו שעם גיטרה מנגנים...',opts:['🎵','🍔','👟','🚿'],ok:0,why:'בצבעים מציירים תמונה, ובגיטרה מנגנים מוזיקה!'},
+ {a:'🦶',b:'👟',c:'✋',say:'על הרגל נועלים נעל, כמו שעל היד לובשים...',opts:['🧤','🎩','🧣','👓'],ok:0,why:'נעל מכסה את הרגל, וכפפה מכסה את היד!'},
+ {a:'🐶',b:'🦴',c:'🐰',say:'כלב אוהב לכרסם עצם, כמו שארנב אוהב לכרסם...',opts:['🥕','🦴','🍕','🧀'],ok:0,why:'הכלב אוהב עצם, והארנב אוהב גזר!'},
+ {a:'🐣',b:'🐔',c:'🐛',say:'אפרוח גדל ונהיה תרנגולת, כמו שזחל גדל ונהיה...',opts:['🦋','🐜','🐌','🐝'],ok:0,why:'אפרוח גדל לתרנגולת, וזחל הופך לפרפר!'}
+];
+var ODD=[
+ {say:'מי יוצא דופן? שלוש תמונות שייכות לאותה קבוצה, ואחת לא.',opts:['🦅','🦋','🐝','🐶'],ok:3,why:'כל השאר יודעים לעוף, ורק הכלב הולך על האדמה!'},
+ {say:'מי יוצא דופן כאן? חפשי מה משותף לשלושה מהם.',opts:['🎸','🎹','🥁','⚽'],ok:3,why:'גיטרה, פסנתר ותוף הם כלי נגינה! כדורגל הוא משחק.'},
+ {say:'איזה חפץ לא שייך למטבח?',opts:['🥄','🍳','🍽️','🪥'],ok:3,why:'כף, מחבת וצלחת נמצאים במטבח. מברשת שיניים באמבטיה!'},
+ {say:'איזה בעל חיים לא גר במים?',opts:['🐟','🐙','🐳','🦁'],ok:3,why:'דג, תמנון ולווייתן חיים במים, והאריה חי ביבשה!'},
+ {say:'מה לא נותן אור?',opts:['☀️','🕯️','💡','📚'],ok:3,why:'השמש, הנר והמנורה מאירים, והספר לא מאיר!'},
+ {say:'מי לא מתאים לחורף הגשום?',opts:['☂️','🧤','🧣','🍦'],ok:3,why:'מטרייה, כפפות וצעיף מתאימים לחורף, וגלידה אוכלים בקיץ!'},
+ {say:'מה לא עגול?',opts:['⚽','🍩','🍊','📦'],ok:3,why:'כדור, סופגנייה ותפוז עגולים! הקופסה מרובעת עם פינות.'},
+ {say:'איזה כלי תחבורה לא נוסע על הכביש?',opts:['🚗','🚌','🚲','✈️'],ok:3,why:'מכונית, אוטובוס ואופניים נוסעים על הכביש, והמטוס טס בשמיים!'},
+ {say:'מה הוא לא פרי?',opts:['🍎','🍌','🍇','🥕'],ok:3,why:'תפוח, בננה וענבים הם פירות, והגזר הוא ירק!'},
+ {say:'מה הוא לא אדום?',opts:['🚒','🍓','🍒','🥦'],ok:3,why:'כבאית, תות ודובדבן אדומים, והברוקולי ירוק!'}
+];
+function rep(e,n){var s='';for(var i=0;i<n;i++)s+=e;return s;}
+/* the heavy pan is on the right (first in Hebrew) and goes down */
+function scaleHtml(e,heavy,light){
+  return '<div class="scale" aria-hidden="true"><div class="beamw"><div class="pans"><div class="pan p1">'+rep(e,heavy)+'</div><div class="pan p2">'+rep(e,light)+'<span class="qm">+?</span></div></div><div class="beam"></div></div><div class="stand"></div></div>';
+}
+function seqHtml(ns,dots){
+  return '<div class="seqrow" aria-hidden="true">'+ns.map(function(n){return '<span class="sbox"><b>'+n+'</b>'+(dots?'<small>'+rep(dots,n)+'</small>':'')+'</span>';}).join('<span class="sarr">⬅️</span>')+'<span class="sarr">⬅️</span><span class="sbox q">?</span></div>';
+}
+function eqHtml(rows){return '<div class="eqs" aria-hidden="true">'+rows.map(function(r){return '<div class="eq">'+r+'</div>';}).join('')+'</div>';}
+var SCL=[
+ {say:'בצד אחד יש 5 תפוחים. בצד השני יש 2 תפוחים. כמה תפוחים צריך להוסיף כדי שהמאזניים יהיו שווים?',html:scaleHtml('🍎',5,2),ic:'🍎',opts:[3,2,4,5],ok:0,why:'2 ועוד 3 שווה 5! עכשיו שני הצדדים שווים.'},
+ {say:'בצד אחד יש 6 כוכבים. בצד השני יש 4 כוכבים. כמה חסרים כדי שיהיה שווה?',html:scaleHtml('⭐',6,4),ic:'⭐',opts:[2,3,1,4],ok:0,why:'4 ועוד 2 שווה 6!'},
+ {say:'בננה אחת שווה לשני תותים. אז כמה תותים שווים בננה ועוד תות אחד?',html:eqHtml(['🍌 = 🍓🍓','🍌 + 🍓 = <span class="qm">?</span>']),ic:'🍓',opts:[3,2,4,5],ok:0,why:'בננה שווה 2 תותים, ועוד תות אחד זה ביחד 3 תותים!'},
+ {say:'תסתכלי על הסדרה: 2, 4, 6. מה המספר הבא?',html:seqHtml([2,4,6],'●'),opts:[8,7,9,10],ok:0,why:'כל פעם קופצים ב־2! אחרי 6 מגיע 8.'},
+ {say:'בצד אחד יש 8 דובדבנים. בצד השני יש 5. כמה צריך להוסיף?',html:scaleHtml('🍒',8,5),ic:'🍒',opts:[3,2,4,5],ok:0,why:'5 ועוד 3 שווה 8!'},
+ {say:'כל אגס שווה לשני דובדבנים. כמה דובדבנים שווים שני אגסים?',html:eqHtml(['🍐 = 🍒🍒','🍐🍐 = <span class="qm">?</span>']),ic:'🍒',opts:[4,3,2,5],ok:0,why:'2 ועוד 2 שווה 4 דובדבנים!'},
+ {say:'הסדרה הולכת אחורה: 10, 8, 6. מה המספר הבא?',html:seqHtml([10,8,6]),opts:[4,5,3,2],ok:0,why:'כל פעם מורידים 2! 6 פחות 2 שווה 4.'},
+ {say:'איזה מספר חסר בסדרה החכמה: 1, 2, 4, ואז?',html:seqHtml([1,2,4],'★'),opts:[7,6,5,8],ok:0,why:'הקפיצות גדלות! הוספנו 1, אחר כך 2, ועכשיו מוסיפים 3: 4 ועוד 3 שווה 7!'},
+ {say:'בצד אחד יש 7 פרחים. בצד השני יש 4 פרחים. כמה פרחים צריך להוסיף?',html:scaleHtml('🌸',7,4),ic:'🌸',opts:[3,2,4,1],ok:0,why:'4 ועוד 3 שווה 7!'},
+ {say:'תסתכלי על הסדרה: 1, 3, 5. מה המספר הבא?',html:seqHtml([1,3,5],'●'),opts:[7,6,8,9],ok:0,why:'כל פעם קופצים ב־2! אחרי 5 מגיע 7.'}
+];
+var THINK={
+ matrix:{bank:MTX,c:'purple',e:'🧩',t:'מַטְרִיצוֹת וּדְפוּסִים',d:'איזו צורה חסרה? מגלים את החוק',q:'מָה חָסֵר בִּמְקוֹם סִימַן הַשְּׁאֵלָה?'},
+ analogy:{bank:ANA,c:'pink',e:'🔗',t:'אֲנָלוֹגְיוֹת',d:'מה מתאים למה? חושבים בתמונות',q:'מָה מַתְאִים בִּמְקוֹם סִימַן הַשְּׁאֵלָה?'},
+ odd:{bank:ODD,c:'teal',e:'🕵️‍♀️',t:'יוֹצֵא דֹּפֶן',d:'שלושה שייכים לקבוצה, ואחד לא',q:'מִי יוֹצֵא דֹּפֶן?'},
+ scale:{bank:SCL,c:'orange',e:'⚖️',t:'מֹאזְנַיִם וּמִסְפָּרִים',d:'מאזניים, סדרות וחשבון חכם',q:'מָה הַתְּשׁוּבָה?'}
+};
+function isThink(m){return !!THINK[m];}
+/* round length: the bank has 10 questions, so a 14 question round stops at 10 */
+function rlen(){return isThink(S.mode)?S.round.length:ROUND;}
+function thinkRound(m){return shuffle(THINK[m].bank).slice(0,Math.min(ROUND,THINK[m].bank.length));}
+function renderThinkHub(){
+  var p=load('prog',{});
+  var tiles=Object.keys(THINK).map(function(k){var g=THINK[k],md=Math.min(3,p[k]||0);
+    return tile2(k,g.c,'',g.e,g.t,g.d+(md?'<br>'+rep('🏅',md):''));}).join('');
+  return '<div class="bar t-purple"><button class="round" data-act="home" aria-label="לדף הבית">'+HOME+'</button><h2 class="bt heb">🧠 מַמְלֶכֶת הַחֲשִׁיבָה</h2><div class="pill" aria-label="'+coins()+' כוכבים">'+STAR+'<b>'+coins()+'</b></div></div>'+
+    '<p class="q heb">בּוֹאִי נַחְשֹׁב בְּיַחַד! 🤔✨</p>'+
+    '<div class="tiles2">'+tiles+'</div>'+
+    '<p class="tip heb">מַקְשִׁיבִים לַשְּׁאֵלָה, מִסְתַּכְּלִים הֵיטֵב וּבוֹחֲרִים. כּוֹכָב מְקַבְּלִים רַק כְּשֶׁעוֹנִים נָכוֹן בַּפַּעַם הָרִאשׁוֹנָה!</p>';
+}
+function thinkCell(c,cls){return c==='?'?'<span class="mcell qcell">?</span>':'<span class="mcell'+(cls||'')+'">'+c+'</span>';}
+/* the board and the 4 answer buttons of a thinking question */
+function renderThinkQ(c){
+  var x=c.x,m=S.mode,prompt,opts;
+  if(m==='matrix'){
+    prompt=x.seq?'<div class="mseq">'+x.cells.map(function(z){return thinkCell(z,' sm');}).join('')+'</div>'
+      :'<div class="mtx m'+x.cols+'">'+x.cells.map(function(z){return thinkCell(z);}).join('')+'</div>';
+    opts=c.opts.map(function(k,i){return '<button class="opt shopt" data-act="ans" data-i="'+i+'" aria-label="אפשרות '+(i+1)+'">'+x.opts[k]+'</button>';}).join('');
+  }else if(m==='analogy'){
+    prompt='<div class="ana" aria-hidden="true"><div class="anr r1"><span>'+x.a+'</span><i>⬅️</i><span>'+x.b+'</span></div>'+
+      '<div class="ank heb">כְּמוֹ שֶׁ...</div><div class="anr r2"><span>'+x.c+'</span><i>⬅️</i><span class="qcell">?</span></div></div>';
+    opts=c.opts.map(function(k,i){return '<button class="opt picopt" data-act="ans" data-i="'+i+'" aria-label="תמונה '+(i+1)+'"><span aria-hidden="true">'+x.opts[k]+'</span></button>';}).join('');
+  }else if(m==='odd'){
+    prompt='<div class="pic" aria-hidden="true">🕵️‍♀️</div>';
+    opts=c.opts.map(function(k,i){return '<button class="opt picopt" data-act="ans" data-i="'+i+'" aria-label="תמונה '+(i+1)+'"><span aria-hidden="true">'+x.opts[k]+'</span></button>';}).join('');
+  }else{
+    prompt=x.html;
+    opts=c.opts.map(function(k,i){return '<button class="opt numopt" data-act="ans" data-i="'+i+'">'+(x.ic?'<span class="ni" aria-hidden="true">'+x.ic+'</span>':'')+'<b>'+x.opts[k]+'</b></button>';}).join('');
+  }
+  return {prompt:prompt+'<p class="thsay">'+x.say+'</p>',q:THINK[m].q,opts:opts,cols:2};
+}
+
 /* screens */
 function tile(m,c,glyph,title,desc){
   return '<button class="tile t-'+c+'" data-act="mode" data-mode="'+m+'"><span class="glyph heb">'+glyph+'</span><span class="tt heb">'+title+'</span><span class="td">'+desc+'</span></button>';
@@ -2123,6 +2315,7 @@ function renderHome(){
     '<div class="tiles2">'+
       tile2('map','green','','🗺️','מַפַּת הַקְּרִיאָה','עוֹלִים שָׁלָב: מִלִּים אֲרֻכּוֹת, סִפּוּרִים עִם שְׁאֵלוֹת וְקוֹרְאִים לְבַד','<span class="newtag">✨ חָדָשׁ</span>',true)+
       tile2('story','orange','','📖','סִפּוּרִים','הרפתקאות של שקד ונדב: אבירים, דרקון מצונן והמצאות מטורפות','<span class="newtag">✨ חָדָשׁ</span>',true)+
+      tile2('think','purple','','🧠','מַמְלֶכֶת הַחֲשִׁיבָה','מטריצות, אנלוגיות, יוצא דופן ומאזניים: 4 משחקי חשיבה','<span class="newtag">✨ חָדָשׁ</span>',true)+
       tile2('world','pink','','✨','הָעוֹלָם שֶׁל שָׁקֵד','החנות, הבובות שלי, סטודיו איפור ובית בובות 🛍️🧸','<span class="ic dumpav" aria-hidden="true"></span><span class="newtag">✨ חָדָשׁ</span>')+
       tile2('english','blue','','ABC','English','משחקי אותיות, צביעה ותפזורת באנגלית','<span class="newtag">✨ חָדָשׁ</span>')+
       tile2('build','orange','a_puzzle.png','','בּוֹנִים מִלָּה','מסדרים אותיות לפי התמונה')+
@@ -2148,7 +2341,9 @@ function renderGame(){
   if(S.mode==='comp')return renderComp();
   if(S.mode==='color')return renderColor();
   var c=S.cur,m=MODES[S.mode],prompt,q,opts,cols,tip='';
-  if(S.mode==='letters'){
+  if(isThink(S.mode)){
+    var tq=renderThinkQ(c);prompt=tq.prompt;q=tq.q;opts=tq.opts;cols=tq.cols;
+  }else if(S.mode==='letters'){
     prompt='<div class="pic" role="img" aria-label="תמונה">'+c.t.pic+'</div>';
     q='בְּאֵיזוֹ אוֹת מַתְחִילָה הַמִּלָּה?';cols=2;
     opts=c.opts.map(function(o,i){return '<button class="opt letter heb" data-act="ans" data-i="'+i+'" aria-label="'+o.name+'">'+o.l+'</button>';}).join('');
@@ -2195,9 +2390,9 @@ function renderGame(){
     q='אֵיזוֹ תְּמוּנָה מַתְחִילָה כָּךְ?';cols=2;
     opts=c.opts.map(function(o,i){return '<button class="opt picopt" data-act="ans" data-i="'+i+'" aria-label="'+o.word+'"><span aria-hidden="true">'+o.pic+'</span></button>';}).join('');
   }
-  var dots='';for(var i=0;i<ROUND;i++)dots+='<span class="dot'+(i<S.q?' done':i===S.q?' now':'')+'"></span>';
+  var RN=rlen(),dots='';for(var i=0;i<RN;i++)dots+='<span class="dot'+(i<S.q?' done':i===S.q?' now':'')+'"></span>';
   return '<div class="bar t-'+m.c+'"><button class="round" data-act="home" aria-label="לדף הבית">'+HOME+'</button>'+
-    '<div class="dots" aria-label="שאלה '+(S.q+1)+' מתוך '+ROUND+'">'+dots+'</div>'+
+    '<div class="dots" aria-label="שאלה '+(S.q+1)+' מתוך '+RN+'">'+dots+'</div>'+
     '<div class="pill" aria-label="כוכבים בסיבוב">'+STAR+'<b>'+S.stars+'</b></div></div>'+
     '<section class="prompt t-'+m.c+'">'+prompt+sayBtn()+'</section>'+
     '<h2 class="q heb">'+q+'</h2>'+
@@ -2209,7 +2404,7 @@ function renderEnd(){
   for(var i=0;i<40;i++){
     conf+='<span style="left:'+(Math.random()*100).toFixed(1)+'%;background:'+pick(colors)+';animation-duration:'+(2.2+Math.random()*1.6).toFixed(2)+'s;animation-delay:'+(Math.random()*.8).toFixed(2)+'s"></span>';
   }
-  var NN=S.mode==='memory'?S.cur.pairs:S.mode==='search'?S.cur.words.length:S.mode==='color'?S.cur.pal.length:S.mode==='story'||S.mode==='comp'?S.round.length:ROUND;var st='';for(var j=0;j<NN;j++)st+=j<S.stars?STAR:STAR_EMPTY;
+  var NN=S.mode==='memory'?S.cur.pairs:S.mode==='search'?S.cur.words.length:S.mode==='color'?S.cur.pal.length:S.mode==='story'||S.mode==='comp'?S.round.length:rlen();var st='';for(var j=0;j<NN;j++)st+=j<S.stars?STAR:STAR_EMPTY;
   var cheer=pick(CHEER);
   setTimeout(function(){if(S.screen==='end')speakJoin(['כָּל הַכָּבוֹד, שָׁקֵד!',cheer]);},600);
   return '<div class="confetti" aria-hidden="true">'+conf+'</div>'+
@@ -2271,7 +2466,7 @@ function renderSettings(){
 }
 var $app=document.getElementById('app');
 function render(){
-  var f={map:renderMap,stories:renderStories,home:renderHome,game:renderGame,end:renderEnd,lab:renderLab,settings:renderSettings,shop:renderShop,room:renderRoom,gallery:renderGallery,spa:renderSpa}[S.screen];
+  var f={map:renderMap,stories:renderStories,home:renderHome,game:renderGame,end:renderEnd,lab:renderLab,think:renderThinkHub,settings:renderSettings,shop:renderShop,room:renderRoom,gallery:renderGallery,spa:renderSpa}[S.screen];
   $app.innerHTML=f();
   $app.classList.toggle('wide',S.screen==='game'&&S.mode==='color');
   if(S.screen==='game'&&S.mode==='color')drawColor();

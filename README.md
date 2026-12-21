@@ -18,6 +18,7 @@ A playful web app that teaches a young child to read Hebrew: letters, nikud (vow
 - **Level up:** long words (3–5 syllables), long sentences, short stories with comprehension questions ("why did...?"), and **reading alone**: no read-aloud, the speaker becomes a 💡 hint that costs the star, and a +2 star bonus for a story read alone.
 - **Record yourself reading:** after a story, Shaked can record herself reading it aloud and listen back.
 - **Weekly refresh:** every 7 days finished stories and pictures come back for a new round. Parents can also refresh by hand.
+- **Kingdom of Thinking (ממלכת החשיבה):** 4 logic games, 10 questions each, read aloud so no reading is needed: **matrices and patterns** (what shape is missing?), **picture analogies**, **odd one out** and **balance scale and numbers** (scales, number sequences, simple equations). Answers are shuffled every round, each right answer explains the rule, and stars go into the same wallet. A round with 80% right earns a medal, shown on the game tile.
 - **Parent settings:** round length, automatic read-aloud on or off, and voice.
 
 ### The World of Shaked (`world.html`)
