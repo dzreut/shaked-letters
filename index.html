@@ -481,8 +481,8 @@ body{overflow-x:clip}
 .eqs{display:flex;flex-direction:column;gap:10px;align-items:center}
 .eq{padding:8px 22px;border-radius:22px;background:var(--card);border:3px solid var(--line);font-size:40px;line-height:1.2;font-weight:800;font-family:var(--display)}
 .eq .qm{color:#b07d00}
-.thlv{display:flex;align-items:center;justify-content:center;gap:8px;font-size:18px;font-weight:700}
-.thlv button{padding:8px 16px;border-radius:999px;border:3px solid var(--line);background:var(--card);font-size:18px;font-weight:800;color:var(--ink)}
+.thlv{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;font-size:18px;font-weight:700}
+.thlv button{padding:8px 13px;border-radius:999px;border:3px solid var(--line);background:var(--card);font-size:18px;font-weight:800;color:var(--ink)}
 .thlv button[aria-pressed="true"]{border-color:var(--purple);background:var(--purple-t)}
 .fb.try .why{color:var(--ink)}
 .fb .why{display:block;font-size:18px;font-weight:600;color:var(--muted);line-height:1.45;margin-top:4px}
@@ -2601,9 +2601,130 @@ var SCL2=[
   no:[null,'4 פחות 3 זה 1, אבל אנחנו מחפשים את המספר שהיה לפני שהורדנו.','4 זה מה שנשאר בסוף. לפני שהורדנו 3 היה יותר.','6 פחות 3 זה 3, לא 4.']}
 ];
 var THINK2={matrix:MTX2,analogy:ANA2,odd:ODD2,scale:SCL2};
+/* ---------- a bit harder: one or two clear rules, still with an explanation for each answer ---------- */
+var MTXM=[
+ {say:'מה משתנה בין הריבוע הראשון לשני? עשי אותו דבר בשורה השנייה.',cols:2,
+  cells:[shp('circle','b',1),shp('circle','p',1),shp('square','b',2),'?'],
+  opts:[shp('square','p',2),shp('square','b',2),shp('square','p',1),shp('circle','p',2)],ok:0,
+  why:'רק הצבע משתנה, מכחול לוורוד. הצורה והמספר נשארים!',
+  no:[null,'הצבע צריך להשתנות מכחול לוורוד, כמו בשורה הראשונה.','הצבע נכון, אבל המספר לא משתנה. בשורה השנייה יש שני ריבועים.','הצורה לא משתנה בשורה. בשורה השנייה יש ריבועים.']},
+ {say:'החץ מסתובב. לאן הוא יצביע עכשיו?',cols:2,
+  cells:[shp('arrow','g',1,0),shp('arrow','g',1,90),shp('arrow','g',1,180),'?'],
+  opts:[shp('arrow','g',1,270),shp('arrow','g',1,180),shp('arrow','g',1,0),shp('arrow','g',1,90)],ok:0,
+  why:'בשורה הראשונה החץ הסתובב רבע סיבוב, מלמעלה לימינה. אז מלמטה הוא מסתובב לשמאלה!',
+  no:[null,'החץ לא נשאר במקום. בכל שורה הוא מסתובב רבע סיבוב.','זה סיבוב גדול מדי. בכל שורה החץ מסתובב רק רבע סיבוב.','החץ הזה מצביע ימינה. מלמטה רבע סיבוב מביא אותו שמאלה.']},
+ {say:'מלא נהיה ריק. ומה קורה לצורה ריקה?',cols:2,
+  cells:[shp('star','a'),shp('star','a',1,0,true),shp('heart','p',1,0,true),'?'],
+  opts:[shp('heart','p'),shp('heart','p',1,0,true),shp('star','p'),shp('heart','a')],ok:0,
+  why:'הצורה מתחלפת: מלא נהיה ריק, וריק נהיה מלא!',
+  no:[null,'הלב כבר ריק. החוק הוא להתחלף, אז הוא צריך להיות מלא.','הצורה נשארת לב. רק המילוי מתחלף.','מלא זה נכון, אבל הצבע נשאר ורוד.']},
+ {say:'בכל שורה צורה אחרת, וכל פעם יש יותר צורות. מה חסר?',cols:3,
+  cells:[shp('circle','b',1),shp('circle','b',2),shp('circle','b',3),shp('triangle','a',1),shp('triangle','a',2),shp('triangle','a',3),shp('heart','p',1),shp('heart','p',2),'?'],
+  opts:[shp('heart','p',3),shp('heart','p',2),shp('heart','p',4),shp('triangle','p',3)],ok:0,
+  why:'בכל שורה סופרים 1, 2, 3, והשורה התחתונה היא של לבבות ורודים!',
+  no:[null,'כבר יש שני לבבות. אחרי 2 בא 3.','ארבעה זה יותר מדי. בכל שורה סופרים רק עד 3.','המספר נכון, אבל בשורה התחתונה כל הצורות הן לבבות.']},
+ {say:'הסדרה חוזרת על עצמה. מה בא עכשיו?',seq:1,
+  cells:[shp('star','a',1),shp('star','a',2),shp('star','a',3),shp('star','a',1),shp('star','a',2),'?'],
+  opts:[shp('star','a',3),shp('star','a',1),shp('star','a',4),shp('heart','a',3)],ok:0,
+  why:'סופרים 1, 2, 3 ומתחילים מחדש. אחרי 2 בא 3!',
+  no:[null,'הסדרה מתחילה מחדש רק אחרי 3. עכשיו אנחנו ב־2, אז בא 3.','בסדרה סופרים רק עד 3, ואז מתחילים מחדש.','המספר נכון, אבל כל הצורות בסדרה הן כוכבים.']},
+ {say:'מה משתנה ומה נשאר? הסתכלי על הצורה ועל המספר.',cols:2,
+  cells:[shp('circle','b',3),shp('square','b',3),shp('circle','p',2),'?'],
+  opts:[shp('square','p',2),shp('square','p',3),shp('circle','p',2),shp('square','b',2)],ok:0,
+  why:'העיגולים נהיים ריבועים, והמספר והצבע נשארים. לכן שני ריבועים ורודים!',
+  no:[null,'המספר לא משתנה. בשורה השנייה יש שתי צורות.','הצורה צריכה להשתנות מעיגול לריבוע, כמו בשורה הראשונה.','הצבע לא משתנה. בשורה השנייה הכול ורוד.']},
+ {say:'בכל שורה ובכל עמודה כל צורה מופיעה פעם אחת. מה חסר?',cols:3,
+  cells:[shp('circle','b'),shp('square','b'),shp('triangle','b'),shp('square','b'),shp('triangle','b'),shp('circle','b'),shp('triangle','b'),shp('circle','b'),'?'],
+  opts:[shp('square','b'),shp('circle','b'),shp('triangle','b'),shp('star','b')],ok:0,
+  why:'בשורה התחתונה יש כבר משולש ועיגול, אז חסר ריבוע!',
+  no:[null,'עיגול כבר יש בשורה התחתונה.','משולש כבר יש בשורה התחתונה.','כוכב לא מופיע בכלל בלוח. כאן יש רק עיגול, ריבוע ומשולש.']},
+ {say:'החץ מסתובב כל פעם רבע סיבוב. לאן יצביע עכשיו?',seq:1,
+  cells:[shp('arrow','p',1,0),shp('arrow','p',1,90),shp('arrow','p',1,180),shp('arrow','p',1,270),shp('arrow','p',1,0),'?'],
+  opts:[shp('arrow','p',1,90),shp('arrow','p',1,0),shp('arrow','p',1,180),shp('arrow','p',1,270)],ok:0,
+  why:'למעלה, ימינה, למטה, שמאלה, ושוב למעלה. ואחרי למעלה בא ימינה!',
+  no:[null,'החץ לא נשאר במקום, הוא ממשיך להסתובב.','זה שני סיבובים. החץ זז רק רבע סיבוב בכל פעם.','החץ מסתובב עם כיוון השעון. אחרי למעלה בא ימינה, לא שמאלה.']},
+ {say:'שני דברים משתנים בבת אחת. מה הם?',cols:2,
+  cells:[shp('triangle','g'),shp('triangle','p',1,0,true),shp('circle','g'),'?'],
+  opts:[shp('circle','p',1,0,true),shp('circle','g',1,0,true),shp('circle','p'),shp('triangle','p',1,0,true)],ok:0,
+  why:'הצבע משתנה מירוק לוורוד, וגם המלא נהיה ריק!',
+  no:[null,'ריק זה נכון, אבל גם הצבע משתנה, מירוק לוורוד.','הצבע נכון, אבל הצורה גם צריכה להיות ריקה.','בשורה השנייה יש עיגולים, לא משולשים.']},
+ {say:'מלא, ריק, מלא... כמו לוח שחמט. מה חסר?',cols:3,
+  cells:[shp('heart','p'),shp('heart','p',1,0,true),shp('heart','p'),shp('heart','p',1,0,true),shp('heart','p'),shp('heart','p',1,0,true),shp('heart','p'),shp('heart','p',1,0,true),'?'],
+  opts:[shp('heart','p'),shp('heart','p',1,0,true),shp('star','p'),shp('heart','b')],ok:0,
+  why:'הלבבות מתחלפים מלא וריק, ולידו יש לב ריק. אז עכשיו בא לב מלא!',
+  no:[null,'ליד הסימן יש לב ריק, והלבבות מתחלפים. אז צריך לב מלא.','כל הצורות בלוח הן לבבות.','כל הלבבות בלוח ורודים.']}
+];
+var ANAM=[
+ {a:'🐵',b:'🍌',c:'🐰',say:'קוף אוהב בננה, כמו שארנב אוהב...',opts:['🥕','🍌','🧀','🌳'],ok:0,why:'כל חיה והאוכל שהיא אוהבת: הקוף בננה, והארנב גזר!',
+  no:[null,'בננה זה האוכל של הקוף. הארנב אוהב משהו אחר.','גבינה אוהב העכבר, לא הארנב.','עץ הוא לא אוכל של ארנב.']},
+ {a:'📖',b:'👀',c:'🎵',say:'ספר קוראים בעיניים, כמו שמוזיקה שומעים ב...',opts:['👂','👀','🎸','🦶'],ok:0,why:'במה משתמשים: בעיניים קוראים, ובאוזניים שומעים!',
+  no:[null,'בעיניים קוראים ספר. מוזיקה שומעים באיבר אחר.','בגיטרה מנגנים, אבל שומעים את המוזיקה באוזניים.','ברגליים הולכים, לא שומעים.']},
+ {a:'❄️',b:'🧣',c:'☀️',say:'כשקר לובשים צעיף, כמו שכשחם לובשים...',opts:['🩳','🧣','🧥','☂️'],ok:0,why:'הבגד מתאים למזג האוויר: בקור צעיף, ובחום מכנסיים קצרים!',
+  no:[null,'צעיף לובשים כשקר, לא כשחם.','מעיל לובשים כשקר.','מטרייה לוקחים כשיורד גשם.']},
+ {a:'🐘',b:'🐭',c:'🌳',say:'פיל גדול ועכבר קטן. עץ גדול, ומה קטן?',opts:['🌱','🍎','🌲','🍂'],ok:0,why:'הקשר הוא גדול וקטן: פיל ועכבר, עץ ושתיל!',
+  no:[null,'תפוח גדל על העץ, אבל הוא לא עץ קטן.','גם האורן הוא עץ גדול.','עלה נופל מהעץ, אבל הוא לא צמח קטן.']},
+ {a:'🔑',b:'🔒',c:'✏️',say:'מפתח פותח מנעול, כמו שעיפרון כותב על...',opts:['📄','🖍️','✂️','🎒'],ok:0,why:'כל כלי ועם מה הוא עובד: המפתח עם המנעול, והעיפרון עם הדף!',
+  no:[null,'גם בצבע אפשר לכתוב, אבל צריך את מה שכותבים עליו.','במספריים גוזרים, לא כותבים עליהם.','בתיק שמים את העיפרון, אבל לא כותבים עליו.']},
+ {a:'🚗',b:'🛣️',c:'🚢',say:'מכונית נוסעת על הכביש, כמו שאונייה שטה ב...',opts:['🌊','⚓','✈️','🛣️'],ok:0,why:'איפה כל אחד נוסע: המכונית בכביש, והאונייה בים!',
+  no:[null,'עוגן הוא חלק מהאונייה, לא המקום שבו היא שטה.','מטוס טס בשמיים. צריך את המקום של האונייה.','על הכביש נוסעת המכונית, לא האונייה.']},
+ {a:'🐄',b:'🥛',c:'🍊',say:'מהפרה מקבלים חלב, כמו שמהתפוז סוחטים...',opts:['🧃','🍋','🥛','🌳'],ok:0,why:'מה מקבלים ממנו: מהפרה חלב, ומהתפוז מיץ!',
+  no:[null,'לימון הוא פרי כמו התפוז, אבל כשסוחטים את התפוז מקבלים מיץ.','חלב מקבלים מהפרה, לא מהתפוז.','התפוז גדל על העץ, אבל לא סוחטים ממנו עץ.']},
+ {a:'🦷',b:'🪥',c:'✋',say:'שיניים מצחצחים במברשת, כמו שידיים רוחצים ב...',opts:['🧼','🧤','🪥','💅'],ok:0,why:'במה מנקים: את השיניים במברשת, ואת הידיים בסבון!',
+  no:[null,'כפפות לובשים על הידיים, לא רוחצים בהן.','במברשת שיניים מצחצחים שיניים.','לק שמים על הציפורניים, לא רוחצים בו.']},
+ {a:'1️⃣',b:'2️⃣',c:'3️⃣',say:'אחרי אחת בא שתיים. מה בא אחרי שלוש?',opts:['4️⃣','3️⃣','5️⃣','2️⃣'],ok:0,why:'כל פעם מוסיפים אחד: 1 ואז 2, ו־3 ואז 4!',
+  no:[null,'זה אותו מספר. צריך את המספר הבא.','קפצת שניים. כאן מוסיפים רק אחד.','2 בא לפני 3, לא אחריו.']},
+ {a:'🕷️',b:'🕸️',c:'🐝',say:'עכביש טווה קורים, כמו שדבורה מכינה...',opts:['🍯','🌸','🕸️','🐻'],ok:0,why:'מה כל אחד מכין: העכביש קורים, והדבורה דבש!',
+  no:[null,'הדבורה עפה אל הפרח, אבל היא לא מכינה אותו.','קורים מכין העכביש, לא הדבורה.','הדוב אוהב לאכול דבש, אבל הדבורה לא מכינה דוב.']}
+];
+var ODDM=[
+ {say:'שימי לב לצבע! מי יוצא דופן?',opts:['🍒','🍓','🍎','🍌'],ok:3,why:'דובדבן, תות ותפוח אדומים. הבננה צהובה!',
+  no:['הדובדבן אדום, כמו התות.','התות אדום, כמו התפוח.','התפוח אדום, כמו הדובדבן.',null]},
+ {say:'איפה כל אחד נוסע? מי יוצא דופן?',opts:['🚗','🚕','🚌','🚂'],ok:3,why:'מכונית, מונית ואוטובוס נוסעים על הכביש. הרכבת נוסעת על פסים!',
+  no:['המכונית נוסעת על הכביש.','גם המונית נוסעת על הכביש.','האוטובוס נוסע על הכביש.',null]},
+ {say:'שלושה מהם מתאימים למסיבת יום הולדת. מי יוצא דופן?',opts:['🎂','🎈','🎁','✏️'],ok:3,why:'עוגה, בלונים ומתנה יש ביום הולדת. עיפרון צריך בבית הספר!',
+  no:['עוגה יש ביום הולדת.','בלונים יש ביום הולדת.','מתנה מקבלים ביום הולדת.',null]},
+ {say:'למי יש פרווה ולמי נוצות? מי יוצא דופן?',opts:['🐶','🐱','🐭','🐦'],ok:3,why:'לכלב, לחתול ולעכבר יש פרווה. לציפור יש נוצות!',
+  no:['לכלב יש פרווה.','לחתול יש פרווה רכה.','לעכבר יש פרווה, כמו לחתול.',null]},
+ {say:'במה משתמשים כדי לחתוך? מי יוצא דופן?',opts:['✂️','🔪','🪚','🥄'],ok:3,why:'מספריים, סכין ומסור חותכים. בכף אוכלים מרק!',
+  no:['במספריים חותכים.','בסכין חותכים.','במסור חותכים עצים.',null]},
+ {say:'מי יוצא דופן בגינה?',opts:['🌹','🌻','🌷','🌳'],ok:3,why:'ורד, חמנייה וצבעוני הם פרחים. העץ הוא לא פרח!',
+  no:['הוורד הוא פרח.','החמנייה היא פרח גדול.','הצבעוני הוא פרח.',null]},
+ {say:'על מה לובשים אותם? מי יוצא דופן?',opts:['👟','👢','🩴','🧤'],ok:3,why:'נעל, מגף וכפכף נועלים על הרגליים. כפפה לובשים על היד!',
+  no:['את הנעל נועלים על הרגל.','את המגף נועלים על הרגל.','גם את הכפכף נועלים על הרגל.',null]},
+ {say:'מה מלוח ומה מתוק? מי יוצא דופן?',opts:['🍕','🍔','🌭','🍰'],ok:3,why:'פיצה, המבורגר ונקניקייה מלוחים. העוגה מתוקה!',
+  no:['הפיצה מלוחה.','ההמבורגר מלוח.','גם הנקניקייה מלוחה.',null]},
+ {say:'מה נותן אור? מי יוצא דופן?',opts:['☀️','💡','🔦','🪨'],ok:3,why:'השמש, הנורה והפנס נותנים אור. האבן לא מאירה!',
+  no:['השמש מאירה.','הנורה מאירה בחדר.','הפנס מאיר בחושך.',null]},
+ {say:'מי גר בחווה? מי יוצא דופן?',opts:['🐄','🐑','🐐','🦁'],ok:3,why:'פרה, כבשה ועז גרות בחווה. האריה חי בטבע הפראי!',
+  no:['הפרה גרה בחווה.','הכבשה גרה בחווה.','גם העז גרה בחווה.',null]}
+];
+var SCLM=[
+ {say:'בצד אחד יש 9 תפוחים. בצד השני יש 5. כמה צריך להוסיף?',html:scaleHtml('🍎',9,5),ic:'🍎',opts:[4,5,3,6],ok:0,why:'מ־5 עד 9 סופרים 6, 7, 8, 9. חסרים 4!',
+  no:[null,'5 זה מה שכבר יש בצד הקל. צריך לבדוק כמה חסר עד 9.','5 ועוד 3 זה 8, עוד חסר אחד.','5 ועוד 6 זה 11, יותר מדי.']},
+ {say:'בננה שווה שני תותים. כמה תותים שוות שתי בננות?',html:eqHtml(['🍌 = 🍓🍓','🍌🍌 = '+QM]),ic:'🍓',opts:[4,2,3,6],ok:0,why:'כל בננה שווה 2 תותים. 2 ועוד 2 זה 4!',
+  no:[null,'2 תותים שווים רק בננה אחת. כאן יש שתי בננות.','2 ועוד 2 זה יותר מ־3.','6 זה יותר מדי. 2 ועוד 2 זה 4.']},
+ {say:'קופצים בשלוש: 3, 6, 9. מה המספר הבא?',html:seqHtml([3,6,9]),opts:[12,10,11,15],ok:0,why:'כל פעם מוסיפים 3: 9 ועוד 3 זה 12!',
+  no:[null,'הוספת רק 1. כאן קופצים בשלוש.','הוספת 2. כאן קופצים בשלוש.','הוספת 6. כאן קופצים רק בשלוש.']},
+ {say:'הסדרה יורדת: 10, 8, 6, 4. מה המספר הבא?',html:seqHtml([10,8,6,4]),opts:[2,3,0,1],ok:0,why:'כל פעם מורידים 2: 4 פחות 2 זה 2!',
+  no:[null,'הורדת רק 1. כאן יורדים ב־2.','הורדת 4. כאן יורדים רק ב־2.','הורדת 3. כאן יורדים ב־2.']},
+ {say:'4 ועוד משהו שווה 9. מה חסר?',html:eqL(['4 + '+QM+' = 9']),opts:[5,4,6,13],ok:0,why:'מ־4 עד 9 סופרים 5, 6, 7, 8, 9. חסרים 5!',
+  no:[null,'4 ועוד 4 זה 8, עוד חסר אחד.','4 ועוד 6 זה 10, יותר מדי.','13 זה 4 ועוד 9. אבל 9 זה כל הסכום.']},
+ {say:'שני מספרים שווים ביחד שווים 6. מה המספר?',html:eqL([QM+' + '+QM+' = 6']),opts:[3,6,2,4],ok:0,why:'3 ועוד 3 זה 6!',
+  no:[null,'6 ועוד 6 זה 12. כל מספר הוא רק חצי.','2 ועוד 2 זה רק 4.','4 ועוד 4 זה 8, יותר מדי.']},
+ {say:'קופצים בחמש: 5, 10, 15. מה המספר הבא?',html:seqHtml([5,10,15]),opts:[20,16,25,30],ok:0,why:'כל פעם מוסיפים 5: 15 ועוד 5 זה 20!',
+  no:[null,'הוספת רק 1. כאן קופצים בחמש.','הוספת 10. כאן קופצים רק בחמש.','הוספת 15. כאן קופצים רק בחמש.']},
+ {say:'בצד אחד יש 7 דובדבנים. בצד השני יש 3. כמה צריך להוסיף?',html:scaleHtml('🍒',7,3),ic:'🍒',opts:[4,3,5,10],ok:0,why:'3 ועוד 4 זה 7!',
+  no:[null,'3 ועוד 3 זה רק 6.','3 ועוד 5 זה 8, יותר מדי.','10 זה שני הצדדים ביחד. צריך רק את מה שחסר.']},
+ {say:'תפוח שווה שלושה ענבים. כמה ענבים שווים שני תפוחים?',html:eqHtml(['🍎 = 🍇🍇🍇','🍎🍎 = '+QM]),ic:'🍇',opts:[6,3,5,9],ok:0,why:'כל תפוח שווה 3 ענבים. 3 ועוד 3 זה 6!',
+  no:[null,'3 ענבים שווים רק תפוח אחד. כאן יש שני תפוחים.','3 ועוד 3 זה יותר מ־5.','9 זה שלושה תפוחים. כאן יש רק שניים.']},
+ {say:'היו 10 ממתקים. אכלנו כמה ונשארו 6. כמה אכלנו?',html:eqL(['10 − '+QM+' = 6']),opts:[4,6,3,16],ok:0,why:'מ־6 עד 10 חסרים 4. אז אכלנו 4!',
+  no:[null,'6 זה מה שנשאר, לא מה שאכלנו.','10 פחות 3 זה 7, לא 6.','16 זה יותר ממה שהיה בכלל.']}
+];
+var THINKM={matrix:MTXM,analogy:ANAM,odd:ODDM,scale:SCLM};
 var THINK_HINT={matrix:'בדקי מה משתנה בכל שורה ומה בכל עמודה.',analogy:'חשבי מה הקשר בין שתי התמונות הראשונות.',odd:'חפשי מה משותף לשלושה מהם.',scale:'ספרי שוב לאט, צעד אחרי צעד.'};
-function thinkHard(){return load('thlevel','hard')==='hard';}
-function thinkBank(m){return thinkHard()?THINK2[m]:THINK[m].bank;}
+/* three levels: regular, a bit harder, and the hardest one that Shaked solves with Nadav */
+function thinkLevel(){var v=load('thlevel','mid');return v==='easy'||v==='hard'?v:'mid';}
+function thinkBank(m){var v=thinkLevel();return v==='hard'?THINK2[m]:v==='mid'?THINKM[m]:THINK[m].bank;}
 /* why the tapped option is wrong, or a general hint when the question has none */
 function thinkNo(x,k){return (x.no&&x.no[k])||THINK_HINT[S.mode];}
 function isThink(m){return !!THINK[m];}
@@ -2611,7 +2732,7 @@ function isThink(m){return !!THINK[m];}
 function rlen(){return isThink(S.mode)?S.round.length:ROUND;}
 /* questions she has not seen yet come first; once all were seen, start over */
 function thinkRound(m){
-  var hd=thinkHard(),key=m+(hd?'2':''),bank=thinkBank(m),n=Math.min(ROUND,bank.length),all=load('thseen',{}),seen=all[key];
+  var lv=thinkLevel(),hd=lv!=='easy',key=m+(lv==='hard'?'2':lv==='mid'?'m':''),bank=thinkBank(m),n=Math.min(ROUND,bank.length),all=load('thseen',{}),seen=all[key];
   if(!seen&&hd)seen=[];
   /* first time after the December 2026 refresh: the first 10 questions are already known, so the new ones come first */
   if(!seen){seen=[];for(var k=0;k<10&&k<bank.length;k++)seen.push(k);}
@@ -2629,8 +2750,8 @@ function renderThinkHub(){
   return '<div class="bar t-purple"><button class="round" data-act="home" aria-label="לדף הבית">'+HOME+'</button><h2 class="bt heb">🧠 מַמְלֶכֶת הַחֲשִׁיבָה</h2><div class="pill" aria-label="'+coins()+' כוכבים">'+STAR+'<b>'+coins()+'</b></div></div>'+
     '<p class="q heb">בּוֹאִי נַחְשֹׁב בְּיַחַד! 🤔✨</p>'+
     '<div class="thlv" role="group" aria-label="רמה"><span class="heb">רָמָה:</span>'+
-      '<button class="heb" data-act="thlevel" data-v="easy" aria-pressed="'+!thinkHard()+'">🌱 רָגִיל</button>'+
-      '<button class="heb" data-act="thlevel" data-v="hard" aria-pressed="'+thinkHard()+'">🚀 מְאַתְגֵּר</button></div>'+
+      [['easy','🌱 רָגִיל'],['mid','🔥 קְצָת קָשֶׁה'],['hard','🤝 עִם נָדָב']].map(function(o){return '<button class="heb" data-act="thlevel" data-v="'+o[0]+'" aria-pressed="'+(thinkLevel()===o[0])+'">'+o[1]+'</button>';}).join('')+'</div>'+
+    (thinkLevel()==='hard'?'<p class="tip heb">הָרָמָה הֲכִי קָשָׁה: פּוֹתְרִים יַחַד עִם נָדָב 🤝</p>':'')+
     '<div class="tiles2">'+tiles+'</div>'+
     '<p class="tip heb">מַקְשִׁיבִים לַשְּׁאֵלָה, מִסְתַּכְּלִים הֵיטֵב וּבוֹחֲרִים. כּוֹכָב מְקַבְּלִים רַק כְּשֶׁעוֹנִים נָכוֹן בַּפַּעַם הָרִאשׁוֹנָה!</p>';
 }
@@ -2876,7 +2997,7 @@ $app.addEventListener('click',function(e){
   else if(a==='recstop'){if(REC.mr){try{REC.mr.stop();}catch(err){}}}
   else if(a==='recplay'){if(REC.url){try{window.speechSynthesis&&window.speechSynthesis.cancel();}catch(err){}new Audio(REC.url).play().catch(function(){});}}
   else if(a==='alonetg'){S.alone=!S.alone;save('alone',S.alone);render();speak(S.alone?'קוֹרֵאת לְבַד!':'קוֹרְאִים בְּיַחַד');}
-  else if(a==='thlevel'){save('thlevel',b.dataset.v);render();speak(b.dataset.v==='hard'?'מְאַתְגֵּר!':'רָגִיל');}
+  else if(a==='thlevel'){save('thlevel',b.dataset.v);render();speak({easy:'רָגִיל',mid:'קְצָת קָשֶׁה',hard:'עִם נָדָב!'}[b.dataset.v]);}
   else if(a==='allopen'){save('allopen',b.dataset.v==='true');render();}
   else if(a==='mapreset'){save('prog',{});render();}
   else if(a==='shop'){location.href='world.html#shop';}
