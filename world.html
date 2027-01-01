@@ -1371,6 +1371,10 @@
     let namingTargetIndex = 0;
     let namingDraftWord = '';
     let pendingFurnitureItem = null;
+    let riddleTimer = null; /* the purchase right after a correct answer; closing the window cancels it */
+
+    /* the mute button on the home page covers this page too */
+    function isMuted(){return localStorage.getItem('shaked-sound')==='false';}
 
     const ShakedSound = (() => {
       let audioCtx = null;
@@ -1406,7 +1410,7 @@
       }
       let speakTimer = null;
       function speak(text, lang = 'he-IL', rate = 0.92) {
-        if (!('speechSynthesis' in window) || !text) return;
+        if (!('speechSynthesis' in window) || !text || isMuted()) return;
         const ss = window.speechSynthesis;
         const go = () => {
           try {
@@ -1428,6 +1432,7 @@
       }
 
       function play(kind = 'click') {
+        if (isMuted()) return;
         const ctx = ensureCtx();
         if (!ctx) return;
         const now = ctx.currentTime;
@@ -1559,7 +1564,30 @@
     function saveAppState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-      } catch (_) {}
+        return true;
+      } catch (_) { return false; }
+    }
+
+    /* album photos are kept small: the browser gives the whole app about 5MB, and once it is full nothing is saved, purchases included */
+    const PHOTO_SIZE = 480;
+    function shrinkPhoto(source) {
+      const cv = document.createElement('canvas');
+      cv.width = PHOTO_SIZE;
+      cv.height = PHOTO_SIZE;
+      cv.getContext('2d').drawImage(source, 0, 0, PHOTO_SIZE, PHOTO_SIZE);
+      return cv.toDataURL('image/jpeg', 0.82);
+    }
+    /* photos from before this change were big PNGs: shrink them once */
+    function shrinkOldPhotos() {
+      const old = Object.values(appState.characters).flatMap((c) => c.album)
+        .filter((it) => it && String(it.imageData).startsWith('data:image/png'));
+      if (!old.length) return;
+      Promise.all(old.map((it) => new Promise((done) => {
+        const img = new Image();
+        img.onload = () => { try { it.imageData = shrinkPhoto(img); } catch (_) {} done(); };
+        img.onerror = done;
+        img.src = it.imageData;
+      }))).then(saveAppState);
     }
 
     function showToast(message, tone = 'info') {
@@ -1709,6 +1737,7 @@
       if (!charData.strokesDataUrl) return;
       const img = new Image();
       img.onload = () => {
+        if (appState.characters[appState.activeChar] !== charData) return; /* switched doll meanwhile */
         strokeCtx.clearRect(0, 0, LOGICAL_SIZE, LOGICAL_SIZE);
         strokeCtx.drawImage(img, 0, 0, LOGICAL_SIZE, LOGICAL_SIZE);
         renderStage();
@@ -3435,6 +3464,7 @@
         ShakedSound.speak(m.hint, 'he-IL', 0.92);
       });
       body.querySelector('#mission-other-btn').addEventListener('click', () => {
+        clearTimeout(riddleTimer);
         pendingFurnitureItem = null;
         modal.classList.add('hidden');
       });
@@ -3450,7 +3480,8 @@
             ShakedSound.play('success');
             fb.className = 'text-sm font-extrabold text-center text-emerald-700';
             fb.textContent = 'בּוּל! המשימה הושלמה 🎉';
-            setTimeout(() => {
+            clearTimeout(riddleTimer);
+            riddleTimer = setTimeout(() => {
               modal.classList.add('hidden');
               if (pendingFurnitureItem) {
                 const target = pendingFurnitureItem;
@@ -3514,7 +3545,8 @@
             ShakedSound.play('success');
             fb.className = 'text-sm font-extrabold text-center text-emerald-700';
             fb.textContent = `כל הכבוד! קריאה מדויקת (${item.nikudType}) — הרהיט נקנה ומוצב בבית!`;
-            setTimeout(() => {
+            clearTimeout(riddleTimer);
+            riddleTimer = setTimeout(() => {
               modal.classList.add('hidden');
               if (pendingFurnitureItem) {
                 const target = pendingFurnitureItem;
@@ -3535,6 +3567,7 @@
     }
 
     document.getElementById('close-nikud-modal').addEventListener('click', () => {
+      clearTimeout(riddleTimer);
       pendingFurnitureItem = null;
       document.getElementById('nikud-riddle-modal').classList.add('hidden');
     });
@@ -3542,12 +3575,16 @@
     function saveCurrentLookToAlbum() {
       renderStage();
       const charData = appState.characters[appState.activeChar];
-      const dataUrl = stageCanvas.toDataURL('image/png');
-      charData.album.unshift({ id: `img_${Date.now()}`, name: '', imageData: dataUrl });
+      charData.album.unshift({ id: `img_${Date.now()}`, name: '', imageData: shrinkPhoto(stageCanvas) });
+      if (!saveAppState()) {
+        charData.album.shift();
+        ShakedSound.play('error');
+        showToast('האלבום מלא! מוחקים תמונה ישנה אחת ואז מצלמים שוב 📸', 'warn');
+        return;
+      }
       albumView = 0;
       ShakedSound.play('success');
       flashStage();
-      saveAppState();
       updateTopBar();
       openWordNamingModal(0);
     }
@@ -3767,10 +3804,17 @@
     const DIFFERENT_CASE = 'ABDEFGHLMNQRT'.split('');
 
     let fourFirstTry = true;
-    function fourWrong(btn,msg){fourFirstTry=false;btn.disabled=true;btn.style.opacity='.35';ShakedSound.play('error');showToast(msg+' (בלי כוכב הפעם)', 'warn');}
-    function fourRight(n,msg){ShakedSound.play('success');if(fourFirstTry){addCoins(n,msg);}else{showToast('נכון! כוכב מקבלים רק כשעונים נכון בפעם הראשונה','info');}}
+    let fourDone = false; /* answered: more taps on the same question do nothing */
+    let fourTimer = null;
+    function nextFour(ms){clearTimeout(fourTimer);fourTimer=setTimeout(renderFourEnglishGames,ms);}
+    /* the games are also built, hidden, when the dollhouse opens: read the letter only in the English corner */
+    function autoSayLetter(l,rate){if(location.hash==='#english')ShakedSound.speak(l,'en-US',rate);}
+    function fourWrong(btn,msg){if(fourDone)return;fourFirstTry=false;btn.disabled=true;btn.style.opacity='.35';ShakedSound.play('error');showToast(msg+' (בלי כוכב הפעם)', 'warn');}
+    function fourRight(n,msg){fourDone=true;ShakedSound.play('success');if(fourFirstTry){addCoins(n,msg);}else{showToast('נכון! כוכב מקבלים רק כשעונים נכון בפעם הראשונה','info');}}
     function renderFourEnglishGames() {
       fourFirstTry = true;
+      fourDone = false;
+      clearTimeout(fourTimer);
       document.querySelectorAll('.four-mode-btn').forEach((btn) => {
         const active = btn.dataset.fourMode === currentFourMode;
         btn.classList.toggle('bg-sky-600', active);
@@ -3791,7 +3835,7 @@
         const answers = [targetLower, ...trickyLower(targetLower, 3)];
         const choices = pickRandomDistinct(showSmall ? answers.map((x) => x.toUpperCase()) : answers, 4);
         const correct = showSmall ? targetUpper : targetLower;
-        ShakedSound.speak(targetUpper, 'en-US', 0.9);
+        autoSayLetter(targetUpper, 0.9);
 
         stage.innerHTML = `
           <div class="text-sm font-extrabold text-sky-900">${showSmall ? 'איזו אות <b>גדולה</b> מתאימה לאות הקטנה?' : 'איזו אות <b>קטנה</b> מתאימה לאות הגדולה?'}</div>
@@ -3810,9 +3854,10 @@
           btn.className = 'bubbly-btn bg-white hover:bg-pink-50 text-[#2d233a] font-black text-4xl py-4 rounded-2xl border-2 border-sky-200';
           btn.textContent = ltr;
           btn.addEventListener('click', () => {
+            if (fourDone) return;
             if (ltr === correct) {
               fourRight(1, `כל הכבוד! ${targetUpper} גדולה ו-${targetLower} קטנה`);
-              setTimeout(renderFourEnglishGames, 750);
+              nextFour(750);
             } else {
               fourWrong(btn, `זו האות ${ltr.toUpperCase()}, לא ${targetUpper}. נסי שוב`);
             }
@@ -3822,7 +3867,7 @@
       } else if (currentFourMode === 'listen') {
         const target = ALPHABET[Math.floor(Math.random() * ALPHABET.length)];
         const choices = pickRandomDistinct([target, ...trickyLower(target.toLowerCase(), 3).map((x) => x.toUpperCase())], 4);
-        ShakedSound.speak(target, 'en-US', 0.85);
+        autoSayLetter(target, 0.85);
 
         stage.innerHTML = `
           <div class="text-sm font-extrabold text-sky-900">הקשיבי לאות ובחרי אותה (באות קטנה!):</div>
@@ -3840,9 +3885,10 @@
           btn.className = 'bubbly-btn bg-white hover:bg-sky-50 text-[#2d233a] font-black text-2xl py-4 rounded-2xl border-2 border-sky-200';
           btn.textContent = ltr.toLowerCase();
           btn.addEventListener('click', () => {
+            if (fourDone) return;
             if (ltr === target) {
               fourRight(1, `מצוין! שמעת את האות ${target}`);
-              setTimeout(renderFourEnglishGames, 750);
+              nextFour(750);
             } else {
               fourWrong(btn, 'הקשיבי שוב ונסה שנית');
             }
@@ -3896,7 +3942,7 @@
             if (done === 4) {
               if (mistakes === 0) { addCoins(2, 'כל הזוגות בלי אף טעות! +2 כוכבים'); }
               else showToast(`סיימת את כל הזוגות! (${mistakes} טעויות, כוכבים מקבלים רק בלי טעויות)`, 'info');
-              setTimeout(renderFourEnglishGames, 1200);
+              nextFour(1200);
             }
           } else {
             mistakes += 1;
@@ -3932,10 +3978,11 @@
           btn.className = 'bubbly-btn bg-white hover:bg-amber-50 text-[#2d233a] font-black text-3xl py-4 rounded-2xl border-2 border-amber-200';
           btn.textContent = opt;
           btn.addEventListener('click', () => {
+            if (fourDone) return;
             if (opt === missing) {
               ShakedSound.speak(`${a}, ${missing}, ${c}`, 'en-US', 0.9);
               fourRight(1, `נהדר! הסדר הוא ${a}, ${missing}, ${c}`);
-              setTimeout(renderFourEnglishGames, 900);
+              nextFour(900);
             } else {
               fourWrong(btn, 'בדקי שוב את סדר האותיות');
             }
@@ -4361,6 +4408,7 @@
       syncStageDpr();
       renderStudioPanel();
       initEnglishSections();
+      shrinkOldPhotos();
 
       const link = location.hash;
       if (link === '#shop') openShop('all');
@@ -4372,6 +4420,9 @@
         showToast('🎁 הבובות והבגדים שקנית בחנות הישנה עברו לכאן, לעולם של שקד!', 'success');
       }
     });
+
+    /* back from the reading games (page restored from memory): show the current number of stars */
+    window.addEventListener('pageshow', (e) => { if (e.persisted) { updateTopBar(); renderStudioPanel(); } });
 
     let resizeQueued = false;
     function refitCanvases() {
