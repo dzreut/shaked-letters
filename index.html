@@ -510,7 +510,7 @@ var L=[
  {l:'י',name:'יוֹד',word:'יָד',pic:'✋'},
  {l:'כ',d:1,name:'כָּף',word:'כַּדּוּר',pic:'⚽'},
  {l:'ל',name:'לָמֶד',word:'לַחְמָנִיָּה',pic:'🥖'},
- {l:'מ',name:'מֵם',word:'מִטְרִיָּה',pic:'☂️'},
+ {l:'מ',name:'מֵם',word:'מַפְתֵּחַ',pic:'🔑'},
  {l:'נ',name:'נוּן',word:'נָחָשׁ',pic:'🐍'},
  {l:'ס',name:'סָמֶךְ',word:'סַל',pic:'🧺'},
  {l:'ע',name:'עַיִן',word:'עַכְבָּר',pic:'🐭'},
@@ -581,7 +581,12 @@ function whenQuiet(fn,min){
     if(el>=min&&(!busy||el>8000))fn();else setTimeout(chk,150);
   })();
 }
-function advance(min){var q0=S.q,m0=S.mode;whenQuiet(function(){if(S.screen==='game'&&S.q===q0&&S.mode===m0)next();},min);}
+function advance(min){
+  var q0=S.q,m0=S.mode;
+  /* while the "leave the game?" box is open, wait: the next question must not wipe it */
+  function step(){if(S.screen!=='game'||S.q!==q0||S.mode!==m0)return;if(document.getElementById('exitModal')){setTimeout(step,300);return;}next();}
+  whenQuiet(step,min);
+}
 var MODES={
   letters:{c:'blue',title:'אוֹתִיּוֹת'},
   niqqud:{c:'orange',title:'פַּתָּח וְקָמָץ'},
@@ -608,7 +613,7 @@ var MODES={
 function syl(t,v){return t.l+(t.s?'ׁ':'')+(t.d?'ּ':'')+(v||'');}
 function soundOf(t,v){if(v===SHVA)return syl(t,SEGOL)+'ה';return v?syl(t,v)+'ה':t.name;}
 /* English-voice fallback: Hebrew sounds spelled so an English voice says them right */
-var TR={'א':['Ah-lef','Ar-yeh','ah'],'ב':['Bet','Banana','bah'],'ג':['Gimmel','Gah-mal','gah'],'ד':['Dah-let','Dag','dah'],'ה':['Hey','Har','hah'],'ו':['Vav','Vafel','vah'],'ז':['Zah-yin','Zah-yeet','zah'],'ח':['Het','Hah-tool','hah'],'ט':['Tet','Tah-vas','tah'],'י':['Yode','Yad','yah'],'כ':['Kaf','Kah-door','kah'],'ל':['Lah-med','Lah-mah-nee-yah','lah'],'מ':['Mem','Mah-tree-yah','mah'],'נ':['Noon','Nah-hash','nah'],'ס':['Sah-meh','Sal','sah'],'ע':['Ah-yin','Ah-bar','ah'],'פ':['Pay','Par-par','pah'],'צ':['Tsah-dee','Tsav','tsah'],'ק':['Koof','Kak-toos','kah'],'ר':['Resh','Rah-keh-vet','rah'],'ש':['Sheen','Shah-on','shah'],'ת':['Tahv','Tah-poo-ah','tah']};
+var TR={'א':['Ah-lef','Ar-yeh','ah'],'ב':['Bet','Banana','bah'],'ג':['Gimmel','Gah-mal','gah'],'ד':['Dah-let','Dag','dah'],'ה':['Hey','Har','hah'],'ו':['Vav','Vafel','vah'],'ז':['Zah-yin','Zah-yeet','zah'],'ח':['Het','Hah-tool','hah'],'ט':['Tet','Tah-vas','tah'],'י':['Yode','Yad','yah'],'כ':['Kaf','Kah-door','kah'],'ל':['Lah-med','Lah-mah-nee-yah','lah'],'מ':['Mem','Mahf-teh-ah','mah'],'נ':['Noon','Nah-hash','nah'],'ס':['Sah-meh','Sal','sah'],'ע':['Ah-yin','Ah-bar','ah'],'פ':['Pay','Par-par','pah'],'צ':['Tsah-dee','Tsav','tsah'],'ק':['Koof','Kak-toos','kah'],'ר':['Resh','Rah-keh-vet','rah'],'ש':['Sheen','Shah-on','shah'],'ת':['Tahv','Tah-poo-ah','tah']};
 var EN={};
 var PRAISE_EN=['Kol ha-ka-vod!',
  'Yo-fee!',
@@ -717,11 +722,12 @@ var WORDS=[
  {w:'זְבוּב',pic:'🪰',en:'Zeh-voov',f:'ז',v:SHVA,rest:'בוּב'},
  {w:'צְפַרְדֵּעַ',pic:'🐸',en:'Tsfar-deh-ah',f:'צ',v:SHVA,rest:'פַרְדֵּעַ'},
  {w:'דַּלַּעַת',pic:'🎃',en:'Dah-lah-aht',f:'ד',v:PAT,rest:'לַּעַת'},
- {w:'מַטְרִיָּה',pic:'☂️',en:'Maht-ree-yah',f:'מ',v:PAT,rest:'טְרִיָּה'},
+ {w:'מַפְתֵּחַ',pic:'🔑',en:'Mahf-teh-ah',f:'מ',v:PAT,rest:'פְתֵּחַ'},
  {w:'יַלְדָּה',pic:'👧',en:'Yahl-dah',f:'י',v:PAT,rest:'לְדָּה'},
  {w:'חַסָּה',pic:'🥬',en:'Hah-sah',f:'ח',v:PAT,rest:'סָּה'}
 ];
 WORDS.forEach(function(w){EN[w.w]=w.en;});
+EN['מִטְרִיָּה']='Meet-ree-yah';
 /* sentences with patah, kamatz and shva only: [sentence, right picture, wrong, wrong] */
 var SENT=[
  ['סַבָּא שָׁר.','👴🎤','👴😴','👵🎤'],
@@ -935,8 +941,8 @@ function distractors(t,n){
   return out.slice(0,n);
 }
 function wordDistractors(w){
-  var cands=shuffle(wpool(false).filter(function(x){return x!==w;}));
-  if(cands.length<3)cands=shuffle(WORDS.filter(function(x){return x!==w;}));
+  var cands=shuffle(wpool(false).filter(function(x){return x!==w&&x.pic!==w.pic;}));
+  if(cands.length<3)cands=shuffle(WORDS.filter(function(x){return x!==w&&x.pic!==w.pic;}));
   var f=lettersOf(w.w);
   function score(x){var g=lettersOf(x.w),s=0;if(g[0]===f[0])s+=2;if(g.length===f.length)s+=1;return s;}
   cands.sort(function(a,b){return score(b)-score(a);});
@@ -964,8 +970,8 @@ function startMode(m){
 }
 /* ---------- new games: twin letters, final letters, rhymes, memory ---------- */
 /* groups of letters that kids mix up (by sound or by shape) */
-var TWG=[['ט','ת'],['כ','ק','ח'],['ה','ח'],['א','ע'],['ס','שׁ'],['ב','פ'],['ד','ר'],['ז','צ'],['ג','נ']];
-/* [first letter, word, picture]. A ׁ after שׁ is the shin dot */
+var TWG=[['ט','ת'],['כ','ק','ח'],['ה','ח'],['א','ע'],['ס','ש'],['ב','פ'],['ד','ר'],['ז','צ'],['ג','נ']];
+/* [first letter, word, picture] */
 var TWQ=[
  ['ט','טַוָּס','🦚'],['ט','טֵלֵפוֹן','📞'],['ט','טְרַקְטוֹר','🚜'],['ט','טַבַּעַת','💍'],
  ['ת','תַּפּוּחַ','🍎'],['ת','תּוּת','🍓'],['ת','תַּרְנְגוֹל','🐓'],['ת','תִּיק','🎒'],
@@ -976,7 +982,7 @@ var TWQ=[
  ['א','אַרְיֵה','🦁'],['א','אוֹטוֹבּוּס','🚌'],['א','אַבַּטִּיחַ','🍉'],['א','אַפְרוֹחַ','🐥'],
  ['ע','עַכְבָּר','🐭'],['ע','עָנָן','☁️'],['ע','עֵץ','🌳'],['ע','עוּגָה','🍰'],
  ['ס','סַל','🧺'],['ס','סוּס','🐴'],['ס','סֵפֶר','📖'],['ס','סַבּוֹן','🧼'],
- ['שׁ','שָׁעוֹן','⌚'],['שׁ','שֶׁמֶשׁ','☀️'],['שׁ','שׁוֹקוֹלָד','🍫'],['שׁ','שִׁנַּיִם','🦷'],
+ ['ש','שָׁעוֹן','⌚'],['ש','שֶׁמֶשׁ','☀️'],['ש','שׁוֹקוֹלָד','🍫'],['ש','שִׁנַּיִם','🦷'],
  ['ב','בַּנָּנָה','🍌'],['ב','בַּיִת','🏠'],['ב','בַּלּוֹן','🎈'],['ב','בַּקְבּוּק','🍼'],
  ['פ','פַּרְפַּר','🦋'],['פ','פִּיל','🐘'],['פ','פֶּרַח','🌸'],['פ','פִּיצָה','🍕'],
  ['ד','דָּג','🐟'],['ד','דֹּב','🐻'],['ד','דֶּלֶת','🚪'],['ד','דְּבַשׁ','🍯'],
@@ -987,7 +993,7 @@ var TWQ=[
  ['נ','נָחָשׁ','🐍'],['נ','נֵר','🕯️'],['נ','נַעַל','👟'],['נ','נָמֵר','🐆'],
  /* new words, December 2026 refresh */
  ['ט','טִירָה','🏰'],['ת','תַּנִּין','🐊'],['כ','כּוֹכָב','⭐'],['ק','קֶרַח','🧊'],['ח','חָלָב','🥛'],
- ['א','אֹהֶל','⛺'],['ע','עַיִן','👁️'],['ס','סְנַאִי','🐿️'],['שׁ','שׁוּעָל','🦊'],['ב','בַּרְוָז','🦆'],
+ ['א','אֹהֶל','⛺'],['ע','עַיִן','👁️'],['ס','סְנַאִי','🐿️'],['ש','שׁוּעָל','🦊'],['ב','בַּרְוָז','🦆'],
  ['פ','פִּינְגְּוִין','🐧'],['ד','דְּבוֹרָה','🐝'],['ר','רֶגֶל','🦵'],['ג','גְּבִינָה','🧀'],['נ','נְמָלָה','🐜']
 ].map(function(a){return {l:a[0],w:a[1],pic:a[2]};});
 function twGroups(l){
@@ -1486,7 +1492,7 @@ var LONGW=[
  {w:'דִּינוֹזָאוּר',pic:'🦕'},{w:'מַחְבֶּרֶת',pic:'📓'},{w:'עִפָּרוֹן',pic:'✏️'},{w:'צַעֲצוּעַ',pic:'🧸'},
  /* new words, December 2026 refresh */
  {w:'בָּטָטָה',pic:'🍠'},{w:'אַבּוֹקָדוֹ',pic:'🥑'},{w:'חֲצוֹצְרָה',pic:'🎺'},{w:'כַּדּוּרְסַל',pic:'🏀'},
- {w:'מַטְרִיָּה',pic:'☂️'},{w:'שְׁמָשִׁיָּה',pic:'⛱️'},{w:'קְלֶמֶנְטִינָה',pic:'🍊'},{w:'אַמְבּוּלַנְס',pic:'🚑'},
+ {w:'מִטְרִיָּה',pic:'☂️'},{w:'שְׁמָשִׁיָּה',pic:'⛱️'},{w:'קְלֶמֶנְטִינָה',pic:'🍊'},{w:'אַמְבּוּלַנְס',pic:'🚑'},
  {w:'טֵלֶסְקוֹפּ',pic:'🔭'},{w:'שַׁרְשֶׁרֶת',pic:'📿'},{w:'מִקְרוֹפוֹן',pic:'🎤'},{w:'כַּפְכַּפִּים',pic:'🩴'},
  {w:'אַסְטְרוֹנָאוּט',pic:'🧑‍🚀'},{w:'פְּלָמִינְגּוֹ',pic:'🦩'}
 ];
@@ -1653,14 +1659,17 @@ function recBox(){
 function recRefresh(){var x=document.getElementById('recbox');if(x)x.outerHTML=recBox();}
 function recGo(){
   try{window.speechSynthesis&&window.speechSynthesis.cancel();}catch(e){}
-  REC.err='';
+  if(REC.wait)return;
+  var my=REC;my.err='';my.wait=true; /* recReset() swaps REC, so a recording from a screen she left is dropped */
   navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+    my.wait=false;
+    if(REC!==my){stream.getTracks().forEach(function(t){t.stop();});return;}
     var ch=[],mr=new MediaRecorder(stream);REC.mr=mr;
     mr.ondataavailable=function(e){if(e.data&&e.data.size)ch.push(e.data);};
-    mr.onstop=function(){stream.getTracks().forEach(function(t){t.stop();});if(REC.url)URL.revokeObjectURL(REC.url);
+    mr.onstop=function(){stream.getTracks().forEach(function(t){t.stop();});if(REC!==my)return;if(REC.url)URL.revokeObjectURL(REC.url);
       REC.url=URL.createObjectURL(new Blob(ch,{type:mr.mimeType||'audio/webm'}));REC.st='idle';recRefresh();tone(GOOD);};
     mr.start();REC.st='rec';recRefresh();
-  }).catch(function(){REC.err='צריך לאשר גישה למיקרופון כדי להקליט.';REC.st='idle';recRefresh();});
+  }).catch(function(){my.wait=false;if(REC!==my)return;REC.err='צריך לאשר גישה למיקרופון כדי להקליט.';REC.st='idle';recRefresh();});
 }
 function recReset(){if(REC.mr&&REC.st==='rec'){try{REC.mr.stop();}catch(e){}}if(REC.url)URL.revokeObjectURL(REC.url);REC={st:'idle',url:null,mr:null};}
 
@@ -2188,7 +2197,7 @@ function paintComp(k){
   if(c.reg.comps.every(function(q){return q.filled;})){
     var dn=load('cdone',[]);if(dn.indexOf(c.idx)<0){dn.push(c.idx);save('cdone',dn);}save('cp'+c.idx,null);save('cpct'+c.idx,0);
     tone(WIN);var f3=document.getElementById('fb');f3.className='fb heb';f3.textContent='אֵיזוֹ תְּמוּנָה יָפָה! '+c.pic.name;speak(f3.textContent);
-    setTimeout(function(){if(S.screen==='game'&&S.mode==='color'){S.screen='end';render();}},2600);
+    setTimeout(function(){if(S.screen==='game'&&S.mode==='color'&&S.cur===c){S.screen='end';render();}},2600);
   }
 }
 /* ---------- word search ---------- */
@@ -2208,9 +2217,9 @@ function makeSearch(){
     /* always one 2-letter word */
     var twos=base.filter(function(w){return unitsWS(plainOf(w.w)).length===2;});
     if(!twos.length)twos=WORDS.filter(function(w){return unitsWS(plainOf(w.w)).length===2;});
-    var two=pick(twos);seen[plainOf(two.w)]=1;picked.push(two);
-    shuffle(base).forEach(function(w){var p=plainOf(w.w);if(picked.length<4&&!seen[p]&&unitsWS(p).length>2){seen[p]=1;picked.push(w);}});
-    shuffle(base).forEach(function(w){var p=plainOf(w.w);if(picked.length<4&&!seen[p]){seen[p]=1;picked.push(w);}});
+    var two=pick(twos);seen[plainOf(two.w)]=seen[two.pic]=1;picked.push(two);
+    shuffle(base).forEach(function(w){var p=plainOf(w.w);if(picked.length<4&&!seen[p]&&!seen[w.pic]&&unitsWS(p).length>2){seen[p]=seen[w.pic]=1;picked.push(w);}});
+    shuffle(base).forEach(function(w){var p=plainOf(w.w);if(picked.length<4&&!seen[p]&&!seen[w.pic]){seen[p]=seen[w.pic]=1;picked.push(w);}});
     picked.sort(function(a,b){return unitsWS(plainOf(b.w)).length-unitsWS(plainOf(a.w)).length;});
     var g=[],r,c;for(r=0;r<WS_SIZE;r++){g.push([]);for(c=0;c<WS_SIZE;c++)g[r].push('');}
     var words=[],ok=true;
@@ -2272,7 +2281,7 @@ function wsTry(a,b){
     tone(GOOD);render();
     var fb=document.getElementById('fb');fb.className='fb heb';fb.textContent=pick(PRAISE)+' '+hit.pic;
     speakWin(hit.w);
-    if(c.words.every(function(w){return w.found;}))setTimeout(function(){if(S.screen==='game'&&S.mode==='search'){S.screen='end';render();tone(WIN);}},1600);
+    if(c.words.every(function(w){return w.found;}))setTimeout(function(){if(S.screen==='game'&&S.mode==='search'&&S.cur===c){S.screen='end';render();tone(WIN);}},1600);
   }else{
     tone(BAD);render();
     var fb2=document.getElementById('fb');fb2.className='fb heb try';fb2.textContent=pick(OOPS);speakFb();
@@ -2458,7 +2467,7 @@ var SCL=[
  {say:'בצד אחד יש 8 דובדבנים. בצד השני יש 5. כמה צריך להוסיף?',html:scaleHtml('🍒',8,5),ic:'🍒',opts:[3,2,4,5],ok:0,why:'5 ועוד 3 שווה 8!'},
  {say:'כל אגס שווה לשני דובדבנים. כמה דובדבנים שווים שני אגסים?',html:eqHtml(['🍐 = 🍒🍒','🍐🍐 = <span class="qm">?</span>']),ic:'🍒',opts:[4,3,2,5],ok:0,why:'2 ועוד 2 שווה 4 דובדבנים!'},
  {say:'הסדרה הולכת אחורה: 10, 8, 6. מה המספר הבא?',html:seqHtml([10,8,6]),opts:[4,5,3,2],ok:0,why:'כל פעם מורידים 2! 6 פחות 2 שווה 4.'},
- {say:'איזה מספר חסר בסדרה החכמה: 1, 2, 4, ואז?',html:seqHtml([1,2,4],'★'),opts:[7,6,5,8],ok:0,why:'הקפיצות גדלות! הוספנו 1, אחר כך 2, ועכשיו מוסיפים 3: 4 ועוד 3 שווה 7!'},
+ {say:'איזה מספר חסר בסדרה החכמה: 1, 2, 4, ואז?',html:seqHtml([1,2,4],'★'),opts:[8,6,5,9],ok:0,why:'כל מספר הוא פעמיים המספר שלפניו! 1 ועוד 1 זה 2, 2 ועוד 2 זה 4, ו־4 ועוד 4 זה 8!'},
  {say:'בצד אחד יש 7 פרחים. בצד השני יש 4 פרחים. כמה פרחים צריך להוסיף?',html:scaleHtml('🌸',7,4),ic:'🌸',opts:[3,2,4,1],ok:0,why:'4 ועוד 3 שווה 7!'},
  {say:'תסתכלי על הסדרה: 1, 3, 5. מה המספר הבא?',html:seqHtml([1,3,5],'●'),opts:[7,6,8,9],ok:0,why:'כל פעם קופצים ב־2! אחרי 5 מגיע 7.'},
  /* new questions, December 2026 refresh */
@@ -2950,7 +2959,10 @@ function renderSettings(){
 var $app=document.getElementById('app');
 function render(){
   var f={map:renderMap,stories:renderStories,home:renderHome,game:renderGame,end:renderEnd,lab:renderLab,think:renderThinkHub,settings:renderSettings,shop:renderShop,room:renderRoom,gallery:renderGallery,spa:renderSpa}[S.screen];
+  var box=S.screen==='game'?document.getElementById('exitModal'):null;
+  if(S.screen==='game'){S.medal=false;S.bonus=0;}
   $app.innerHTML=f();
+  if(box)$app.appendChild(box);
   $app.classList.toggle('wide',S.screen==='game'&&S.mode==='color');
   if(S.screen==='game'&&S.mode==='color')drawColor();
   if(S.screen==='gallery')drawThumbs();
@@ -2991,7 +3003,7 @@ $app.addEventListener('click',function(e){
   else if(a==='pickpic'){startColor(+b.dataset.i);}
   else if(a==='peek'){var pw=S.cur.words[+b.dataset.i];if(pw&&!pw.peek){pw.peek=true;pw.peeked=true;render();setTimeout(function(){pw.peek=false;if(S.screen==='game'&&S.mode==='search')render();},3000);}}
   else if(a==='spa'){startSpa();}
-  else if(a==='sound'){S.sound=!S.sound;save('sound',S.sound);render();if(S.sound)tone(GOOD);}
+  else if(a==='sound'){S.sound=!S.sound;save('sound',S.sound);if(!S.sound){clearTimeout(speakTimer);try{window.speechSynthesis&&window.speechSynthesis.cancel();}catch(err){}}render();if(S.sound)tone(GOOD);}
   else if(a==='settings'){go('settings');}
   else if(a==='station'){goStation(+b.dataset.i);}
   else if(a==='recgo'){recGo();}
@@ -3019,6 +3031,10 @@ $app.addEventListener('click',function(e){
   else if(a==='milepreview'){showMilestone(Math.max(100,Math.floor(S.total/100)*100));}
   else if(a==='refresh'){weeklyRefresh(true);render();var x=document.querySelector('[data-act="refresh"]');if(x){x.insertAdjacentHTML('afterend','<span class="heb" style="margin-inline-start:8px">🧹 בוצע! הכול חוזר לסיבוב חדש</span>');}tone(GOOD);}
 });
+/* stars are also earned and spent in world.html: read the wallet again when this page comes back from memory or another tab changed it */
+function syncWallet(){S.total=load('total',0);S.spent=load('spent',0);if(S.screen!=='game'&&S.screen!=='end')render();}
+window.addEventListener('pageshow',function(e){if(e.persisted)syncWallet();});
+window.addEventListener('storage',function(e){if(e.key==='shaked-total'||e.key==='shaked-spent')syncWallet();});
 if(location.hash==='#en-color'){S.en=true;S.screen='gallery';}
 render();
 })();
